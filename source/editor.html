@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keycaps | AI Skill Lab template editor</title>
+<!-- __LICENSE__ -->
+<style>
+@font-face {
+  font-family: DM;
+  src: url(__FONT__) format("woff2");
+  font-weight: 100 1000;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 500 14px/1.45 DM,sans-serif;
+  color: #0a1936;
+  letter-spacing: -.02em;
+}
+button,input,textarea {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+button {
+  cursor: pointer;
+  border: 1px solid #d3ddea;
+  background: white;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+button:hover {
+  background: #eff5ff;
+}
+button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+button:focus-visible,summary:focus-visible,input:focus,textarea:focus {
+  outline: 2px solid #3874ee;
+  outline-offset: 1px;
+}
+header,.group,.bar,.sub,.tabs,.line,.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header,.bar,.line,.sub {
+  justify-content: space-between;
+}
+header {
+  padding: 0 24px;
+  height: 76px;
+  border-bottom: 1px solid #d5dfed;
+}
+header strong {
+  font-size: 21px;
+  letter-spacing: -.065em;
+}
+header .group span {
+  border-left: 1px solid #d5dfed;
+  padding-left: 14px;
+  margin-left: 5px;
+  font-size: 15px;
+  color: #475970;
+}
+svg {
+  flex: none;
+}
+.primary {
+  background: #075ec6;
+  color: white;
+  border-color: #075ec6;
+}
+.primary:hover {
+  background: #183898;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 345px 1fr;
+  height: calc(100dvh - 76px);
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid #d5dfed;
+  min-width: 0;
+}
+.tabs {
+  gap: 0;
+  padding: 0 20px;
+  justify-content: space-between;
+  border-bottom: 1px solid #d5dfed;
+}
+.tabs button {
+  font-size: 14px;
+  background: none;
+  color: #526381;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  padding: 19px 3px 15px;
+}
+.tabs [aria-pressed=true] {
+  color: #075ec6;
+  border-bottom-color: currentColor;
+}
+form {
+  overflow-y: auto;
+  flex: 1;
+  padding: 22px 22px 24px;
+  scrollbar-width: thin;
+}
+label {
+  display: block;
+  color: #344460;
+  font-size: 13px;
+  font-weight: 650;
+  margin: 0 0 17px;
+}
+input,textarea {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+  background: white;
+  border: 1px solid #cbd6e4;
+  border-radius: 9px;
+  color: #0a1936;
+  padding: 10px 11px;
+  margin-top: 6px;
+  font-weight: 450;
+}
+textarea {
+  resize: vertical;
+  min-height: 70px;
+  line-height: 1.5;
+}
+p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #526381;
+  margin: 0 0 16px;
+}
+details {
+  border: 1px solid #d5dfed;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 13px;
+  overflow-wrap: anywhere;
+}
+details[open] summary {
+  margin-bottom: 14px;
+  border-bottom: 1px solid #d5dfed;
+}
+.inside {
+  padding: 0 12px 13px;
+}
+.sub button {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.controls {
+  gap: 6px;
+}
+.controls button {
+  font-size: 13px;
+  padding: 7px 12px;
+}
+.controls button:last-child {
+  margin-left: auto;
+  color: #ae2727;
+}
+#add {
+  width: 100%;
+  color: #075ec6;
+}
+.stage {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #eaf0f8;
+  padding: 0 25px 20px;
+}
+.bar {
+  height: 74px;
+  flex: none;
+}
+.bar b {
+  font-weight: 650;
+  font-size: 15px;
+}
+.bar b::before {
+  content: "";
+  display: inline-block;
+  background: #00a859;
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+  margin-right: 8px;
+}
+.devices {
+  display: flex;
+  background: #dce5f2;
+  padding: 4px;
+  border-radius: 12px;
+}
+.devices button {
+  border: 0;
+  background: none;
+  font-size: 13px;
+  padding: 7px 13px;
+  gap: 6px;
+  color: #425373;
+  border-radius: 9px;
+}
+.devices [aria-pressed=true] {
+  color: #183898;
+  background: white;
+  box-shadow: 0 1px 4px #19396418;
+}
+#canvas {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+#frame {
+  position: relative;
+  max-width: 100%;
+  box-shadow: 0 12px 35px #16345815,0 0 0 1px #14398312;
+  overflow: hidden;
+  border-radius: 13px;
+  background: white;
+}
+iframe {
+  position: absolute;
+  inset: 0;
+  transform-origin: top left;
+  border: 0;
+}
+.stage p {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12px;
+}
+#status {
+  margin: 0;
+  padding: 16px 22px;
+  border-top: 1px solid #d5dfed;
+  background: #f9fbff;
+  font-size: 12px;
+}
+.line {
+  padding-bottom: 13px;
+  border-bottom: 1px solid #e1e8f1;
+}
+.line input {
+  margin: 0;
+  padding: 0;
+  width: 40px;
+  height: 36px;
+  border: none;
+  cursor: pointer;
+}
+.line span {
+  margin-left: auto;
+  font: 12px monospace;
+  color: #526381;
+}
+#warning {
+  color: #9d4e0d;
+}
+#photo {
+  display: block;
+  object-fit: contain;
+  height: 125px;
+  width: 100%;
+  background: #f8f8f8;
+  border-radius: 10px;
+  margin: 14px 0;
+}
+#mobileView {
+  display: none;
+}
+[hidden] {
+  display: none!important;
+}
+@media(max-width:800px) {
+  header {
+    padding: 0 13px;
+    height: 62px;
+  }
+  header .group span,header .group strong,.actions svg {
+    display: none;
+  }
+  header button {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  #mobileView {
+    display: flex;
+  }
+  .workspace {
+    height: calc(100dvh - 62px);
+    display: block;
+  }
+  aside,.stage {
+    height: 100%;
+    border: none;
+  }
+  .stage {
+    display: none;
+    padding: 0 14px 15px;
+  }
+  body.preview .stage {
+    display: flex;
+  }
+  body.preview aside {
+    display: none;
+  }
+  form {
+    padding: 18px;
+  }
+  input,textarea {
+    font-size: 16px;
+  }
+  .bar {
+    height: 63px;
+  }
+}
+@media(max-width:365px) {
+  header {
+    padding: 0 8px;
+  }
+  header .group:first-child {
+    display: none;
+  }
+  header .actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .devices button {
+    padding: 7px 9px;
+  }
+  }
+#add,.sub+ p {
+  margin-top: 12px;
+}
+#add+p {
+  margin-top: 16px;
+}
+select {width:100%;border:1px solid #cbd6e4;background:#f5f8ff;padding:11px 7px;font:600 13px DM,sans-serif;color:#183898;border-radius:8px;margin:6px 0 12px}
+#add {margin:0 0 16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="group">
+    <svg width="32" viewBox="0 0 40 32" fill="#0779fe" aria-hidden="true"><path d="M0 29 10 3h8L8 29ZM11 29L21 3h8L19 29Z"/><path fill="#00a859" d="M22 29L32 3h8L30 29Z"/></svg>
+    <strong>Keycaps</strong><span>Template editor</span>
+  </div>
+  <div class="group actions">
+    <button id="mobileView">Preview</button>
+    <button id="open">Open HTML</button>
+    <input type="file" id="file" accept=".html,text/html" hidden>
+    <button id="export" class="primary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>
+      Export HTML
+    </button>
+  </div>
+</header>
+<div class="workspace">
+  <aside>
+    <nav class="tabs" aria-label="Edit section">
+      <button data-tab="home">Homepage</button>
+      <button data-tab="workshops">Workshops</button>
+      <button data-tab="style">Style</button>
+    </nav>
+    <form id="panel" autocomplete="off"></form>
+    <p id="status" role="status">Export a copy to keep your edits. Open it here to continue later.</p>
+  </aside>
+  <main class="stage">
+    <div class="bar">
+      <b>Live preview</b>
+      <div class="devices">
+        <button data-width="1440" aria-pressed="true">Desktop</button>
+        <button data-width="393" aria-pressed="false">Mobile</button>
+      </div>
+    </div>
+    <div id="canvas"><div id="frame">
+      <iframe title="Website preview" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </div></div>
+    <p id="dimensions"></p>
+  </main>
+</div>
+<script>
+const template = __SITE__;
+const initial = __LAB__;
+__SCRIPT__
+</script>
+</body>
+</html>

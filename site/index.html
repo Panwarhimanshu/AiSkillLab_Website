@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Skill Lab | Everyday tools. Real skills.</title>
+  <meta name="description" content="Explore practical student workshops in workplace tools, AI and academic productivity.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home">
+          <svg viewBox="0 0 40 32" fill="currentColor" aria-hidden="true">
+            <path d="M0 29 10 3h8L8 29ZM11 29L21 3h8L19 29Z"/>
+            <path class="stripe" d="M22 29L32 3h8L30 29Z"/>
+          </svg><span>AI Skill Lab</span>
+        </a>
+        <nav id="navigation" aria-label="Main">
+          <a href="#home">Home</a>
+          <a href="#workshops">Courses</a>
+          <a href="#tracks">Learning tracks</a>
+          <a href="#plans">Plans</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="tools">
+          <a href="#search" class="searchShortcut" aria-label="Search workshops"></a>
+          <a href="#learning" class="library"></a>
+          <a href="#login" class="accountLink">Log in</a>
+          <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"></button>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer>
+      <div class="wrap foot"></div>
+    </footer>
+    <p id="toast" role="status"></p>
+    <noscript>Please enable JavaScript to browse workshops.</noscript>
+  </div>
+  <template id="art"><img class="caps" alt="" fetchpriority="high" src="assets/keycaps.webp"></template>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
