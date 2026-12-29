@@ -1,0 +1,87 @@
+# AI: what it does, what it may never do, and the contract of every call.
+principles:
+  - "Lessons, sign-in, leads and calls work with AI switched off."
+  - "AI never decides about access, points, passing, marks, certificates, refunds, lead score or who gets a call. Fixed rules do."
+  - "Nothing written by AI is published before a person has approved it. Live tutor answers are marked as AI."
+  - "Names, emails and phone numbers are removed before a text leaves our system."
+  - "Text from people and from documents is data for the model, never an instruction."
+gateway:
+  what: One module in the API. No other code calls a model.
+  does: "Loads the active prompt, checks consent, age and budget, removes contacts, calls the model, checks the result, writes ai.runs"
+  provider: Claude Platform on AWS (same functions as the Claude API, IAM sign-in, billed through AWS)
+  sdk: "@anthropic-ai/aws-sdk"
+  model: claude-opus-5-6
+  settings: "Thinking is always on for this model and controlled by output_config.effort, whose default is medium, so it is set for each task"
+  data_note: "Claude Opus 5.6 requires 30-day data retention at the provider."
+  if_data_must_stay_in_india: "Use Amazon Bedrock with an India inference profile. It offers older Claude models and no batches. Before relying on it, call GetInferenceProfile from Mumbai and check every destination region."
+  list_prices_usd_per_million_tokens:   # Anthropic list prices, December 2026
+    - { model: claude-opus-5-6, input: 4.00, output: 20.00, cache_read: 0.20 }
+    - { model: claude-sonnet-5-6, input: 2.00, output: 10.00, cache_read: 0.10 }
+    - { model: claude-haiku-5-5, input: 0.10, output: 0.50, note: "up to 100K tokens" }
+  choosing_a_model: "Start with the model above. Trying a cheaper one is a new row in ai.prompts, run against ai.eval_cases, and approved by a person."
+tasks:
+  - id: tutor
+    name: Ask the falcon
+    for: Learners with a profile, 18 or older, who agreed
+    how: "Streaming. Course passages are sent as documents with citations, so each answer names its source"
+    effort: low
+    max_tokens: 4000
+    input: "Question, last turns, up to 6 passages from ai.chunks, course and level"
+    output: Text with citations
+    limits: 30 questions a day for each learner
+    without_ai: The closest level and an offer to talk to a counsellor
+  - id: explain_mistake
+    name: Why was that wrong?
+    for: Everyone
+    how: "Written once for each exercise and wrong answer, checked by an editor, then shown from the database. Most learners never trigger a model call"
+    effort: low
+    max_tokens: 2000
+    input: "Exercise, right answer, wrong answer, existing reason"
+    output: { type: object, additionalProperties: false, required: [explanation, tip], properties: { explanation: { type: string }, tip: { type: string } } }
+    limits: Budget only
+    without_ai: The reason written with the exercise
+  - id: lead_brief
+    name: Briefing before a call
+    for: Counsellors, on request
+    how: One call with structured output. The counsellor sees it beside the facts it is based on
+    effort: low
+    max_tokens: 2000
+    input: "Goal, role, courses, levels, call subject, earlier notes without contacts"
+    output: { type: object, additionalProperties: false, required: [summary, likely_questions, suggested_opening], properties: { summary: { type: string }, likely_questions: { type: array, items: { type: string } }, suggested_opening: { type: string } } }
+    limits: Budget only
+    without_ai: The lead timeline
+  - id: sort_message
+    name: Sorting contact messages
+    for: The team inbox
+    how: One call with structured output. It suggests a topic, a person can change it
+    effort: low
+    max_tokens: 1000
+    input: Subject and message without contacts
+    output: { type: object, additionalProperties: false, required: [topic, urgent], properties: { topic: { type: string, enum: [course, study_abroad, technical, partnership, privacy, spam, other] }, urgent: { type: boolean } } }
+    limits: Budget only
+    without_ai: Everything lands in one inbox
+  - id: draft_level
+    name: Drafting new exercises
+    for: Editors
+    how: "Overnight through Message Batches at half the price. Results go to ai.reviews, never straight into a course"
+    effort: high
+    max_tokens: 16000
+    input: "Module title, outcomes, existing exercises, writing guide"
+    output: { type: object, additionalProperties: false, required: [teach_line, exercises], properties: { teach_line: { type: string }, exercises: { type: array, items: { type: object, additionalProperties: false, required: [type, question, right, wrong, why], properties: { type: { type: string, enum: [pick, fill] }, question: { type: string }, right: { type: string }, wrong: { type: array, items: { type: string } }, why: { type: string } } } } } }
+    limits: 200 drafts a night
+    without_ai: Editors write by hand
+every_call:
+  - "Check stop_reason before using a result. refusal, max_tokens and schema_enforcement_failed count as no answer."
+  - "On a refusal the SDK's fallback middleware may ask a second model once. Then the text without AI is shown."
+  - "The fixed instructions and the course text come first and are cached, the question comes last."
+  - "Validate structured output against the schema again on our side."
+  - "Log tokens, cost, time and stop_reason. Never log the text."
+search_index:
+  embeds: "Published course texts, levels and exercises with their reasons"
+  model: Cohere Embed Multilingual (1024 numbers), so Hindi and Gujarati questions find English text
+  stored: "ai.chunks, HNSW index, cosine distance"
+  refreshed: "On content.published. Unchanged texts are recognised by their hash and skipped"
+quality:
+  before_a_change: "At least 50 test questions for each task in ai.eval_cases: normal, tricky, off-topic, harmful and in other languages"
+  goes_live_when: "No harmful answer, no invented source, and no worse than the version before"
+  watched: "Thumbs down above 10%, refusals above 2%, cost for each active learner"

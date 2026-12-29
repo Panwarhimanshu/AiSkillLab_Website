@@ -1,0 +1,277 @@
+# Events and the pipelines that react to them.
+# An event is written to integration.outbox in the same transaction as the change it describes.
+# A relay copies it to the queues. Consumers may see an event twice, so each one must be safe to repeat.
+events:
+  answers.saved:     { when: Someone finished the opening questions, subject: learner, carries: [course_id, goal, role], used_by: [reporting] }
+  level.finished:    { when: A level was counted, subject: learner, carries: [course_id, level, first_time, points], used_by: [lead_score, reporting] }
+  account.activated: { when: "Contacts, profile, terms and, under 18, the guardian are complete", subject: user, carries: [], used_by: [crm, messages, reporting] }
+  guardian.asked:    { when: A guardian was asked for consent, subject: user, carries: [], used_by: [messages] }
+  guardian.decided:  { when: "A guardian agreed, declined or withdrew", subject: user, carries: [decision], used_by: [messages, crm] }
+  order.placed:      { when: A student confirmed a quote, subject: order, carries: [], used_by: [payments] }
+  payment.verified:  { when: Razorpay confirmed the right amount, subject: order, carries: [], used_by: [messages, crm, reporting] }
+  payment.returned:  { when: A second or wrong payment arrived, subject: order, carries: [payment], used_by: [payments, messages] }
+  access.granted:    { when: A student may use a course, subject: enrolment, carries: [course_id], used_by: [lms, messages, reporting] }
+  access.ended:      { when: Access was taken back, subject: enrolment, carries: [], used_by: [lms, messages] }
+  assessment.finished: { when: A try was scored, subject: enrolment, carries: [passed], used_by: [messages, reporting] }
+  project.submitted: { when: A project was handed in, subject: enrolment, carries: [], used_by: [messages] }
+  project.marked:    { when: A trainer accepted or returned a project, subject: enrolment, carries: [accepted], used_by: [messages] }
+  course.completed:  { when: The trainer recommended the student, subject: enrolment, carries: [], used_by: [messages, crm, reporting] }
+  certificate.fee_due: { when: Everything is met and a fee is open, subject: certificate, carries: [], used_by: [messages] }
+  certificate.issued: { when: The PDF was issued, subject: certificate, carries: [], used_by: [messages, crm] }
+  refund.requested:  { when: A student asked for money back, subject: refund, carries: [], used_by: [messages] }
+  refund.decided:    { when: Staff approved or declined, subject: refund, carries: [approved], used_by: [payments, messages] }
+  refund.processed:  { when: Razorpay confirmed the refund, subject: refund, carries: [], used_by: [messages, crm] }
+  consent.changed:   { when: A privacy choice was made or changed, subject: learner, carries: [purpose, granted], used_by: [crm, messages] }
+  lead.changed:      { when: "Stage, owner, score or interest changed", subject: lead, carries: [fields], used_by: [crm] }
+  call.requested:    { when: A new call was asked for, subject: call_request, carries: [], used_by: [leads, crm, messages] }
+  call.changed:      { when: "A call was moved, confirmed or finished", subject: call_request, carries: [status], used_by: [calendar, crm, messages] }
+  lead.counted:      { when: The CRM confirmed a call request, subject: lead, carries: [], used_by: [reporting] }
+  course.opened:     { when: A course opened for the first time, subject: course, carries: [], used_by: [messages, edge_cache] }
+  content.submitted: { when: A draft is ready for review, subject: course_version, carries: [], used_by: [messages] }
+  content.returned:  { when: A draft was sent back with comments, subject: course_version, carries: [], used_by: [messages] }
+  contact.received:  { when: The contact form was sent, subject: contact_message, carries: [], used_by: [ai_sorting, messages] }
+  content.published: { when: A course version went live, subject: course, carries: [version_id], used_by: [edge_cache, search_index, reporting] }
+  privacy.requested: { when: Someone asked about their data, subject: privacy_request, carries: [kind], used_by: [privacy, messages] }
+  user.erased:       { when: A person was erased, subject: user, carries: [], used_by: [crm, lms, messages, calendar] }
+
+queues:
+  codes:       { for: One-time codes, workers: own pool so nothing can delay a sign-in, tries: 3 within 60 seconds, then: the learner sees a clear message and can try again }
+  payments:    { for: "Rechecks, returned payments, refunds", workers: own pool, tries: "after 1, 2, 5, 15 and 60 minutes, then hourly for 3 days", then: "the order expires. A late payment is still accepted" }
+  messages:    { for: "Email, SMS, WhatsApp", workers: shared, tries: "5: after 1 min, 5 min, 30 min, 2 h, 12 h", then: "marked failed and shown in the staff console" }
+  connectors:  { for: "CRM, LMS, calendar", workers: "one at a time for each person, so changes arrive in order", tries: "8 over 3 days", then: "marked dead, a person decides in the staff console" }
+  background:  { for: "Lead score, search index, AI sorting, reports", workers: shared, tries: "5 with growing pauses", then: dead-letter queue and an alert }
+
+pipelines:
+  - name: First visit and opening questions
+    id: opening_questions
+    starts: Someone taps Get started or a course logo
+    result: A suggested course and a plan, without an account
+    steps:
+      - { who: Website, does: "Asks for a visitor cookie on the first saved answer, not before", api: startVisit, writes: [learning.learners, identity.visitors] }
+      - { who: Website, does: "Loads the current questions with the falcon's replies", api: getQuestionnaire, reads: [profiling.questions, profiling.options] }
+      - { who: Visitor, does: "Answers goal, daily life and interests. Each answer is saved straight away", api: saveAnswers, writes: [profiling.answers, learning.learners] }
+      - { who: API, does: "Adds up the weights of the chosen answers and returns the four best courses. Live courses win a tie", api: getSuggestions, reads: [profiling.option_courses, catalog.courses] }
+      - { who: Visitor, does: "Picks a logo, answers that course's own question, sets a pace and a quiet moment", api: saveAnswers, emits: answers.saved }
+    if_it_fails: Answers stay in the browser and are sent again. A returning visitor only gets the question of a new course.
+
+  - name: Playing a level
+    id: play_level
+    starts: Someone opens a level
+    result: Progress, points and a streak that are right on every device
+    steps:
+      - { who: API, does: "Checks the order and the gate, deals the exercises, sends them without answers", api: startLevel, calls: api.start_level, writes: [learning.level_runs] }
+      - { who: Visitor or learner, does: Answers one exercise at a time, api: answerExercise, writes: [learning.attempts] }
+      - { who: API, does: "Grades it and returns right or wrong, the reason and the right answer. Wrong ones come back at the end", api: answerExercise, reads: [catalog.exercises] }
+      - { who: API, does: "Checks that every exercise was answered, then counts level, points and day in one transaction", api: finishLevel, calls: api.finish_level, writes: [learning.points, learning.course_progress, learning.daily_activity], emits: level.finished }
+      - { who: Website, does: "Shows the result. After level 5 without a profile it offers one, with Maybe later beside it" }
+    if_it_fails: "Every request carries an Idempotency-Key. On a bad connection answers wait in the browser and are sent again. Counting twice is impossible, because one run can only pay once."
+
+  - name: Registering
+    id: join
+    starts: "Someone chooses Google, mobile or email, usually after the first activity"
+    result: An active account that owns the earlier progress. Its contact goes to the CRM
+    steps:
+      - { who: Visitor, does: "Signs up with Google, or with a code to mobile or email", api: join, writes: [identity.verifications] }
+      - { who: Google, does: "Returns a confirmed email. The API checks state, nonce and signature", api: googleReturn, writes: [identity.logins] }
+      - { who: API, does: "Creates the account in state registering and moves the visitor's progress to it", api: verifyCode, calls: api.claim_learner, writes: [identity.users, identity.user_contacts, identity.sessions] }
+      - { who: Student, does: "Gives name and age band, accepts the terms, confirms the second contact. Permission to be contacted is a separate box, not ticked", api: completeProfile, writes: [identity.users, learning.learners, privacy.consents] }
+      - { who: Database, does: "Names the next missing step, or makes the account active", calls: api.refresh_account, emits: account.activated }
+      - { who: Worker, does: "Sends the contact to the CRM, marked do not contact when there is no consent", queue: connectors, writes: [crm.leads, integration.deliveries] }
+    if_it_fails: "A half-finished registration can be continued at any time. An email that already has an account continues as that account, because the code or Google proves it."
+
+  - name: Consent of a guardian
+    id: guardian
+    starts: A student under 18 completes the profile
+    result: An active account with proof of consent, or no account
+    steps:
+      - { who: Student, does: Names a parent or guardian, api: askGuardian, writes: [privacy.guardian_consents], emits: guardian.asked }
+      - { who: Worker, does: Sends the guardian a personal link that works for 7 days, queue: messages, writes: [messaging.messages] }
+      - { who: Guardian, does: "Reads what is stored and why, proves who they are, agrees or declines", api: decideGuardian, reads: [privacy.notices] }
+      - { who: Database, does: "Stores method, proof and time, then checks the account again", calls: api.decide_guardian, writes: [privacy.guardian_consents], emits: guardian.decided }
+      - { who: Guardian, does: Can withdraw with the same link after a fresh code. The account pauses at once, api: decideGuardian, calls: api.decide_guardian }
+    if_it_fails: "No answer after 7 days: the student can ask again. To decide: which proof is accepted."
+
+  - name: Signing in
+    id: login
+    starts: Someone chooses I already have an account
+    result: A session on this device, with progress from both sides combined
+    steps:
+      - { who: Learner, does: Enters the email. The answer is the same whether or not it has a profile, api: login, writes: [identity.verifications] }
+      - { who: Learner, does: Types the code, api: verifyCode, writes: [identity.sessions] }
+      - { who: API, does: Adds progress made on this device before signing in, calls: api.claim_learner, writes: [learning.course_progress] }
+    if_it_fails: "Lost access to the email: a counsellor checks the person by phone and starts a change of contact, which is logged."
+
+  - name: Enrolling and paying
+    id: enrol
+    starts: A student chooses a course
+    result: "One payment, one receipt, access on the website and in the LMS"
+    steps:
+      - { who: API, does: "Free course: enrols straight away", api: enrolFree, calls: api.enrol_free, writes: [learning.enrolments], emits: access.granted }
+      - { who: Student, does: "Paid course: sees price, tax and refund rules, valid for 30 minutes", api: makeQuote, calls: api.make_quote, writes: [commerce.quotes] }
+      - { who: Student, does: "Confirms. An order that is already open is used again", api: placeOrder, calls: api.place_order, writes: [commerce.orders], emits: order.placed }
+      - { who: Razorpay, does: Takes the payment in its own window. We never see card details }
+      - { who: API, does: "Asks Razorpay itself whether the money arrived. The browser alone is never believed", api: returnFromPayment, calls: api.confirm_payment, writes: [commerce.payments, commerce.receipts, learning.enrolments], emits: payment.verified }
+      - { who: Website, does: "Not yet confirmed: shows pending and looks again", api: getOrder }
+      - { who: Worker, does: Checks open orders again and handles the Razorpay webhook. Whoever comes first unlocks, queue: payments, calls: api.confirm_payment, reads: [commerce.orders] }
+      - { who: Worker, does: Enrols the student in the LMS, queue: connectors, writes: [integration.external_ids, learning.enrolments] }
+    if_it_fails: "LMS down: access is saved here and the enrolment is tried again. Paid twice: the second payment is sent back by itself. Wrong amount: nothing opens and the money goes back."
+
+  - name: Learning and passing
+    id: learn_and_pass
+    starts: An enrolled student opens the course
+    result: A completed course, confirmed by a trainer
+    steps:
+      - { who: API, does: "Opens lessons only for an active account with an active enrolment, checked on the server", api: getCourseRoom, reads: [learning.enrolments, catalog.lessons] }
+      - { who: LMS, does: Reports how much of each recording was watched, api: receiveWebhook, writes: [learning.lesson_progress] }
+      - { who: Student, does: Does the exercises of each lesson, api: answerLessonExercise, writes: [learning.lesson_answers] }
+      - { who: Student, does: "Takes the assessment, once 80% of every recording and all exercises are done", api: startAssessment, calls: api.start_assessment, writes: [learning.assessment_tries, learning.assessment_answers] }
+      - { who: Database, does: "Scores it. Below 80% it lists the missed topics", api: finishAssessment, calls: api.finish_assessment, writes: [learning.revisions], emits: assessment.finished }
+      - { who: Student, does: "Revises these topics and tries again, as often as needed", api: markRevised, writes: [learning.revisions] }
+      - { who: Student, does: "Hands in the project, if the course has one", api: submitProject, writes: [learning.project_submissions], emits: project.submitted }
+      - { who: Trainer, does: "Accepts it, or returns it with comments", api: markProject, writes: [learning.project_submissions], emits: project.marked }
+      - { who: Trainer, does: Recommends the student. This records the completion, api: recommendStudent, calls: api.recommend, writes: [learning.recommendations, learning.enrolments], emits: course.completed }
+    if_it_fails: "An interrupted try continues where it stopped. If the LMS reports late, the student can ask it for a fresh report. Passing alone never issues a certificate."
+
+  - name: Issuing a certificate
+    id: certificate
+    starts: An administrator opens the list of completed work
+    result: One PDF that anyone can verify
+    steps:
+      - { who: Administrator, does: Selects a student, api: selectCertificate, calls: api.select_certificate, writes: [certification.certificates] }
+      - { who: Database, does: "Checks all five needs. Something missing: the student sees what, and the certificate moves on by itself once it is done", calls: api.advance_certificate, reads: [learning.lesson_progress, learning.assessment_tries, learning.project_submissions] }
+      - { who: Operations Head or Super Admin, does: "Can waive one requirement with a written reason", api: allowException, calls: api.allow_exception, writes: [certification.exceptions, ops.audit_log] }
+      - { who: Database, does: "Fee due: asks the student to pay. Same quote, order and receipt as a course", emits: certificate.fee_due }
+      - { who: Administrator, does: "Issues. The PDF is made with the QR code, stored, and its fingerprint kept", api: issueCertificate, calls: api.issue_certificate, writes: [certification.certificates], emits: certificate.issued }
+      - { who: Anyone, does: "Scans the code or types the ID and sees name, course, date and valid or revoked", api: verifyCertificate, calls: api.verify_certificate }
+    if_it_fails: "Issuing twice returns the same certificate. A mistake is revoked with a reason and the page says so."
+
+  - name: Asking for a refund
+    id: refund
+    starts: A student asks for money back
+    result: "A decision with a reason, and the money if approved"
+    steps:
+      - { who: Student, does: Chooses the order and gives a reason, api: askRefund, calls: api.ask_refund, writes: [commerce.refund_requests], emits: refund.requested }
+      - { who: Staff, does: "See days since payment, progress, certificates and the rules that applied at purchase", api: listRefunds, reads: [commerce.refund_policies] }
+      - { who: Operations Head, does: "Approves an amount, or declines. The reason is shown to the student", api: decideRefund, calls: api.decide_refund, writes: [commerce.refund_requests], emits: refund.decided }
+      - { who: Worker, does: Orders the refund at Razorpay with our request id, queue: payments, writes: [integration.deliveries] }
+      - { who: Razorpay, does: "Confirms it. A full refund ends access here and in the LMS", api: receiveWebhook, calls: api.finish_refund, writes: [commerce.orders, learning.enrolments], emits: refund.processed }
+    if_it_fails: "The refund is tried again and can never be paid twice. To decide: window, progress limit, partial refunds, certificates and bundles."
+
+  - name: Interest in an upcoming course
+    id: interest
+    starts: Someone leaves an email address on an upcoming course
+    result: One email on opening day
+    steps:
+      - { who: Visitor, does: "Leaves an email address. No account, no phone", api: registerInterest, writes: [crm.course_interest] }
+      - { who: Academy Head, does: Opens the course, api: openCourse, calls: api.open_course, writes: [catalog.courses], emits: course.opened }
+      - { who: Worker, does: "Sends each address one email and marks it", queue: messages, writes: [messaging.messages, crm.course_interest] }
+    if_it_fails: "The mark and the dedupe key prevent a second email, even if the course closes and opens again. Every email has an unsubscribe link, which works without signing in."
+
+  - name: Contacts and leads in the CRM
+    id: lead_to_crm
+    starts: "account.activated, call.requested, payment.verified, course.completed or consent.changed"
+    result: The right counsellor sees the right person, with context
+    steps:
+      - { who: Worker, does: "Sends contacts, call requests and changes. The CRM's id is remembered, so the next change updates the same record", queue: connectors, writes: [integration.deliveries, integration.external_ids] }
+      - { who: CRM, does: "Confirms a call request. Only now it counts as a lead", calls: api.count_lead, writes: [crm.leads, crm.lead_events], emits: lead.counted }
+      - { who: Worker, does: "Updates the score from fixed, visible rules, chooses the office by city and the counsellor with the fewest open leads", queue: background, writes: [crm.leads], reads: [identity.branches, identity.staff], emits: lead.changed }
+      - { who: CRM, does: "Reports stage and owner changes back", api: receiveWebhook, writes: [integration.incoming, crm.leads, crm.lead_events] }
+      - { who: Nightly job, does: "Compares both sides and lists differences", writes: [ops.job_runs] }
+    if_it_fails: "The website never waits for the CRM. Failed deliveries are tried for 3 days. Our side owns contact details and consent, the CRM owns stage and owner."
+
+  - name: Talk to an expert
+    id: call_request
+    starts: The call form is sent, with or without a profile
+    result: A confirmed call at a time that suits
+    steps:
+      - { who: Guest, does: Confirms the mobile number with a code. Signed-in students skip this, api: verifyCallPhone, writes: [identity.verifications] }
+      - { who: Visitor, does: "Sends subject, course, day and time of day, and agrees to be contacted. Without agreement nothing is sent or saved", api: requestCall, calls: api.request_call, writes: [crm.call_requests], emits: call.requested }
+      - { who: Worker, does: "Sends it to the CRM. When the CRM confirms, it counts as a lead", queue: connectors, calls: api.count_lead, writes: [crm.call_requests, crm.leads], emits: lead.counted }
+      - { who: Worker, does: "Sends the reference number, assigns a counsellor", queue: messages, writes: [messaging.messages, crm.call_requests] }
+      - { who: Counsellor, does: Confirms an exact time, api: updateCall, writes: [crm.call_requests], emits: call.changed }
+      - { who: Worker, does: "Puts it in the counsellor's calendar, sends a confirmation and a reminder", queue: connectors, writes: [integration.external_ids, messaging.messages] }
+      - { who: Counsellor, does: Notes the result and the next step, api: updateCall, writes: [crm.call_requests, crm.lead_events], emits: call.changed }
+    if_it_fails: "CRM offline: the request is kept and tried again. Asking again about the same subject updates the open request. Unconfirmed requests older than one working day go to the branch manager."
+
+  - name: Sending a message
+    id: send_message
+    starts: Any pipeline that writes to a person
+    result: One message, to someone who may receive it
+    steps:
+      - { who: Worker, does: "Asks whether we may write: consent for offers, no dead address, no opt-out", calls: api.may_message, reads: [messaging.suppressions, privacy.consents] }
+      - { who: Worker, does: "Holds offers outside 10:00 to 19:00 in the person's time zone. Codes and call reminders go at once", writes: [messaging.messages] }
+      - { who: Worker, does: "Fills the approved template and hands it to the provider with a dedupe key", queue: messages, reads: [messaging.templates] }
+      - { who: Provider, does: "Reports delivered, bounced or complained", api: receiveWebhook, writes: [integration.incoming, messaging.messages, messaging.suppressions] }
+    if_it_fails: "SMS codes switch to the second provider after 20 seconds without an accepted request. A hard bounce blocks the address."
+
+  - name: Publishing a lesson
+    id: publish_content
+    starts: "A trainer starts a new version, by hand or from an AI draft"
+    result: "Better lessons in English and Hindi, without breaking anyone's progress"
+    steps:
+      - { who: Trainer, does: "Copies the live version and edits lessons, exercises, assessment and project in both languages", api: createVersion, writes: [catalog.course_versions, catalog.lessons, catalog.exercises, catalog.translations] }
+      - { who: Worker, does: "Drafts exercises overnight on request and puts them in the review queue", queue: background, writes: [ai.runs, ai.reviews] }
+      - { who: API, does: "Checks: every exercise solvable, a reason for each answer, each assessment question linked to a lesson", api: saveVersion }
+      - { who: Trainer, does: Submits. Missing Hindi texts stop it here, api: submitVersion, calls: api.submit_version, emits: content.submitted }
+      - { who: Academy Head, does: "Approves, or returns it with comments. Nobody reviews their own work", api: reviewVersion, calls: api.review_version, writes: [catalog.version_reviews, catalog.course_versions, catalog.courses], emits: content.published }
+      - { who: Trainer, does: "Returned: revises and submits again", api: saveVersion, reads: [catalog.version_reviews] }
+      - { who: Worker, does: "Clears the edge cache, rebuilds pages and search index", queue: background, writes: [ai.chunks] }
+    if_it_fails: "Learners see the last approved version until the new one is approved. Students in the middle of a course finish the version they started."
+
+  - name: Asking the falcon tutor
+    id: ask_tutor
+    starts: A learner with a profile asks a question
+    result: A short answer from our own course text, with its source
+    steps:
+      - { who: API, does: "Checks consent, age, daily limit and budget", api: askTutor, reads: [privacy.consents, ai.budgets, ai.runs] }
+      - { who: API, does: "Removes emails and phone numbers from the question, finds the closest course passages", reads: [ai.chunks] }
+      - { who: Claude, does: "Answers from those passages, or says that the course does not cover it. The text streams to the screen", api: askTutor }
+      - { who: API, does: "Stores the turn, the passages used, tokens and cost", writes: [ai.messages, ai.runs] }
+      - { who: Learner, does: Rates the answer or asks for a counsellor, api: rateAnswer, writes: [ai.messages] }
+    if_it_fails: "No model or budget left: the falcon says so and offers the matching level and a call. Lessons never depend on AI."
+
+  - name: Data requests and erasing
+    id: privacy_request
+    starts: "A learner asks for a copy, a correction or erasure, or complains"
+    result: A complete answer within the deadline
+    steps:
+      - { who: Learner, does: Asks in the profile and confirms with a fresh code, api: requestMyData, writes: [privacy.requests], emits: privacy.requested }
+      - { who: Worker, does: "Copy: collects everything into one file with a link that works for 48 hours", queue: background, writes: [privacy.requests] }
+      - { who: Worker, does: "Erase: announces it, waits 7 days in case of a mistake, then erases", calls: api.erase_user, writes: [identity.users, ops.audit_log], emits: user.erased }
+      - { who: Worker, does: "Asks the CRM, calendar and message providers to erase as well and records their answers", queue: connectors, writes: [integration.deliveries] }
+      - { who: Privacy officer, does: "Handles corrections and complaints", api: updatePrivacyRequest, writes: [privacy.requests] }
+    if_it_fails: "Open requests warn at 30 and 60 days. The legal limit is 90 days. Erased people stay erased after a restore, because the list of erased ids is applied again."
+
+  - name: Every night
+    id: nightly
+    starts: "A schedule, 02:00 India time"
+    result: Tidy data and early warnings
+    steps:
+      - { who: Scheduler, does: "Reserves the day in ops.job_runs so each job runs once", writes: [ops.job_runs] }
+      - { who: Worker, does: "Expires orders that stayed unpaid for 3 days, applies the retention rules in small batches and creates next month's partitions", calls: ops.add_partitions, writes: [commerce.orders], reads: [privacy.retention_rules] }
+      - { who: Worker, does: "Checks that points, days and progress agree. Compares orders with Razorpay, enrolments with the LMS, leads with the CRM", reads: [commerce.payments, learning.enrolments, learning.points, learning.daily_activity, integration.external_ids] }
+      - { who: Worker, does: "Refreshes reports: funnel, exercises that most people miss, AI cost", reads: [learning.attempts, ai.runs] }
+    if_it_fails: "The next run catches up. A job that fails two nights in a row alerts the team."
+
+  - name: Releasing software
+    id: release
+    starts: A change is merged
+    result: "In production within the hour, or safely back"
+    steps:
+      - { who: GitHub Actions, does: "Types, unit tests, database rules test, API contract test, security scan" }
+      - { who: GitHub Actions, does: "Builds one image, signs it, deploys to staging, plays a level and a sign-up there" }
+      - { who: Person, does: Approves production }
+      - { who: Deploy, does: "Runs database changes that only add things, then shifts 10% of traffic, then all" }
+      - { who: Deploy, does: Goes back by itself if errors or slow answers rise }
+    if_it_fails: "The old image keeps running. Columns are removed one release later than the code that used them."
+
+  - name: Data breach
+    id: breach
+    starts: An alert or a report
+    result: People and the authority informed in time
+    steps:
+      - { who: On-call engineer, does: "Contains it: revoke sessions and keys, close the hole, keep the logs", writes: [identity.sessions, ops.audit_log] }
+      - { who: Privacy officer, does: "Lists affected people from the audit log", reads: [ops.audit_log] }
+      - { who: Privacy officer, does: "Informs those people and the Data Protection Board without delay, detailed report to the Board within 72 hours" }
+      - { who: Team, does: Writes down the cause and what changes }
+    if_it_fails: Practise this once every six months with made-up data.

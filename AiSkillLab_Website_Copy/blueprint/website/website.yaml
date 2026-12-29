@@ -1,0 +1,63 @@
+# Website structure: every page, how it is built, what it needs.
+# build:  static  = built at publish time and served from the edge
+#         live    = drawn in the browser from the API
+#         server  = drawn on the server for each request
+# access: anyone | profile (confirmed email and phone) | staff
+framework: Next.js (React, TypeScript). Marketing pages are static, the learning area is a client application, the staff console is a separate site.
+sites:
+  - { name: public, host: www.example.com, audience: visitors and learners, search_engines: true }
+  - { name: staff, host: staff.example.com, audience: employees, search_engines: false, sign_in: company single sign-on }
+
+pages:
+  - { path: /, title: Home, site: public, build: static, access: anyone, edge_cache: 5 min, structured_data: [EducationalOrganization, WebSite], blocks: [hero_with_falcon, logo_strip, course_spotlight, course_player, stats, category_grid, category_rows, course_deck, approach, call_to_action, contact_form], api: [listCourses, sendContactMessage] }
+  - { path: /courses, title: All courses, site: public, build: static, access: anyone, edge_cache: 5 min, structured_data: [ItemList, BreadcrumbList], blocks: [search, course_cards], api: [listCourses, search] }
+  - { path: "/category/{slug}", title: One category, site: public, build: static, access: anyone, edge_cache: 5 min, structured_data: [ItemList, BreadcrumbList], blocks: [category_head, search, course_cards], api: [listCourses] }
+  - { path: "/course/{slug}", title: One course, site: public, build: static, access: anyone, edge_cache: 5 min, structured_data: [Course, BreadcrumbList], blocks: [course_head, outcomes, curriculum, audience, related_courses], api: [getCourse, registerInterest, stopInterest] }
+  - { path: /about, title: About, site: public, build: static, access: anyone, edge_cache: 1 day, structured_data: [AboutPage], blocks: [text_cards], api: [] }
+  - { path: /contact, title: Contact, site: public, build: static, access: anyone, edge_cache: 1 day, structured_data: [ContactPage], blocks: [contact_form, office_cards], api: [sendContactMessage, verifyCallPhone, requestCall] }
+  - { path: "/legal/{page}", title: "Privacy, terms, accessibility", site: public, build: static, access: anyone, edge_cache: 1 day, structured_data: [WebPage], blocks: [text], api: [] }
+  - { path: /start, title: Opening questions, site: public, build: live, access: anyone, edge_cache: page shell only, blocks: [falcon_speech, choice_list, logo_grid, plan], api: [startVisit, getQuestionnaire, saveAnswers, getSuggestions] }
+  - { path: "/learn/{slug}", title: Course path, site: public, build: live, access: anyone, edge_cache: page shell only, blocks: [falcon_speech, level_path, profile_gate, today, course_switcher], api: [getPath, getMe] }
+  - { path: "/lesson/{slug}/{level}", title: One level, site: public, build: live, access: "anyone to level 5, then profile", edge_cache: page shell only, blocks: [falcon_speech, exercise, verdict, level_result], api: [startLevel, answerExercise, finishLevel, explainMistake] }
+  - { path: /ask, title: Ask the falcon, site: public, build: live, access: profile, edge_cache: page shell only, blocks: [chat], api: [listConversations, askTutor, rateAnswer] }
+  - { path: /join, title: Register, site: public, build: live, access: anyone, edge_cache: page shell only, blocks: [falcon_speech, join_form, code_form, profile_form], api: [join, googleStart, googleReturn, verifyCode, resendCode, completeProfile, addContact, askGuardian] }
+  - { path: "/guardian/{token}", title: Guardian consent, site: public, build: live, access: anyone with the link, edge_cache: page shell only, blocks: [notice, consent_form], api: [getGuardianRequest, decideGuardian] }
+  - { path: "/checkout/{product}", title: Quote and payment, site: public, build: live, access: profile, edge_cache: page shell only, blocks: [quote, payment_window, order_status], api: [makeQuote, placeOrder, returnFromPayment, getOrder, enrolFree] }
+  - { path: /orders, title: Orders and receipts, site: public, build: live, access: profile, edge_cache: page shell only, blocks: [order_list, refund_form], api: [listOrders, getReceipt, askRefund] }
+  - { path: "/course-room/{slug}", title: Full course, site: public, build: live, access: profile with an enrolment, edge_cache: page shell only, blocks: [requirements, lesson_list, recording, exercise, project_form], api: [getCourseRoom, answerLessonExercise, submitProject] }
+  - { path: "/course-room/{slug}/assessment", title: Assessment, site: public, build: live, access: profile with an enrolment, edge_cache: page shell only, blocks: [exercise, assessment_result, revision_list], api: [startAssessment, answerAssessment, finishAssessment, markRevised] }
+  - { path: "/verify/{certificate_id}", title: Verify a certificate, site: public, build: live, access: anyone, edge_cache: 5 min, blocks: [certificate_status], api: [verifyCertificate] }
+  - { path: /login, title: Sign in, site: public, build: live, access: anyone, edge_cache: page shell only, blocks: [falcon_speech, email_form, code_form], api: [login, googleStart, verifyCode, resendCode] }
+  - { path: /profile, title: My profile, site: public, build: live, access: profile, edge_cache: page shell only, blocks: [totals, my_courses, my_answers, my_devices, privacy_choices], api: [getMe, updateMe, listSessions, endSession, setConsent, requestMyData, logout] }
+
+  - { path: /leads, title: Lead worklist, site: staff, build: live, access: staff, permission: leads.read, blocks: [filters, table, lead_panel], api: [listLeads, getLead, updateLead, addLeadNote, revealContact, briefLead] }
+  - { path: /calls, title: Call requests, site: staff, build: live, access: staff, permission: leads.write, blocks: [day_view, call_panel], api: [listCalls, updateCall] }
+  - { path: /content, title: Courses and levels, site: staff, build: live, access: staff, permission: content.write, blocks: [version_list, level_editor, preview, review_queue], api: [listVersions, createVersion, saveVersion, submitVersion, reviewVersion, openCourse, draftLevels, listReviews, decideReview] }
+  - { path: /marking, title: Projects to mark, site: staff, build: live, access: staff, permission: work.mark, blocks: [work_queue, project_view], api: [listWork, markProject, recommendStudent] }
+  - { path: /certificates, title: Certificates, site: staff, build: live, access: staff, permission: certificates.issue, blocks: [completed_work, requirements, issue_panel], api: [listCertificateWork, selectCertificate, allowException, issueCertificate, revokeCertificate] }
+  - { path: /refunds, title: Orders and refunds, site: staff, build: live, access: staff, permission: orders.read, blocks: [order_search, refund_queue], api: [findOrders, listRefunds, decideRefund] }
+  - { path: /prices, title: Prices and rules, site: staff, build: live, access: staff, permission: prices.manage, blocks: [price_list, bundle_editor, refund_rules], api: [savePrice, saveRefundPolicy] }
+  - { path: /privacy, title: Data requests, site: staff, build: live, access: staff, permission: privacy.handle, blocks: [request_queue], api: [listPrivacyRequests, updatePrivacyRequest] }
+  - { path: /reports, title: Reports, site: staff, build: live, access: staff, permission: reports.read, blocks: [funnel, course_health, ai_costs], api: [getReport] }
+  - { path: /settings, title: "Staff, connectors, AI", site: staff, build: live, access: staff, permission: connectors.manage, blocks: [connector_health, failed_deliveries, staff_roles, ai_budgets], api: [listConnectors, retryDelivery, setStaffRoles, setAiBudget] }
+
+# Reusable building blocks and the data behind each one.
+blocks:
+  falcon_speech: { shows: One line and a pose, data: [catalog.falcon_lines], note: "Read out by the browser's own voice, or by a recorded file when there is one" }
+  logo_grid: { shows: All course logos with four suggestions first, data: [catalog.courses, catalog.media, profiling.option_courses] }
+  course_cards: { shows: "Logo, promise, three outcomes, status, two actions", data: [catalog.courses, catalog.course_versions] }
+  level_path: { shows: "Finished, next and locked levels", data: [catalog.levels, learning.course_progress] }
+  exercise: { shows: "One of five types: pick, fill, build, order, match", data: [catalog.exercises], note: The right answer is not in the page }
+  verdict: { shows: "Right or wrong, the reason, the right answer", data: [learning.attempts, ai.explanations] }
+  profile_gate: { shows: What a free profile adds, data: [catalog.levels] }
+  requirements: { shows: "The five needs of a course, met or open", data: [learning.lesson_progress, learning.assessment_tries, learning.project_submissions, learning.recommendations] }
+  quote: { shows: "Price, tax, total, refund rules", data: [commerce.quotes, commerce.refund_policies] }
+  order_status: { shows: "Pending, paid or returned, and the receipt", data: [commerce.orders, commerce.receipts] }
+  certificate_status: { shows: "Valid, revoked or withdrawn, with name, course and date", data: [certification.certificates] }
+  chat: { shows: Conversation with sources, data: [ai.conversations, ai.messages, ai.chunks] }
+
+every_page:
+  language: "English and Hindi from the start: /hi uses the same pages with catalog.translations. Gujarati can follow the same way"
+  accessibility: "WCAG 2.2 AA: keyboard for every exercise, spoken feedback for screen readers, reduced motion respected"
+  speed_targets: { largest_paint: 2.5 s, response_to_tap: 200 ms, layout_shift: 0.1, measured_on: mid-range Android on 4G }
+  security_headers: [Content-Security-Policy with nonces, Strict-Transport-Security, X-Content-Type-Options, Referrer-Policy, "frame-ancestors 'none'"]

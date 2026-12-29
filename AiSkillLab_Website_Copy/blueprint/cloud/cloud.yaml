@@ -1,0 +1,62 @@
+# Hosting on AWS, Mumbai (ap-south-1), with copies in Hyderabad (ap-south-2).
+# Sizes are a starting point for a few thousand learners a day. Measure, then adjust.
+shape: "One codebase, one image, three ways to run it: web, api, worker. Split a part off only when it needs its own release rhythm or scaling."
+accounts:
+  - { name: production, for: Real learners }
+  - { name: staging, for: Tests with invented people. Never a copy of real data }
+  - { name: security, for: "Logs and backups that production cannot delete" }
+network:
+  - { zone: Edge, holds: "Route 53, CloudFront, AWS WAF", reachable_from: internet }
+  - { zone: Public subnets, holds: Application Load Balancer, reachable_from: CloudFront only }
+  - { zone: "Private subnets, 2 zones", holds: "ECS services", reachable_from: load balancer }
+  - { zone: "Data subnets, 2 zones", holds: "Aurora, Valkey", reachable_from: ECS services only }
+services:
+  - { part: Edge and protection, service: "CloudFront, AWS WAF", start_with: "Rate rule for /v1/join and /v1/login, managed rule sets", grows_by: itself, if_it_stops: Global service }
+  - { part: "Files: pages, logos, audio, exports", service: S3, start_with: "Private buckets, versions on. Receipts, certificates and projects only through links that work for 5 minutes", grows_by: itself, if_it_stops: Copy in Hyderabad }
+  - { part: Website and API, service: ECS on Fargate, start_with: "2 tasks, 1 vCPU and 2 GB each, in 2 zones", grows_by: "CPU above 60% or 500 requests a minute for each task, up to 12", if_it_stops: The other zone carries on }
+  - { part: Workers, service: ECS on Fargate, start_with: "1 task for codes, 1 for payments, 1 for the rest", grows_by: age of the oldest message, if_it_stops: Messages wait in the queue }
+  - { part: Database, service: Aurora PostgreSQL 18 (serverless), start_with: "1 writer and 1 reader in different zones, 0.5 to 8 ACU", grows_by: "itself, then a larger maximum", if_it_stops: The reader takes over }
+  - { part: "Cache, limits, sessions", service: ElastiCache for Valkey, start_with: "1 primary and 1 replica, smallest size", grows_by: memory above 70%, if_it_stops: "Slower, still correct" }
+  - { part: Queues, service: SQS with dead-letter queues, start_with: 5 queues, grows_by: itself, if_it_stops: The outbox keeps the events }
+  - { part: Schedules, service: EventBridge Scheduler, start_with: "Nightly jobs, call reminders", grows_by: itself, if_it_stops: The next run catches up }
+  - { part: Email, service: Amazon SES, start_with: Own sending domain, grows_by: sending limit on request, if_it_stops: Second provider }
+  - { part: AI, service: "Claude Platform on AWS, Amazon Bedrock for embeddings", start_with: Monthly spend limit, grows_by: ai.budgets, if_it_stops: Fixed texts }
+  - { part: Keys and secrets, service: "KMS, Secrets Manager", start_with: "One key for contacts, one for backups, rotation on", grows_by: "-", if_it_stops: Values stay in memory for 1 hour }
+  - { part: Watching, service: "CloudWatch with OpenTelemetry, CloudTrail", start_with: "Traces for 10% of requests, all errors", grows_by: "-", if_it_stops: "-" }
+  - { part: Building and releasing, service: "GitHub Actions, Terraform, ECR", start_with: "Short-lived AWS access through OIDC, no stored keys", grows_by: "-", if_it_stops: Running version is not affected }
+targets:      # our aims, to be proven by tests
+  - { what: Available, aim: "99.9% a month, about 43 minutes of downtime" }
+  - { what: API answer, aim: "95% under 300 ms, without AI" }
+  - { what: Code on the phone, aim: 95% within 20 seconds }
+  - { what: Data lost in the worst case, aim: "1 minute inside the region, 24 hours if all of Mumbai is lost" }
+  - { what: Back after a disaster, aim: "15 minutes for a zone, 8 hours for the region" }
+backups:
+  - "Database: continuous, any moment of the last 14 days, plus a daily copy in Hyderabad kept for 35 days."
+  - "A restore is practised every three months into an empty account. A backup nobody has restored is only a hope."
+alerts:
+  - { when: "Codes confirmed fall below 70% of codes sent for 10 minutes", who: on-call }
+  - { when: "API errors above 1% for 5 minutes", who: on-call }
+  - { when: "Oldest event in the outbox older than 5 minutes", who: on-call }
+  - { when: "A paid order without access for 2 minutes", who: on-call }
+  - { when: "Orders and Razorpay disagree in the nightly check", who: operations }
+  - { when: "An LMS enrolment is open for more than 1 hour", who: operations }
+  - { when: "A CRM delivery is dead", who: sales operations }
+  - { when: "AI spend above 80% of the daily budget", who: product }
+  - { when: "Full contacts shown more than 50 times a day by one person", who: privacy officer }
+elsewhere:    # the same shape on other clouds
+  - { aws: ECS on Fargate, azure: Container Apps, google: Cloud Run }
+  - { aws: Aurora PostgreSQL, azure: Database for PostgreSQL, google: AlloyDB }
+  - { aws: ElastiCache for Valkey, azure: Azure Managed Redis, google: Memorystore for Valkey }
+  - { aws: SQS and EventBridge, azure: Service Bus, google: "Pub/Sub and Cloud Tasks" }
+  - { aws: CloudFront and WAF, azure: Front Door, google: Cloud CDN and Cloud Armor }
+  - { aws: S3, azure: Blob Storage, google: Cloud Storage }
+environments:
+  settings: "Same names everywhere, different values: DATABASE_URL, VALKEY_URL, CONTACT_KEY_ID, HASH_KEY_REF, PUBLIC_ORIGIN, STAFF_ORIGIN, ANTHROPIC_AWS_WORKSPACE_ID, AWS_REGION"
+  never: "No demo codes outside a developer's own computer. Production refuses to start with OTP_DEMO set."
+build_order:
+  - { phase: 1, name: Solid ground, contains: "Accounts, network, database, catalog import from today's lessons.js, public pages, visitor progress, levels" }
+  - { phase: 2, name: Accounts and leads, contains: "Google, mobile and email sign-up, terms, guardian consent, sessions, call requests, CRM, interest in upcoming courses, staff console for leads" }
+  - { phase: 3, name: Enrol and pay, contains: "Prices, quotes, Razorpay, receipts, access, LMS connector, refunds" }
+  - { phase: 4, name: Learn and certify, contains: "Full lessons, assessments, revision, projects, marking, certificates, public verification" }
+  - { phase: 5, name: Care and content, contains: "Editor with Hindi and review, data requests, WhatsApp, calendar, reports" }
+  - { phase: 6, name: AI, contains: "Search index, reviewed explanations, tutor, call briefing, drafting" }

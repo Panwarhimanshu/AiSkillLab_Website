@@ -1,0 +1,27 @@
+# What we know about people: why, where, who sees it and for how long.
+# Law: India's Digital Personal Data Protection Act 2023 and Rules 2025. The main duties apply from May 2027.
+data:
+  - { what: Name, why: "Greeting, calls", asked: Creating a profile, stored: identity.users, protection: normal, seen_by: "learner, counsellor", kept: until erased or 3 quiet years }
+  - { what: "Email, phone", why: "Sign-in codes, calls", asked: Creating a profile, stored: identity.user_contacts, protection: "encrypted field by field, found by keyed hash", seen_by: "learner. Staff see a masked form, and showing it in full is logged", kept: until erased or 3 quiet years }
+  - { what: "Goal, daily life, interests", why: Suggest a course, asked: Opening questions, stored: "learning.learners, profiling.answers", protection: normal, seen_by: "learner, counsellor", kept: "180 days without a profile, then as above" }
+  - { what: "Pace, quiet moment", why: "Daily goal, suggested call time", asked: Opening questions, stored: learning.learners, protection: normal, seen_by: "learner, counsellor", kept: as above }
+  - { what: Age band (under 18 or not), why: Parental consent is the law, asked: Creating a profile, stored: learning.learners, protection: normal, seen_by: "learner, privacy officer", kept: as above }
+  - { what: Parent or guardian, why: Proof of consent for a minor, asked: Only under 18, stored: privacy.guardian_consents, protection: encrypted, seen_by: privacy officer, kept: 3 years after it ends }
+  - { what: Google account id, why: Sign in with Google, asked: Only when chosen, stored: identity.logins, protection: normal, seen_by: nobody, kept: as long as the profile }
+  - { what: "Orders, payments, receipts", why: "Access, tax, refunds", asked: Buying, stored: "commerce.orders, commerce.receipts", protection: No card details. They stay with Razorpay, seen_by: "student, administrator, Operations Head", kept: "8 years, also after erasing. Confirm with the accountant" }
+  - { what: "Recordings watched, assessments, projects", why: "Passing, certificate", asked: Learning, stored: "learning.lesson_progress, learning.assessment_tries, learning.project_submissions", protection: visible to that student only (row level security), seen_by: "student, trainer", kept: "project files 1 year after marking, results as long as the profile" }
+  - { what: Certificate, why: "Proof for employers", asked: Issuing, stored: certification.certificates, protection: "the public page shows name, course, date and status, and only to someone with the ID", seen_by: anyone with the ID, kept: "until erased, then the page says withdrawn" }
+  - { what: Email for a course opening, why: One launch email, asked: On an upcoming course, stored: crm.course_interest, protection: encrypted, seen_by: nobody, kept: 1 year after the email }
+  - { what: "Answers, levels, points, days", why: "Progress, better exercises", asked: Playing, stored: learning schema, protection: visible to that learner only (row level security), seen_by: "learner, counsellor sees levels only", kept: "2 years, then without a link to the person" }
+  - { what: Privacy choices, why: Proof, asked: "Forms, profile", stored: privacy.consents, protection: append-only, seen_by: "learner, privacy officer", kept: as proof after erasing without name or contact }
+  - { what: "Calls, notes, stage", why: Advice, asked: "Call form, counsellor", stored: crm schema, protection: normal, seen_by: "counsellor of that lead, manager of that office", kept: 2 years after the last change }
+  - { what: Questions to the tutor, why: Continue a chat, asked: Tutor, stored: ai.messages, protection: "contacts removed before leaving our system", seen_by: learner. Staff only with the learner's permission, kept: 180 days }
+  - { what: "Device, shortened network address", why: "Security, my devices", asked: Automatically, stored: identity.sessions, protection: address stored as hash, seen_by: learner, kept: 30 days after the session ends }
+not_collected: ["Date of birth", "Postal address", "Caste, religion, health", "Identity documents", "Exact location", "Contacts on the phone", "Advertising ids"]
+under_18: ["A parent or guardian confirms first", "No tutor", "No offers", "No usage analytics", "Can the guardian withdraw? Yes, at any time, and the account pauses"]
+ask_a_lawyer:
+  - "Which proof of a guardian's identity and age is enough."
+  - "The refund rules, and how they must be shown before payment."
+  - "The Rules ask for some data and logs to be kept for at least one year. Confirm how that fits with erasing on request and with our shorter periods."
+  - "Whether the academy counts as an educational institution, which has limited exceptions for minors."
+  - "Whether the AI provider may process data outside India under your privacy notice."

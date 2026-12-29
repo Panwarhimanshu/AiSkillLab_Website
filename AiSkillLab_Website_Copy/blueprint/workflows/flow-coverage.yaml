@@ -1,0 +1,77 @@
+# Every box of "AI Skill Academy process flow", and where this schema covers it.
+# status: added   = was missing before the flow was checked
+#         changed = existed, but worked differently
+#         kept    = already covered
+source: AI Skill Academy process flow (diagram)
+stages:
+  - stage: 1. Discover and register
+    steps:
+      - { box: Browse the site and try a tool, status: kept, tables: [catalog.courses, catalog.levels], api: [listCourses, startLevel] }
+      - { box: "Get Started: finish one activity", status: kept, tables: [learning.level_runs], api: [finishLevel], note: "The first level is the activity. After it the website offers a sign-up" }
+      - { box: "Sign up with Google, mobile OTP or email", status: changed, tables: [identity.logins, identity.verifications], api: [join, googleStart, googleReturn, verifyCode], note: Was email and phone together only }
+      - { box: Complete profile and accept terms, status: added, tables: [identity.users, privacy.consents], api: [completeProfile], rules: [api.account_state] }
+      - { box: "Under 18?", status: changed, tables: [learning.learners], rules: [api.account_state] }
+      - { box: Guardian gives verified consent, status: changed, tables: [privacy.guardian_consents], api: [askGuardian, getGuardianRequest, decideGuardian], rules: [api.decide_guardian], note: "Now records asked, given, declined and withdrawn" }
+      - { box: "Account active, contact queued for CRM", status: changed, tables: [crm.leads, integration.outbox], rules: [api.refresh_account], events: [account.activated], note: "A contact, no longer called a lead" }
+  - stage: 2. Enrol and pay
+    steps:
+      - { box: Choose a course, status: kept, tables: [catalog.courses], api: [getCourse] }
+      - { box: "Paid course?", status: added, tables: [commerce.products, commerce.product_courses], rules: [api.enrol_free] }
+      - { box: Review the quote and pay by Razorpay, status: added, tables: [commerce.prices, commerce.quotes, commerce.orders], api: [makeQuote, placeOrder], rules: [api.make_quote, api.place_order], events: [order.placed] }
+      - { box: "Payment verified?", status: added, tables: [commerce.payments], api: [returnFromPayment, receiveWebhook], rules: [api.confirm_payment], events: [payment.verified] }
+      - { box: Show order as pending and recheck, status: added, tables: [commerce.orders], api: [getOrder] }
+      - { box: Issue one receipt and unlock access, status: added, tables: [commerce.receipts, learning.enrolments], api: [getReceipt], rules: [api.confirm_payment], events: [access.granted] }
+      - { box: Student enrolled in the LMS, status: added, tables: [learning.enrolments, integration.external_ids], events: [access.granted] }
+      - { box: "No, it is free", status: added, tables: [learning.enrolments], api: [enrolFree], rules: [api.enrol_free] }
+      - { box: "If the LMS is down, enrolment retries. The student never pays twice", status: added, tables: [integration.deliveries, commerce.payments], rules: [api.confirm_payment, api.place_order], events: [payment.returned] }
+  - stage: 3. Learn and pass
+    steps:
+      - { box: "Watch 80% of the recording, do the exercises", status: added, tables: [catalog.lessons, learning.lesson_progress, learning.lesson_answers], api: [getCourseRoom, answerLessonExercise, receiveWebhook], rules: [api.course_needs] }
+      - { box: Take the assessment, status: added, tables: [catalog.assessments, learning.assessment_tries, learning.assessment_answers], api: [startAssessment, answerAssessment, finishAssessment], rules: [api.start_assessment] }
+      - { box: "Score 80% or more?", status: added, tables: [learning.assessment_tries], rules: [api.finish_assessment], events: [assessment.finished] }
+      - { box: "Revise the missed topics, then retry", status: added, tables: [learning.revisions], api: [markRevised], rules: [api.start_assessment], note: Tries are not limited }
+      - { box: "Submit the project, if required", status: added, tables: [catalog.projects, learning.project_submissions], api: [submitProject], events: [project.submitted] }
+      - { box: Trainer marks work and recommends student, status: added, tables: [learning.project_submissions, learning.recommendations], api: [listWork, markProject, recommendStudent], rules: [api.recommend], events: [project.marked] }
+      - { box: Completion recorded, status: added, tables: [learning.enrolments], rules: [api.recommend], events: [course.completed] }
+  - stage: 4. Earn the certificate
+    steps:
+      - { box: Administrator selects completed work, status: added, tables: [certification.certificates], api: [listCertificateWork, selectCertificate], rules: [api.select_certificate] }
+      - { box: "All needs met?", status: added, tables: [learning.enrolments], rules: [api.course_needs, api.certificate_missing] }
+      - { box: Finish what is missing, status: added, tables: [certification.certificates], api: [getCourseRoom], rules: [api.advance_certificate] }
+      - { box: "Fee due?", status: added, tables: [commerce.products], rules: [api.advance_certificate], events: [certificate.fee_due] }
+      - { box: "Pay the fee, payment verified", status: added, tables: [commerce.orders], api: [makeQuote, placeOrder], rules: [api.confirm_payment] }
+      - { box: Administrator issues one PDF, status: added, tables: [certification.certificates], api: [issueCertificate], rules: [api.issue_certificate], events: [certificate.issued] }
+      - { box: Anyone can verify it by QR code or ID, status: added, tables: [certification.certificates], api: [verifyCertificate], rules: [api.verify_certificate] }
+      - { box: "Exception: Operations Head or Super Admin, with a recorded reason", status: added, tables: [certification.exceptions, ops.audit_log], api: [allowException], rules: [api.allow_exception] }
+  - stage: A. Talk to Expert
+    steps:
+      - { box: "Fill the callback form, guests verify by OTP", status: changed, tables: [identity.verifications], api: [verifyCallPhone, requestCall], rules: [api.request_call], note: Guests were not verified before }
+      - { box: "Agrees to contact? No: request is not sent", status: changed, tables: [privacy.notices], rules: [api.request_call], note: The database refuses it as well }
+      - { box: "Save request, show a reference number", status: kept, tables: [crm.call_requests], api: [requestCall], events: [call.requested] }
+      - { box: "CRM confirms receipt, counts as a lead", status: changed, tables: [crm.leads, crm.call_requests], rules: [api.count_lead], events: [lead.counted], note: "Was a lead as soon as the profile existed" }
+      - { box: Counsellor confirms the time, status: kept, tables: [crm.call_requests], api: [updateCall], events: [call.changed] }
+      - { box: "If the CRM is offline, the request is kept and retried", status: kept, tables: [integration.outbox, integration.deliveries] }
+  - stage: B. Publish a lesson
+    steps:
+      - { box: Trainer drafts in English and Hindi, status: changed, tables: [catalog.course_versions, catalog.lessons, catalog.translations], api: [createVersion, saveVersion, submitVersion], rules: [api.submit_version, api.missing_hindi], events: [content.submitted] }
+      - { box: Academy Head reviews, status: changed, tables: [catalog.version_reviews], api: [reviewVersion], rules: [api.review_version] }
+      - { box: "Returned with comments, revise", status: added, tables: [catalog.version_reviews], api: [reviewVersion], rules: [api.review_version], events: [content.returned] }
+      - { box: New version goes live, status: kept, tables: [catalog.courses], rules: [api.review_version], events: [content.published] }
+  - stage: C. Request a refund
+    steps:
+      - { box: Ask for a refund and give a reason, status: added, tables: [commerce.refund_requests], api: [askRefund], rules: [api.ask_refund], events: [refund.requested] }
+      - { box: "Staff check purchase date, progress and rules", status: added, tables: [commerce.refund_requests, commerce.refund_policies], api: [listRefunds] }
+      - { box: "Approved? No: declined, with the reason shown", status: added, tables: [commerce.refund_requests], api: [decideRefund, listOrders], rules: [api.decide_refund], events: [refund.decided] }
+      - { box: Refund processed, status: added, tables: [commerce.refund_requests, learning.enrolments], rules: [api.finish_refund], events: [refund.processed, access.ended] }
+  - stage: D. Register interest in an upcoming course
+    steps:
+      - { box: Leave an email address, status: changed, tables: [crm.course_interest], api: [registerInterest, stopInterest], note: Needed a profile before }
+      - { box: Course opens for the first time, status: changed, tables: [catalog.courses], api: [openCourse], rules: [api.open_course], events: [course.opened] }
+      - { box: Send one launch email, status: changed, tables: [crm.course_interest, messaging.messages], events: [course.opened], note: "A subscription, never a lead" }
+to_decide:
+  - { from: The diagram, question: "How is guardian consent verified, recorded and withdrawn?", ready: "Three methods, proof, time and withdrawal are stored. Withdrawing pauses the account. The accepted methods are open", stored: "ops.policies, guardian.methods" }
+  - { from: The diagram, question: "Refund window, progress limit, partial refunds, effect on certificates and bundles?", ready: "One field for each. The policy cannot be switched on while one is empty. Until then staff decide case by case", stored: commerce.refund_policies }
+  - { from: This check, question: "Must email and phone both be confirmed before an account is active?", ready: "Set to both, as asked for earlier. The diagram lets people start with one. It is one setting", stored: "ops.policies, signup.contacts" }
+  - { from: This check, question: "Do the five free levels of every course stay?", ready: "Yes. The full lessons of a course need an active account and an enrolment", stored: catalog.levels }
+  - { from: This check, question: "Which LMS, and does it report how much of a recording was watched?", ready: "The connector expects a percentage for each lesson", stored: integration.connectors }
+  - { from: This check, question: "Does a student move to a new version in the middle of a course?", ready: "No. They finish the version they started, new students get the new one", stored: learning.enrolments }

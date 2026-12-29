@@ -1,0 +1,40 @@
+# Sessions, caches and short-lived data.
+# Rule: PostgreSQL is the truth. Everything here can be lost and is rebuilt, only slower.
+sessions:
+  - { name: Visitor, cookie: __Host-visitor, holds: random 256-bit token, lasts: 180 days from last visit, truth: identity.visitors, opens: the five open levels, ends: "when it becomes a profile, or after 180 quiet days" }
+  - { name: Learner, cookie: __Host-session, holds: random 256-bit token, lasts: 90 days from last visit, truth: identity.sessions, opens: "practice levels, courses with access, orders, tutor, profile", ends: "sign out, device removed in the profile, contact changed, profile erased" }
+  - { name: Staff, cookie: __Host-staff, holds: random 256-bit token, lasts: 8 hours and 30 quiet minutes, truth: identity.sessions, opens: staff console by role, ends: "sign out, role changed, account closed in the company directory" }
+session_rules:
+  - "Cookies are HttpOnly, Secure, SameSite=Lax and bound to one host. Scripts cannot read them, and no token is kept in localStorage."
+  - "Only the SHA-256 hash of a token is stored. A stolen database cannot sign in as anyone."
+  - "The token is replaced on every sign-in, so a planted cookie is worthless."
+  - "Requests that change something must carry our own Origin header. This stops other sites from acting for a learner."
+  - "Opaque tokens instead of JWTs, because signing out a device must work at once."
+
+layers:
+  - { layer: Browser, what: "Scripts, styles, logos, poses", key: file name contains a content hash, lasts: 1 year, refreshed_by: a new file name }
+  - { layer: Browser, what: Answers not yet accepted by the server, key: "IndexedDB, one entry per answer with its Idempotency-Key", lasts: until accepted, refreshed_by: "sent again when the connection is back" }
+  - { layer: Edge (CloudFront), what: Marketing pages, key: "path + language", lasts: "5 min, then served stale for up to 1 day while refreshing", refreshed_by: "content.published clears the course, its category, home and the course list" }
+  - { layer: Edge (CloudFront), what: "Public API answers: courses, questionnaire", key: "path + query + language", lasts: 5 min, refreshed_by: content.published }
+  - { layer: Edge (CloudFront), what: Anything with a cookie, key: never stored, lasts: "-", refreshed_by: "Cache-Control: private, no-store" }
+  - { layer: Server memory, what: "Active prompts, feature flags, permissions", key: code, lasts: 30 s, refreshed_by: time }
+  - { layer: Valkey, what: See keys below, key: see below, lasts: see below, refreshed_by: see below }
+
+keys:
+  - { key: "sess:{token_hash}", type: hash, holds: "user, learner, roles, language", ttl: 5 min, truth: identity.sessions, removed_by: "sign-out, role change, erase", if_lost: read again from the database }
+  - { key: "course:{slug}:{version}:{lang}", type: string, holds: published course without answer keys, ttl: 1 day, truth: catalog.course_versions, removed_by: never needed. A new version has a new key, if_lost: built again }
+  - { key: "answers:{version}", type: hash, holds: answer keys for grading on the server, ttl: 1 day, truth: catalog.exercises, removed_by: never needed, if_lost: built again }
+  - { key: "path:{learner}:{course}", type: hash, holds: "highest level, access", ttl: 10 min, truth: learning.course_progress, removed_by: "level.finished, account.activated", if_lost: read again }
+  - { key: "today:{learner}:{day}", type: hash, holds: "levels, points, streak", ttl: 2 days, truth: learning.daily_activity, removed_by: level.finished, if_lost: read again }
+  - { key: "access:{user}:{course}", type: string, holds: "enrolment id, or none", ttl: 1 min, truth: learning.enrolments, removed_by: "access.granted, access.ended, guardian.decided", if_lost: read again }
+  - { key: "google:{state}", type: hash, holds: "nonce and PKCE verifier of a Google sign-in", ttl: 10 min, truth: none, removed_by: first use, if_lost: the person presses the button again }
+  - { key: "certificate:{public_id}", type: string, holds: the public result, ttl: 5 min, truth: certification.certificates, removed_by: "certificate.issued, revoking, user.erased", if_lost: read again }
+  - { key: "rate:{route}:{who}", type: counter, holds: requests in the current window, ttl: length of the window, truth: none, removed_by: time, if_lost: "limits start from zero. Code tries stay limited, because those are counted in identity.verifications" }
+  - { key: "lock:{job}:{day}", type: string, holds: which worker runs a job, ttl: 10 min, truth: ops.job_runs, removed_by: end of job, if_lost: the unique key in ops.job_runs still prevents a second run }
+  - { key: "ai:spend:{task}:{day}", type: counter, holds: money spent today, ttl: 2 days, truth: ai.runs, removed_by: time, if_lost: added up again from ai.runs }
+  - { key: "stream:{conversation}", type: stream, holds: tutor answer while it is being written, ttl: 10 min, truth: ai.messages, removed_by: end of answer, if_lost: the finished answer is in the database }
+rules:
+  - "One course, thousands of readers: a single request rebuilds an expired entry, the others get the old one meanwhile."
+  - "TTLs get up to 10% random extra time, so entries do not all expire in the same second."
+  - "Names, emails and phone numbers never go into a cache. The one exception is the name on a public certificate page, for 5 minutes."
+  - "A payment is never decided from a cache. Orders are always read from the database."
