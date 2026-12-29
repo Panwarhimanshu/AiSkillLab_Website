@@ -1,32 +1,12 @@
-# Kanan AI Skill Academy
+# Learning Academy blueprint
 
-## Run the website
-Needs Node 22.13 or newer. No packages to install.
+Open `academy-schemas.html` for the readable version. The other files are the source for developers.
 
-    cd website
-    node apps/backend/server.mjs          # http://localhost:4321
-    node apps/backend/server.mjs --list   # saved "Talk to Expert" requests
+Run the database and its tests with PostgreSQL 18 and pgvector:
 
-On Windows you can double-click `website/start-academy.cmd`.
+    createdb academy_test
+    psql -v ON_ERROR_STOP=1 -d academy_test -f database/schema.sql -f database/rules-test.sql
 
-## Folders
-| Folder | Contents |
-|---|---|
-| `website/` | The finished page (`index.html`), the server and brand assets |
-| `build/` | Source parts for the page. Edit `parts/`, then run `python build/build.py` |
-| `tests/` | Browser tests. Need Python, `pip install playwright pillow`, and Google Chrome |
-| `history/` | One-off scripts used along the way. They contain local paths and are not expected to run |
+The last line must say `all rules hold`. The tests undo themselves.
 
-`build/index.base.html` is the earlier version of the page that `patch.py` applies the parts to.
-
-## Tests
-`t_flow.py` submits form data, so run it against a throwaway server on port 4398:
-
-    ACADEMY_DB=/tmp/test.db PORT=4398 node website/apps/backend/server.mjs
-    python tests/t_flow.py
-
-`t_live.py`, `t_search.py`, `t_one.py`, `t_fly.py`, `t_centre.py`, `t_play.py` and `t_mobile.py`
-use the site on port 4321.
-
-## Not finished
-Sign In, Enroll, Notify me and the contact forms are simulated. Only "Talk to Expert" saves data.
+`academy-schemas.html` holds a copy of every file. It does not change when you edit the files beside it.
