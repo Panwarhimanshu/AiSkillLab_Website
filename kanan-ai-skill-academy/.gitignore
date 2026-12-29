@@ -1,0 +1,6 @@
+**/apps/backend/data/
+__pycache__/
+tests/output/
+build/check.js
+*.db
+*.log

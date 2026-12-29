@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanan's AI Skill Academy</title>
+<meta name="description" content="Learn AI. Build real skills. Explore 24 programs across four learning categories at Kanan's AI Skill Academy.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCAzMiIgZmlsbD0iIzIzNEI4NSI+PHBhdGggZD0iTTAgMjkgMTAgM2g4TDggMjlaTTExIDI5TDIxIDNoOEwxOSAyOVoiLz48cGF0aCBmaWxsPSIjMDA5QjYzIiBkPSJNMjIgMjlMMzIgM2g4TDMwIDI5WiIvPjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS RESET & VARIABLES ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#234B85;--navy:#142D50;--green:#009B63;--ice:#F1F7FC;--white:#FFFFFF;
+  --text:#172B42;--text-s:#566578;
+  --max-w:1280px;--sp:8px;--radius:12px;
+  --font-h:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --font-b:'Inter',system-ui,-apple-system,sans-serif;
+  --shadow-s:0 1px 3px rgba(20,45,80,.08);
+  --shadow-m:0 4px 16px rgba(20,45,80,.1);
+  --shadow-l:0 8px 32px rgba(20,45,80,.12);
+  --ease:cubic-bezier(.22,.8,.22,1);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{font-family:var(--font-b);color:var(--text);background:var(--white);line-height:1.6;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-h);line-height:1.2;font-weight:700}
+input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+
+/* ===== UTILITY ===== */
+.container{max-width:var(--max-w);margin:0 auto;padding:0 calc(var(--sp)*3)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:calc(var(--sp)*1.5) calc(var(--sp)*3.5);border-radius:calc(var(--sp)*1);font-family:var(--font-h);font-weight:600;font-size:.938rem;transition:all .3s var(--ease);white-space:nowrap}
+.btn-primary{background:var(--blue);color:var(--white)}
+.btn-primary:hover{background:var(--navy);transform:translateY(-1px);box-shadow:var(--shadow-m)}
+.btn-outline{border:1.5px solid var(--blue);color:var(--blue)}
+.btn-outline:hover{background:var(--blue);color:var(--white)}
+.btn-green{background:var(--green);color:var(--white)}
+.btn-green:hover{background:#008553;transform:translateY(-1px)}
+.section-label{font-size:.813rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);margin-bottom:calc(var(--sp)*1.5)}
+.section-title{font-size:clamp(1.75rem,3.5vw,2.5rem);margin-bottom:calc(var(--sp)*2);color:var(--navy)}
+.section-desc{font-size:1.063rem;color:var(--text-s);max-width:640px;line-height:1.7}
+
+/* ===== PRELOADER ===== */
+#preloader{position:fixed;inset:0;z-index:10000;background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s ease}
+#preloader.hide{opacity:0;pointer-events:none}
+.preloader-falcon{width:120px;height:120px;position:relative;margin-bottom:24px}
+.falcon-body{width:100%;height:100%;position:relative}
+.falcon-svg{width:100%;height:100%;animation:falconFloat 1.2s ease-in-out infinite alternate}
+@keyframes falconFloat{0%{transform:translateY(4px) scale(.95)}100%{transform:translateY(-4px) scale(1)}}
+.sparkle{position:absolute;width:6px;height:6px;border-radius:50%;opacity:0;animation:sparkle 1.5s ease-in-out infinite}
+.sparkle:nth-child(1){top:10%;left:0;background:#D4A843;animation-delay:0s}
+.sparkle:nth-child(2){top:0;right:10%;background:var(--blue);animation-delay:.3s}
+.sparkle:nth-child(3){bottom:20%;right:0;background:var(--white);border:1px solid #ddd;animation-delay:.6s}
+.sparkle:nth-child(4){bottom:10%;left:10%;background:#D4A843;animation-delay:.9s}
+@keyframes sparkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1.2)}}
+.preloader-logo{opacity:0;transform:scale(.8);transition:all .5s var(--ease)}
+.preloader-logo.show{opacity:1;transform:scale(1)}
+.preloader-logo svg{width:80px;height:auto}
+#skip-preloader{position:absolute;bottom:40px;font-size:.813rem;color:var(--text-s);background:none;border:none;cursor:pointer;opacity:.6;transition:opacity .3s}
+#skip-preloader:hover{opacity:1}
+
+/* Reduced motion preloader */
+@media(prefers-reduced-motion:reduce){
+  .falcon-svg{animation:none}
+  .sparkle{animation:none}
+  #preloader{transition:none}
+}
+
+/* ===== HEADER ===== */
+#header{position:sticky;top:0;z-index:1000;background:var(--white);transition:box-shadow .3s ease}
+#header.scrolled{box-shadow:var(--shadow-s)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:12px;position:relative}
+.logo svg{width:40px;height:32px;transition:transform .4s var(--ease)}
+.logo-text{font-family:var(--font-h);font-weight:800;font-size:1.25rem;color:var(--navy)}
+.logo::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .4s var(--ease);border-radius:1px}
+.logo:hover svg,.logo:focus-within svg{transform:scale(1.08)}
+.logo:hover::after,.logo:focus-within::after{width:100%}
+.nav-links{display:flex;align-items:center;gap:calc(var(--sp)*0.5)}
+.nav-link{padding:calc(var(--sp)*1) calc(var(--sp)*1.5);font-size:.875rem;font-weight:500;color:var(--text-s);border-radius:8px;transition:all .2s ease;position:relative}
+.nav-link:hover,.nav-link.active{color:var(--blue);background:var(--ice)}
+.nav-link.active::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:20px;height:2px;background:var(--blue);border-radius:1px}
+.nav-link.explore-trigger{display:flex;align-items:center;gap:4px}
+.explore-arrow{transition:transform .3s ease;font-size:.625rem}
+.explore-trigger[aria-expanded="true"] .explore-arrow{transform:rotate(180deg)}
+
+/* Search */
+.nav-search{position:relative}
+.search-toggle{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;transition:background .2s}
+.search-toggle:hover{background:var(--ice)}
+.search-panel{position:absolute;top:calc(100% + 8px);right:0;width:360px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-l);padding:16px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .3s var(--ease);z-index:100}
+.search-panel.open{opacity:1;visibility:visible;transform:translateY(0)}
+.search-input{width:100%;padding:12px 16px 12px 40px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.875rem;transition:border-color .2s;background:var(--ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23566578' viewBox='0 0 24 24'%3E%3Cpath d='M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z' stroke='%23566578' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") 12px center/16px no-repeat}
+.search-input:focus{border-color:var(--blue);outline:none;background-color:var(--white)}
+.search-results{margin-top:12px;max-height:300px;overflow-y:auto}
+.search-result-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer;transition:background .15s}
+.search-result-item:hover{background:var(--ice)}
+.search-result-item .result-cat{font-size:.688rem;color:var(--text-s)}
+
+/* Sign In */
+.btn-signin{padding:calc(var(--sp)*1) calc(var(--sp)*2.5);font-size:.875rem;border-radius:8px;background:var(--blue);color:var(--white);transition:all .2s}
+.btn-signin:hover{background:var(--navy)}
+
+/* Mobile */
+.mobile-toggle{display:none;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;flex-direction:column;gap:5px}
+.mobile-toggle span{width:20px;height:2px;background:var(--text);transition:all .3s;border-radius:1px}
+.mobile-toggle.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.mobile-toggle.open span:nth-child(2){opacity:0}
+.mobile-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* Mega Menu */
+.mega-menu{position:absolute;top:100%;left:0;right:0;background:var(--white);box-shadow:var(--shadow-l);border-top:1px solid #f0f0f0;opacity:0;visibility:hidden;transform:translateY(-4px);transition:all .3s var(--ease);z-index:999}
+.mega-menu.open{opacity:1;visibility:visible;transform:translateY(0)}
+.mega-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:calc(var(--sp)*4) 0}
+.mega-category{padding:calc(var(--sp)*3);border-right:1px solid #f0f4f8}
+.mega-category:last-child{border-right:none}
+.mega-cat-header{display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sp)*2);padding-bottom:calc(var(--sp)*1.5);border-bottom:1px solid #f0f4f8}
+.mega-cat-icon{width:32px;height:32px;flex-shrink:0}
+.mega-cat-title{font-family:var(--font-h);font-weight:700;font-size:.813rem;color:var(--navy)}
+.mega-course{display:block;padding:calc(var(--sp)*1) calc(var(--sp)*1.5);font-size:.813rem;color:var(--text-s);border-radius:6px;transition:all .15s;margin-bottom:2px}
+.mega-course:hover{background:var(--ice);color:var(--blue)}
+
+/* ===== HERO ===== */
+.hero{padding:calc(var(--sp)*10) 0 calc(var(--sp)*8);background:linear-gradient(170deg,var(--white) 60%,var(--ice) 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sp)*8);align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:var(--ice);border-radius:50px;font-size:.75rem;font-weight:600;color:var(--blue);margin-bottom:calc(var(--sp)*3)}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:800;color:var(--navy);margin-bottom:calc(var(--sp)*3);letter-spacing:-.02em;line-height:1.1}
+.hero h1 .accent{color:var(--blue)}
+.hero-desc{font-size:1.125rem;color:var(--text-s);margin-bottom:calc(var(--sp)*4);max-width:480px;line-height:1.7}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.hero-illustration{width:100%;max-width:520px;aspect-ratio:4/3;background:linear-gradient(135deg,var(--ice),#e8f0fe);border-radius:calc(var(--sp)*3);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-illustration::before{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(0,155,99,.08);top:20%;right:-20px}
+.hero-illustration::after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(35,75,133,.06);bottom:10%;left:-10px}
+.hero-cards{display:flex;gap:16px;position:relative;z-index:1}
+.hero-mini-card{background:var(--white);border-radius:var(--radius);padding:20px 16px;box-shadow:var(--shadow-m);width:140px;text-align:center;transition:transform .4s var(--ease)}
+.hero-mini-card:nth-child(2){transform:translateY(-20px)}
+.hero-mini-card .hmc-icon{width:40px;height:40px;border-radius:10px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.hero-mini-card .hmc-label{font-size:.75rem;font-weight:600;color:var(--navy)}
+.hero-mini-card .hmc-sub{font-size:.688rem;color:var(--text-s);margin-top:2px}
+
+/* ===== COURSE SPOTLIGHT (icon bar + live preview) ===== */
+.spotlight{
+  position:relative;
+  padding:calc(var(--sp)*7) 0 calc(var(--sp)*9);
+  background:
+    linear-gradient(118deg,
+      rgba(234,67,53,.05) 0%,
+      rgba(66,133,244,.05) 18%,
+      rgba(10,102,194,.045) 34%,
+      rgba(37,211,102,.05) 50%,
+      rgba(0,196,204,.05) 66%,
+      rgba(16,163,127,.05) 82%,
+      rgba(217,119,87,.05) 100%);
+  border-top:1px solid #f0f4f8;
+  border-bottom:1px solid #f0f4f8;
+  overflow:hidden;
+}
+.spotlight::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#EA4335,#4285F4,#0A66C2,#25D366,#00C4CC,#10A37F,#D97757);
+}
+.spotlight-head{max-width:640px}
+.spotlight-head .section-desc{margin-top:calc(var(--sp)*1)}
+
+.tool-bar-wrap{
+  margin:calc(var(--sp)*5) 0 calc(var(--sp)*5);
+  overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  padding-bottom:6px;
+}
+.tool-bar-wrap::-webkit-scrollbar{height:5px}
+.tool-bar-wrap::-webkit-scrollbar-thumb{background:#dce4ee;border-radius:10px}
+.tool-bar{display:flex;gap:2px;width:max-content;padding:4px 2px}
+.tool-item{
+  position:relative;flex:0 0 auto;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  width:96px;padding:calc(var(--sp)*2) calc(var(--sp)*1);
+  border-radius:14px;background:none;transition:background .25s ease;
+}
+.tool-item:hover{background:rgba(255,255,255,.7)}
+.tool-icon{
+  width:46px;height:46px;border-radius:13px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;background:var(--white);
+  box-shadow:0 1px 3px rgba(20,45,80,.1);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.tool-icon svg{display:block;width:100%;height:100%}
+.tool-item:hover .tool-icon{transform:translateY(-3px);box-shadow:0 10px 20px rgba(20,45,80,.14)}
+.tool-item.active .tool-icon{box-shadow:0 0 0 2px var(--white),0 0 0 3.5px var(--brand),0 10px 22px rgba(20,45,80,.16)}
+.tool-label{font-size:.75rem;font-weight:500;color:var(--text-s);text-align:center;line-height:1.25;transition:color .2s ease,font-weight .2s ease}
+.tool-item.active .tool-label{color:var(--navy);font-weight:700}
+.tool-item.active::after{content:'';position:absolute;bottom:-2px;left:50%;width:22px;height:3px;border-radius:2px;background:var(--brand);transform:translateX(-50%)}
+
+.spotlight-card{
+  border-radius:calc(var(--sp)*3);
+  border:1px solid rgba(20,45,80,.07);
+  padding:calc(var(--sp)*5);
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:calc(var(--sp)*5);
+  align-items:center;
+  transition:background .5s ease,border-color .5s ease;
+  box-shadow:0 1px 2px rgba(20,45,80,.04);
+}
+.spotlight-logo{width:84px;height:84px;border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(20,45,80,.14);flex-shrink:0;background:var(--white)}
+.spotlight-logo svg{display:block;width:100%;height:100%}
+.spotlight-info{min-width:0}
+.spotlight-eyebrow{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.spotlight-info h3{font-size:1.375rem;color:var(--navy);margin-bottom:calc(var(--sp)*1)}
+.spotlight-info p{font-size:.938rem;color:var(--text-s);line-height:1.65;max-width:600px;margin-bottom:calc(var(--sp)*2)}
+.spotlight-outcomes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:calc(var(--sp)*2)}
+.spotlight-chip{font-size:.75rem;font-weight:600;padding:6px 13px;border-radius:50px;white-space:nowrap}
+.spotlight-meta{display:flex;gap:20px;flex-wrap:wrap;font-size:.813rem;color:var(--text-s)}
+.spotlight-meta strong{color:var(--navy);font-weight:700}
+.spotlight-action{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.spotlight-action .btn{white-space:nowrap;justify-content:center}
+.spotlight-fade{animation:spotlightIn .45s var(--ease)}
+@keyframes spotlightIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+  .spotlight-card{grid-template-columns:auto 1fr;grid-template-areas:"logo info" "action action"}
+  .spotlight-logo{grid-area:logo}
+  .spotlight-info{grid-area:info}
+  .spotlight-action{grid-area:action;flex-direction:row;margin-top:calc(var(--sp)*1)}
+  .spotlight-action .btn{flex:1}
+}
+@media(max-width:560px){
+  .spotlight-card{grid-template-columns:1fr;grid-template-areas:"logo" "info" "action";text-align:left}
+  .spotlight-logo{width:64px;height:64px;border-radius:16px}
+}
+
+/* ===== STATS ===== */
+.stats{padding:calc(var(--sp)*6) 0;border-top:1px solid #f0f4f8;border-bottom:1px solid #f0f4f8}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--sp)*4);text-align:center}
+.stat-num{font-family:var(--font-h);font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--navy)}
+.stat-num .stat-accent{color:var(--green)}
+.stat-label{font-size:.875rem;color:var(--text-s);margin-top:4px}
+
+/* ===== CATEGORIES GRID ===== */
+.categories{padding:calc(var(--sp)*10) 0}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--sp)*3);margin-top:calc(var(--sp)*5)}
+.cat-card{background:var(--white);border:1px solid #eef2f7;border-radius:calc(var(--sp)*2);padding:calc(var(--sp)*4);text-align:center;transition:all .4s var(--ease);cursor:pointer;position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--green));transform:scaleX(0);transition:transform .4s var(--ease)}
+.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-m);border-color:transparent}
+.cat-card:hover::before{transform:scaleX(1)}
+.cat-icon{width:64px;height:64px;margin:0 auto calc(var(--sp)*2.5);display:flex;align-items:center;justify-content:center}
+.cat-card h3{font-size:1rem;color:var(--navy);margin-bottom:calc(var(--sp)*1)}
+.cat-card p{font-size:.813rem;color:var(--text-s);line-height:1.5}
+.cat-count{display:inline-block;margin-top:calc(var(--sp)*2);font-size:.75rem;font-weight:600;color:var(--blue);background:var(--ice);padding:4px 12px;border-radius:50px}
+.cat-view-btn{display:block;width:100%;margin-top:calc(var(--sp)*2.5);font-size:.813rem;padding:8px;justify-content:center}
+.cat-card.cat-card-active{border-color:var(--blue);box-shadow:var(--shadow-m)}
+.cat-card.cat-card-active::before{transform:scaleX(1)}
+.cat-card.cat-card-active .cat-view-btn{background:var(--blue);color:var(--white)}
+
+/* Inline category details panel */
+.cat-details-panel{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .4s ease,margin-top .4s ease;margin-top:0}
+.cat-details-panel.open{max-height:4000px;opacity:1;margin-top:calc(var(--sp)*5)}
+.cat-details-header{display:flex;align-items:flex-start;gap:16px;padding:calc(var(--sp)*3);background:var(--ice);border-radius:var(--radius);margin-bottom:calc(var(--sp)*3);position:relative}
+.cat-details-icon{flex-shrink:0}
+.cat-details-header h3{font-size:1.125rem;color:var(--navy);margin-bottom:4px}
+.cat-details-header p{font-size:.875rem;color:var(--text-s);line-height:1.6;max-width:600px}
+.cat-details-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.25rem;color:var(--text-s);transition:all .2s;flex-shrink:0}
+.cat-details-close:hover{background:var(--blue);color:var(--white)}
+
+/* ===== ZIGZAG ===== */
+.zigzag{padding:calc(var(--sp)*8) 0}
+.zigzag-item{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sp)*8);align-items:center;padding:calc(var(--sp)*8) 0;border-bottom:1px solid #f0f4f8}
+.zigzag-item:last-child{border-bottom:none}
+.zigzag-item:nth-child(even) .zigzag-content{order:-1}
+.zigzag-visual{border-radius:calc(var(--sp)*2);overflow:hidden;aspect-ratio:16/10;background:var(--ice);display:flex;align-items:center;justify-content:center;position:relative}
+.zigzag-visual-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:32px;width:100%;height:100%;align-content:center}
+.zz-mini{background:var(--white);border-radius:10px;padding:22px 14px;text-align:center;box-shadow:var(--shadow-s);transition:transform .3s var(--ease),box-shadow .3s ease}
+.zz-mini:hover{transform:translateY(-3px);box-shadow:var(--shadow-m)}
+.zz-mini-icon{width:40px;height:40px;border-radius:9px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.125rem;font-weight:800;font-family:var(--font-h)}
+.zz-mini-label{font-size:.75rem;font-weight:700;color:var(--navy)}
+.zigzag-content .section-label{margin-bottom:calc(var(--sp)*1)}
+.zigzag-content h3{font-size:clamp(1.5rem,2.5vw,2rem);color:var(--navy);margin-bottom:calc(var(--sp)*2);transition:color .3s ease,transform .3s ease;display:inline-block}
+.zigzag-content h3:hover{color:var(--blue);transform:translateX(4px)}
+.zigzag-content p{color:var(--text-s);line-height:1.7;margin-bottom:calc(var(--sp)*3);transition:color .3s ease}
+.zigzag-content p:hover{color:var(--text)}
+.zigzag-features{display:flex;flex-direction:column;gap:calc(var(--sp)*1.5)}
+.zigzag-feat{display:flex;align-items:flex-start;gap:10px;font-size:.875rem;color:var(--text-s);transition:color .25s ease,transform .25s ease;border-radius:6px;padding:4px 6px;margin:-4px -6px}
+.zigzag-feat:hover{color:var(--text);transform:translateX(4px)}
+.zigzag-feat:hover .feat-check{background:var(--green);color:var(--white)}
+.zigzag-feat .feat-check{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--ice);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;transition:all .25s ease}
+
+/* ===== COURSE DECK ===== */
+.deck-section{padding:calc(var(--sp)*10) 0;background:var(--ice);position:relative;overflow:hidden}
+.deck-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(var(--sp)*4);flex-wrap:wrap;gap:16px}
+.deck-view-toggle{display:flex;background:var(--white);border-radius:8px;overflow:hidden;border:1px solid #e2e8f0}
+.view-btn{padding:8px 16px;font-size:.813rem;font-weight:500;transition:all .2s}
+.view-btn.active{background:var(--blue);color:var(--white)}
+.deck-nav-btns{display:flex;gap:8px}
+.deck-nav-btn{width:40px;height:40px;border-radius:50%;background:var(--white);border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:1rem}
+.deck-nav-btn:hover:not(:disabled){background:var(--blue);color:var(--white);border-color:var(--blue)}
+.deck-nav-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Deck View */
+.deck-viewport{perspective:1400px;overflow:visible;position:relative;min-height:480px;display:flex;align-items:center;justify-content:center}
+.deck-track{display:flex;align-items:center;justify-content:center;position:relative;width:100%;transition:none}
+.deck-card-wrapper{position:absolute;transition:all .75s var(--ease);transform-style:preserve-3d;cursor:pointer}
+.deck-card-wrapper.active{z-index:10}
+.deck-card-wrapper.prev{z-index:5}
+.deck-card-wrapper.next{z-index:5}
+
+/* Grid View */
+.grid-view{display:none;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:calc(var(--sp)*3)}
+.grid-view.active{display:grid}
+.deck-viewport.hidden{display:none}
+
+/* Pagination */
+.deck-pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:calc(var(--sp)*4)}
+.deck-dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1;transition:all .3s;cursor:pointer;border:none;padding:0}
+.deck-dot.active{background:var(--blue);width:24px;border-radius:4px}
+.deck-progress{text-align:center;font-size:.813rem;color:var(--text-s);margin-top:calc(var(--sp)*1.5)}
+
+/* ===== COURSE CARD ===== */
+.course-card{background:var(--white);border-radius:calc(var(--sp)*2);overflow:hidden;border:1px solid #eef2f7;transition:all .4s var(--ease);display:flex;flex-direction:column;width:100%;max-width:400px}
+.course-card:hover{box-shadow:var(--shadow-m);transform:translateY(-2px)}
+.course-media{aspect-ratio:16/9;overflow:hidden;position:relative;background:#f8fafc}
+.course-media img,.course-media video{width:100%;height:100%;object-fit:cover}
+.course-media .media-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-s);font-size:.813rem}
+.course-media .media-placeholder svg{width:48px;height:48px;opacity:.3}
+.course-body{padding:calc(var(--sp)*3);flex:1;display:flex;flex-direction:column}
+.course-cat-badge{display:inline-flex;font-size:.688rem;font-weight:600;padding:3px 10px;border-radius:50px;margin-bottom:calc(var(--sp)*1.5);width:fit-content}
+.course-card h4{font-size:1.063rem;font-weight:800;color:var(--navy);margin-bottom:calc(var(--sp)*1.5)}
+.course-card .course-desc{font-size:.875rem;font-weight:500;color:var(--text);line-height:1.65;margin-bottom:calc(var(--sp)*2);flex:1}
+.course-outcomes{margin-bottom:calc(var(--sp)*2)}
+.course-outcomes li{font-size:.813rem;font-weight:500;color:var(--text);padding:3px 0;padding-left:16px;position:relative}
+.course-outcomes li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700;font-size:.688rem}
+.course-meta{display:flex;gap:16px;padding-top:calc(var(--sp)*2);border-top:1px solid #f0f4f8;font-size:.813rem;font-weight:600;color:var(--text);flex-wrap:wrap}
+.course-meta span{display:flex;align-items:center;gap:4px}
+.course-card .btn{margin-top:calc(var(--sp)*2);width:100%;justify-content:center;font-size:.813rem;padding:10px}
+
+/* Card brand gradients */
+.card-gradient{position:absolute;top:0;left:0;right:0;bottom:0;opacity:.14}
+
+/* ===== APPROACH ===== */
+.approach{padding:calc(var(--sp)*10) 0}
+.approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--sp)*4);margin-top:calc(var(--sp)*5)}
+.approach-card{text-align:center;padding:calc(var(--sp)*4)}
+.approach-num{font-family:var(--font-h);font-size:2.5rem;font-weight:800;color:var(--ice);margin-bottom:calc(var(--sp)*2);-webkit-text-stroke:1px var(--blue)}
+.approach-card h4{font-size:1.063rem;color:var(--navy);margin-bottom:calc(var(--sp)*1.5)}
+.approach-card p{font-size:.875rem;color:var(--text-s);line-height:1.6}
+
+/* ===== CTA ===== */
+.cta-section{padding:calc(var(--sp)*10) 0}
+.cta-box{background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:calc(var(--sp)*3);padding:calc(var(--sp)*8);text-align:center;color:var(--white);position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-40%;right:-20%;width:400px;height:400px;border-radius:50%;background:rgba(0,155,99,.15)}
+.cta-box::after{content:'';position:absolute;bottom:-30%;left:-10%;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.05)}
+.cta-box h2{font-size:clamp(1.75rem,3vw,2.5rem);margin-bottom:calc(var(--sp)*2);position:relative;z-index:1}
+.cta-box p{font-size:1.063rem;opacity:.85;margin-bottom:calc(var(--sp)*4);max-width:500px;margin-left:auto;margin-right:auto;position:relative;z-index:1}
+.cta-box .btn{position:relative;z-index:1}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--navy);color:rgba(255,255,255,.7);padding:calc(var(--sp)*8) 0 calc(var(--sp)*4)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:calc(var(--sp)*6);margin-bottom:calc(var(--sp)*6)}
+.footer-brand .logo-text{color:var(--white)}
+.footer-brand p{font-size:.875rem;margin-top:calc(var(--sp)*2);line-height:1.6;max-width:280px}
+.footer h5{color:var(--white);font-size:.875rem;margin-bottom:calc(var(--sp)*2)}
+.footer a{font-size:.875rem;display:block;padding:4px 0;transition:color .2s}
+.footer a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:calc(var(--sp)*3);display:flex;justify-content:space-between;font-size:.813rem;flex-wrap:wrap;gap:16px}
+
+/* ===== CATEGORY PAGE ===== */
+.cat-page{padding:calc(var(--sp)*10) 0;display:none}
+.cat-page.active{display:block}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:.813rem;color:var(--text-s);margin-bottom:calc(var(--sp)*4)}
+.breadcrumb a{color:var(--blue)}
+.breadcrumb a:hover{text-decoration:underline}
+.cat-hero{display:flex;align-items:center;gap:calc(var(--sp)*3);margin-bottom:calc(var(--sp)*6)}
+.cat-hero .cat-icon{width:72px;height:72px}
+.cat-hero h1{font-size:clamp(1.75rem,3.5vw,2.25rem);color:var(--navy)}
+.cat-hero p{font-size:1rem;color:var(--text-s);margin-top:8px;max-width:600px}
+.cat-search{margin-bottom:calc(var(--sp)*4);max-width:400px}
+.cat-search input{width:100%;padding:12px 16px 12px 40px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.875rem;transition:border-color .2s;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23566578' viewBox='0 0 24 24'%3E%3Cpath d='M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z' stroke='%23566578' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") 12px center/16px no-repeat}
+.cat-search input:focus{border-color:var(--blue);outline:none}
+
+/* ===== COURSE DETAIL ===== */
+.course-detail{padding:calc(var(--sp)*6) 0;display:none}
+.course-detail.active{display:block}
+.course-detail-hero{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sp)*6);margin-bottom:calc(var(--sp)*6)}
+.course-detail-info h1{font-size:clamp(1.5rem,3vw,2.25rem);color:var(--navy);margin-bottom:calc(var(--sp)*2)}
+.course-detail-info .cd-cat{font-size:.813rem;color:var(--blue);font-weight:600;margin-bottom:calc(var(--sp)*2)}
+.course-detail-info .cd-desc{color:var(--text-s);line-height:1.7;margin-bottom:calc(var(--sp)*3)}
+.cd-meta-row{display:flex;gap:24px;margin-bottom:calc(var(--sp)*3);flex-wrap:wrap}
+.cd-meta-item{font-size:.875rem;color:var(--text-s);display:flex;align-items:center;gap:6px}
+.cd-meta-item strong{color:var(--text);font-weight:600}
+.course-detail-media{border-radius:calc(var(--sp)*2);overflow:hidden;aspect-ratio:16/9;background:var(--ice);display:flex;align-items:center;justify-content:center}
+.cd-section{margin-bottom:calc(var(--sp)*6)}
+.cd-section h2{font-size:1.375rem;color:var(--navy);margin-bottom:calc(var(--sp)*3);padding-bottom:calc(var(--sp)*1.5);border-bottom:2px solid var(--ice)}
+.cd-outcomes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.cd-outcome{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--ice);border-radius:var(--radius)}
+.cd-outcome .outcome-check{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--green);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}
+.cd-curriculum{counter-reset:module}
+.cd-module{padding:20px 24px;border:1px solid #eef2f7;border-radius:var(--radius);margin-bottom:12px;cursor:pointer;transition:all .2s}
+.cd-module:hover{border-color:var(--blue);background:var(--ice)}
+.cd-module::before{counter-increment:module;content:'Module ' counter(module);font-size:.75rem;font-weight:600;color:var(--blue);display:block;margin-bottom:4px}
+.cd-module h4{font-size:.938rem;color:var(--navy)}
+.cd-module p{font-size:.813rem;color:var(--text-s);margin-top:4px}
+.cd-audience{display:flex;flex-direction:column;gap:8px}
+.cd-audience li{padding-left:20px;position:relative;font-size:.875rem;color:var(--text-s)}
+.cd-audience li::before{content:'→';position:absolute;left:0;color:var(--blue)}
+.related-courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.cd-enroll-box{background:var(--ice);border-radius:calc(var(--sp)*2);padding:calc(var(--sp)*4);text-align:center;margin-bottom:calc(var(--sp)*4)}
+.cd-enroll-box p{font-size:.875rem;color:var(--text-s);margin-bottom:calc(var(--sp)*2)}
+.cd-sim-label{font-size:.688rem;color:var(--text-s);text-align:center;margin-top:8px;font-style:italic}
+
+/* ===== ABOUT PAGE ===== */
+.about-page,.contact-page{padding:calc(var(--sp)*10) 0;display:none}
+.about-page.active,.contact-page.active{display:block}
+.about-hero{text-align:center;margin-bottom:calc(var(--sp)*8)}
+.about-hero h1{font-size:clamp(2rem,4vw,3rem);color:var(--navy);margin-bottom:calc(var(--sp)*2)}
+.about-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(var(--sp)*6);margin-top:calc(var(--sp)*6)}
+.about-card{padding:calc(var(--sp)*4);border:1px solid #eef2f7;border-radius:calc(var(--sp)*2)}
+.about-card h3{font-size:1.125rem;color:var(--navy);margin-bottom:calc(var(--sp)*1.5)}
+.about-card p{font-size:.875rem;color:var(--text-s);line-height:1.7}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sp)*6);margin-top:calc(var(--sp)*6)}
+.contact-form label{display:block;font-size:.813rem;font-weight:600;color:var(--navy);margin-bottom:6px}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:12px 16px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.875rem;transition:border-color .2s;margin-bottom:20px}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--blue);outline:none}
+.contact-form textarea{min-height:120px;resize:vertical}
+.contact-info-cards{display:flex;flex-direction:column;gap:24px}
+.contact-info-card{padding:calc(var(--sp)*3);background:var(--ice);border-radius:var(--radius)}
+.contact-info-card h4{font-size:.938rem;color:var(--navy);margin-bottom:8px}
+.contact-info-card p{font-size:.875rem;color:var(--text-s)}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(20,45,80,.5);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s ease}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal{background:var(--white);border-radius:calc(var(--sp)*2);padding:calc(var(--sp)*5);max-width:420px;width:90%;position:relative;transform:translateY(20px);transition:transform .3s var(--ease)}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--ice);display:flex;align-items:center;justify-content:center;font-size:1.25rem;transition:background .2s}
+.modal-close:hover{background:#e2e8f0}
+.modal h3{font-size:1.375rem;color:var(--navy);margin-bottom:8px}
+.modal .modal-sub{font-size:.875rem;color:var(--text-s);margin-bottom:calc(var(--sp)*3)}
+.modal label{display:block;font-size:.813rem;font-weight:600;color:var(--navy);margin-bottom:6px}
+.modal input{width:100%;padding:12px 16px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.875rem;margin-bottom:16px;transition:border-color .2s}
+.modal input:focus{border-color:var(--blue);outline:none}
+.modal .btn{width:100%;justify-content:center}
+.modal .sim-notice{font-size:.688rem;color:var(--text-s);text-align:center;margin-top:12px;font-style:italic}
+
+/* ===== BACK TO TOP ===== */
+#back-top{position:fixed;bottom:32px;right:32px;width:44px;height:44px;border-radius:50%;background:var(--blue);color:var(--white);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-m);z-index:900;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s var(--ease);font-size:1.25rem}
+#back-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+#back-top:hover{background:var(--navy);transform:translateY(-2px)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .mega-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-desc{margin:0 auto calc(var(--sp)*4)}
+  .hero-actions{justify-content:center}
+  .hero-visual{order:-1}
+  .hero-illustration{max-width:400px;margin:0 auto}
+  .zigzag-item{grid-template-columns:1fr}
+  .zigzag-item:nth-child(even) .zigzag-content{order:0}
+  .approach-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .course-detail-hero{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-links{position:fixed;top:72px;left:0;right:0;bottom:0;background:var(--white);flex-direction:column;padding:24px;transform:translateX(100%);transition:transform .3s var(--ease);z-index:998;overflow-y:auto;align-items:stretch;gap:4px}
+  .nav-links.open{transform:translateX(0)}
+  .mobile-toggle{display:flex}
+  .nav-link{padding:12px 16px;font-size:1rem}
+  .mega-menu{position:static;box-shadow:none;border-top:none;background:var(--ice);border-radius:var(--radius);margin:4px 0}
+  .mega-grid{grid-template-columns:1fr;gap:0;padding:16px 0}
+  .mega-category{border-right:none;border-bottom:1px solid #e2e8f0;padding:16px}
+  .mega-category:last-child{border-bottom:none}
+  .search-panel{width:calc(100vw - 48px);right:-80px}
+  .cat-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr;gap:24px}
+  .deck-viewport{min-height:400px}
+  .course-card{max-width:340px}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .container{padding:0 16px}
+  .hero{padding:calc(var(--sp)*6) 0}
+  .hero-cards{flex-direction:column;align-items:center}
+  .hero-mini-card:nth-child(2){transform:none}
+  .cta-box{padding:calc(var(--sp)*5)}
+  .approach-grid{grid-template-columns:1fr}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== PRELOADER ===== -->
+<div id="preloader" role="status" aria-label="Loading">
+  <div class="preloader-falcon">
+    <div class="falcon-body">
+      <svg class="falcon-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 15 C45 15 30 30 28 50 C26 65 35 80 45 88 L55 95 L60 85 L65 95 L75 88 C85 80 94 65 92 50 C90 30 75 15 60 15Z" fill="#142D50"/>
+        <path d="M48 42 C48 42 52 38 60 38 C68 38 72 42 72 42" stroke="#D4A843" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="50" cy="48" r="4" fill="#D4A843"/>
+        <circle cx="70" cy="48" r="4" fill="#D4A843"/>
+        <circle cx="50" cy="47" r="1.5" fill="#142D50"/>
+        <circle cx="70" cy="47" r="1.5" fill="#142D50"/>
+        <path d="M56 56 L60 62 L64 56" stroke="#D4A843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 50 L15 40 L25 55Z" fill="#234B85"/>
+        <path d="M92 50 L105 40 L95 55Z" fill="#234B85"/>
+        <path d="M45 70 C50 75 55 72 60 76 C65 72 70 75 75 70" stroke="#009B63" stroke-width="1.5" fill="none" opacity=".5"/>
+      </svg>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+      <div class="sparkle"></div>
+    </div>
+  </div>
+  <div class="preloader-logo">
+    <svg viewBox="0 0 40 32" xmlns="http://www.w3.org/2000/svg"><path d="M0 29 10 3h8L8 29ZM11 29L21 3h8L19 29Z" fill="#234B85"/><path d="M22 29L32 3h8L30 29Z" fill="#009B63"/></svg>
+  </div>
+  <button id="skip-preloader" aria-label="Skip loading animation">Skip</button>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="container header-inner">
+    <a href="#home" class="logo" aria-label="Kanan's AI Skill Academy Home">
+      <svg viewBox="0 0 40 32" xmlns="http://www.w3.org/2000/svg"><path d="M0 29 10 3h8L8 29ZM11 29L21 3h8L19 29Z" fill="#234B85"/><path d="M22 29L32 3h8L30 29Z" fill="#009B63"/></svg>
+      <span class="logo-text">Kanan</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home" class="nav-link active" data-page="home">Home</a>
+      <button class="nav-link explore-trigger" aria-expanded="false" aria-controls="megaMenu" id="exploreBtn">
+        Explore Courses <span class="explore-arrow" aria-hidden="true">▼</span>
+      </button>
+      <a href="#about" class="nav-link" data-page="about">About Academy</a>
+      <a href="#contact" class="nav-link" data-page="contact">Contact</a>
+      <div class="nav-search">
+        <button class="search-toggle" aria-label="Search courses" id="searchToggle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <div class="search-panel" id="searchPanel" role="search">
+          <input type="search" class="search-input" id="globalSearch" placeholder="Search courses..." aria-label="Search all courses" autocomplete="off">
+          <div class="search-results" id="searchResults" role="listbox"></div>
+        </div>
+      </div>
+      <button class="btn-signin" id="signinBtn">Sign In</button>
+    </nav>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mega-menu" id="megaMenu" aria-label="Course categories">
+    <div class="container">
+      <div class="mega-grid" id="megaGrid"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== PAGES CONTAINER ===== -->
+<main id="mainContent">
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><span class="dot"></span> Now Enrolling</div>
+        <h1>Learn AI.<br><span class="accent">Build real skills.</span></h1>
+        <p class="hero-desc">Master the digital tools and AI technologies that drive modern workplaces. Practical, hands-on programs designed to transform beginners into confident practitioners.</p>
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-primary" onclick="navigateTo('courses')">Explore Courses</a>
+          <a href="#about" class="btn btn-outline">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-illustration" aria-hidden="true">
+          <div class="hero-cards">
+            <div class="hero-mini-card">
+              <div class="hmc-icon" style="background:#EBF5FF">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#234B85" stroke-width="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="#234B85" stroke-width="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="#234B85" stroke-width="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="#234B85" stroke-width="1.5"/></svg>
+              </div>
+              <div class="hmc-label">24 Programs</div>
+              <div class="hmc-sub">Ready to explore</div>
+            </div>
+            <div class="hero-mini-card">
+              <div class="hmc-icon" style="background:#E8F7F0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#009B63" stroke-width="1.5"/><path d="M2 17l10 5 10-5" stroke="#009B63" stroke-width="1.5"/><path d="M2 12l10 5 10-5" stroke="#009B63" stroke-width="1.5"/></svg>
+              </div>
+              <div class="hmc-label">4 Categories</div>
+              <div class="hmc-sub">Structured learning</div>
+            </div>
+            <div class="hero-mini-card">
+              <div class="hmc-icon" style="background:#FFF8E6">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 15l-3.5 2 .67-3.9L6 10.1l3.9-.57L12 6l1.9 3.53 3.9.57-2.83 2.76.67 3.9z" stroke="#D4A843" stroke-width="1.5" fill="none"/></svg>
+              </div>
+              <div class="hmc-label">Hands-On</div>
+              <div class="hmc-sub">Learn by doing</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Course Spotlight: Apple-style clickable tool bar -->
+  <section class="spotlight" id="courseSpotlight">
+    <div class="container">
+      <div class="spotlight-head">
+        <div class="section-label">Course Library</div>
+        <h2 class="section-title">Pick a tool. See what you'll learn.</h2>
+        <p class="section-desc">Tap any tool to preview its course — the same logo, outcomes and course length you'll see once you're enrolled.</p>
+      </div>
+      <div class="tool-bar-wrap">
+        <div class="tool-bar" id="toolBar" role="tablist" aria-label="Choose a course to preview"></div>
+      </div>
+      <div class="spotlight-card" id="spotlightCard" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container stats-grid">
+      <div>
+        <div class="stat-num">24<span class="stat-accent">+</span></div>
+        <div class="stat-label">Programs Available</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Learning Categories</div>
+      </div>
+      <div>
+        <div class="stat-num">6</div>
+        <div class="stat-label">Courses Per Category</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories" id="categoriesSection">
+    <div class="container">
+      <div class="section-label">Explore Categories</div>
+      <h2 class="section-title">Structured learning paths</h2>
+      <p class="section-desc">Four carefully curated categories spanning digital productivity, professional skills, AI tools, and creative applications.</p>
+      <div class="cat-grid" id="catGrid"></div>
+      <div class="cat-details-panel" id="catDetailsPanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Zigzag -->
+  <section class="zigzag">
+    <div class="container" id="zigzagContainer"></div>
+  </section>
+
+  <!-- Course Deck -->
+  <section class="deck-section" id="courseDeck">
+    <div class="container">
+      <div class="section-label">Featured Courses</div>
+      <h2 class="section-title">Explore the full catalogue</h2>
+      <div class="deck-controls">
+        <div class="deck-view-toggle" role="tablist">
+          <button class="view-btn active" data-view="deck" role="tab" aria-selected="true">Deck View</button>
+          <button class="view-btn" data-view="grid" role="tab" aria-selected="false">Grid View</button>
+        </div>
+        <div class="deck-nav-btns">
+          <button class="deck-nav-btn" id="deckPrev" aria-label="Previous course">←</button>
+          <button class="deck-nav-btn" id="deckNext" aria-label="Next course">→</button>
+        </div>
+      </div>
+      <div class="deck-viewport" id="deckViewport"></div>
+      <div class="grid-view" id="gridView"></div>
+      <div class="deck-pagination" id="deckPagination"></div>
+      <div class="deck-progress" id="deckProgress"></div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="approach">
+    <div class="container">
+      <div style="text-align:center">
+        <div class="section-label">Our Approach</div>
+        <h2 class="section-title">How you'll learn</h2>
+        <p class="section-desc" style="margin:0 auto">Every program follows a structured approach designed to build practical, applicable skills from day one.</p>
+      </div>
+      <div class="approach-grid">
+        <div class="approach-card">
+          <div class="approach-num">01</div>
+          <h4>Understand the Tools</h4>
+          <p>Get familiar with the interface, features and core concepts of each tool or platform through guided exploration.</p>
+        </div>
+        <div class="approach-card">
+          <div class="approach-num">02</div>
+          <h4>Apply with Projects</h4>
+          <p>Work through real-world scenarios and hands-on exercises that mirror actual workplace tasks and challenges.</p>
+        </div>
+        <div class="approach-card">
+          <div class="approach-num">03</div>
+          <h4>Build Confidence</h4>
+          <p>Complete practical assessments and capstone projects that demonstrate your ability to work independently.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to start learning?</h2>
+        <p>Explore our full catalogue of 24 programs and find the right path for your goals.</p>
+        <a href="#courses" class="btn btn-green" onclick="navigateTo('courses')">Browse All Courses</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ALL COURSES PAGE -->
+<div id="page-courses" class="page"></div>
+
+<!-- CATEGORY PAGES -->
+<div id="page-category" class="page"></div>
+
+<!-- COURSE DETAIL PAGE -->
+<div id="page-course-detail" class="page"></div>
+
+<!-- ABOUT PAGE -->
+<div id="page-about" class="page">
+  <section class="about-page active">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="#home">Home</a><span>›</span><span>About Academy</span>
+      </div>
+      <div class="about-hero">
+        <div class="section-label">About Us</div>
+        <h1>Kanan's AI Skill Academy</h1>
+        <p class="section-desc" style="margin:0 auto">A structured learning platform dedicated to building practical digital and AI skills for the modern workplace.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Our Mission</h3>
+          <p>To make AI and digital tools accessible to everyone through structured, practical programs. We focus on building real skills that translate directly to workplace productivity and career growth.</p>
+        </div>
+        <div class="about-card">
+          <h3>What We Offer</h3>
+          <p>24 carefully designed programs across four categories: Digital Productivity, Professional & Workplace Skills, AI & Academic Productivity, and Creative & Applied Skills. Each program builds from fundamentals to practical application.</p>
+        </div>
+        <div class="about-card">
+          <h3>Our Approach</h3>
+          <p>Every course combines guided learning with hands-on projects. We believe in learning by doing — each program includes real-world scenarios, practical exercises and capstone projects that build genuine competence.</p>
+        </div>
+        <div class="about-card">
+          <h3>Who It's For</h3>
+          <p>Students, professionals and anyone looking to build practical skills with modern digital tools and AI. Whether you're starting from scratch or looking to expand your toolkit, there's a learning path for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="page-contact" class="page">
+  <section class="contact-page active">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="#home">Home</a><span>›</span><span>Contact</span>
+      </div>
+      <div class="section-label">Get in Touch</div>
+      <h1 class="section-title">Contact Us</h1>
+      <p class="section-desc">Have questions about our programs? We'd love to hear from you.</p>
+      <div class="contact-grid">
+        <form class="contact-form" onsubmit="handleContact(event)">
+          <label for="contactName">Full Name</label>
+          <input type="text" id="contactName" placeholder="Your name" required>
+          <label for="contactEmail">Email Address</label>
+          <input type="email" id="contactEmail" placeholder="you@example.com" required>
+          <label for="contactSubject">Subject</label>
+          <select id="contactSubject">
+            <option>General Inquiry</option>
+            <option>Course Information</option>
+            <option>Technical Support</option>
+            <option>Partnership</option>
+          </select>
+          <label for="contactMsg">Message</label>
+          <textarea id="contactMsg" placeholder="How can we help?" required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p style="font-size:.688rem;color:var(--text-s);margin-top:8px;font-style:italic">This is a simulation. No data is transmitted.</p>
+        </form>
+        <div class="contact-info-cards">
+          <div class="contact-info-card">
+            <h4>Academy Office</h4>
+            <p>Kanan's AI Skill Academy<br>Contact us through the form for location details.</p>
+          </div>
+          <div class="contact-info-card">
+            <h4>Program Inquiries</h4>
+            <p>For questions about specific courses, enrollment, or curriculum, please use the contact form with the subject "Course Information".</p>
+          </div>
+          <div class="contact-info-card">
+            <h4>Operating Hours</h4>
+            <p>Monday – Saturday<br>9:00 AM – 6:00 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="siteFooter">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="pointer-events:none">
+          <svg width="36" height="28" viewBox="0 0 40 32" xmlns="http://www.w3.org/2000/svg"><path d="M0 29 10 3h8L8 29ZM11 29L21 3h8L19 29Z" fill="#6B9FD4"/><path d="M22 29L32 3h8L30 29Z" fill="#009B63"/></svg>
+          <span class="logo-text">Kanan</span>
+        </div>
+        <p>Practical digital skills and AI education for the modern workplace. Learn AI. Build real skills.</p>
+      </div>
+      <div>
+        <h5>Categories</h5>
+        <a href="#category/digital-productivity">Digital Productivity</a>
+        <a href="#category/professional-workplace-skills">Professional & Workplace Skills</a>
+        <a href="#category/ai-academic-productivity">AI & Academic Productivity</a>
+        <a href="#category/creative-applied-skills">Creative & Applied Skills</a>
+      </div>
+      <div>
+        <h5>Academy</h5>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+        <a href="#courses">All Courses</a>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Kanan's AI Skill Academy. All rights reserved.</span>
+      <span>Prototype — for demonstration purposes</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== SIGN IN MODAL ===== -->
+<div class="modal-overlay" id="signinModal">
+  <div class="modal" role="dialog" aria-labelledby="signinTitle" aria-modal="true">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('signinModal')">×</button>
+    <h3 id="signinTitle">Sign In</h3>
+    <p class="modal-sub">Access your learning dashboard</p>
+    <form onsubmit="handleSignIn(event)">
+      <label for="signinEmail">Email</label>
+      <input type="email" id="signinEmail" placeholder="you@example.com" required>
+      <label for="signinPass">Password</label>
+      <input type="password" id="signinPass" placeholder="Your password" required>
+      <button type="submit" class="btn btn-primary">Sign In</button>
+    </form>
+    <p class="sim-notice">This is a simulation. No credentials are stored or transmitted.</p>
+  </div>
+</div>
+
+<!-- ===== ENROLL MODAL ===== -->
+<div class="modal-overlay" id="enrollModal">
+  <div class="modal" role="dialog" aria-labelledby="enrollTitle" aria-modal="true">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('enrollModal')">×</button>
+    <h3 id="enrollTitle">Enroll Now</h3>
+    <p class="modal-sub" id="enrollCourseName"></p>
+    <form onsubmit="handleEnroll(event)">
+      <label for="enrollName">Full Name</label>
+      <input type="text" id="enrollName" placeholder="Your name" required>
+      <label for="enrollEmail">Email Address</label>
+      <input type="email" id="enrollEmail" placeholder="you@example.com" required>
+      <button type="submit" class="btn btn-green">Confirm Enrollment</button>
+    </form>
+    <p class="sim-notice">This is a simulation. No data is collected or transmitted.</p>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast" style="position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:var(--white);padding:12px 24px;border-radius:8px;font-size:.875rem;z-index:3000;transition:all .3s var(--ease);opacity:0;pointer-events:none;box-shadow:var(--shadow-l)"></div>
+
+<!-- ===== BACK TO TOP ===== -->
+<button id="back-top" aria-label="Back to top">↑</button>
+
+<script>
+/* ===================================================================
+   KANAN'S AI SKILL ACADEMY — COMPLETE APPLICATION
+   =================================================================== */
+
+/* ===== COURSE DATA ===== */
+const CATEGORIES = [
+  {
+    id: 'digital-productivity',
+    name: 'Digital Productivity',
+    slug: 'digital-productivity',
+    description: 'Master the essential digital tools that power modern workflows. From email management to collaborative documents, build the foundational skills every professional needs.',
+    color: '#234B85',
+    iconId: 'cat-icon-dp'
+  },
+  {
+    id: 'professional-workplace-skills',
+    name: 'Professional & Workplace Skills',
+    slug: 'professional-workplace-skills',
+    description: 'Build your professional digital presence and understand the enterprise systems that drive modern businesses. From networking platforms to CRM and ERP fundamentals.',
+    color: '#009B63',
+    iconId: 'cat-icon-pws'
+  },
+  {
+    id: 'ai-academic-productivity',
+    name: 'AI & Academic Productivity',
+    slug: 'ai-academic-productivity',
+    description: 'Harness the power of AI assistants and prompt engineering to accelerate research, writing, and academic productivity. Learn to work effectively with modern AI tools.',
+    color: '#7C3AED',
+    iconId: 'cat-icon-aap'
+  },
+  {
+    id: 'creative-applied-skills',
+    name: 'Creative & Applied Skills',
+    slug: 'creative-applied-skills',
+    description: 'Transform ideas into professional outputs using AI-powered creative tools. From presentations to no-code apps, visual generation to workflow automation.',
+    color: '#D97706',
+    iconId: 'cat-icon-cas'
+  }
+];
+
+const COURSES = [
+  // === DIGITAL PRODUCTIVITY ===
+  {
+    id: 'gmail', slug: 'gmail', title: 'Gmail', category: 'digital-productivity',
+    description: 'Master professional email management with Gmail. Learn to organize your inbox, use labels and filters, compose effective messages, and leverage productivity features.',
+    logoType: 'brand', brandColor: '#EA4335', accentColor: '#FDECEA',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'Gmail interface demonstration',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Organize email with labels, filters and categories', 'Compose professional emails with formatting and attachments', 'Use search operators to find any email instantly', 'Set up email signatures and out-of-office replies'],
+    curriculum: [{title:'Gmail Interface & Navigation',desc:'Tour the inbox, settings and layout options'},{title:'Composing & Formatting',desc:'Write professional emails with rich formatting'},{title:'Organization & Filters',desc:'Create labels, filters and automated rules'},{title:'Advanced Search & Productivity',desc:'Search operators, templates and keyboard shortcuts'},{title:'Security & Account Management',desc:'Two-factor authentication and account recovery'}],
+    prerequisites: 'Basic computer and internet skills',
+    audience: ['Students new to professional email','Working professionals','Anyone managing multiple email accounts'],
+    courseUrl: '#'
+  },
+  {
+    id: 'google-workspace', slug: 'google-workspace', title: 'Google Workspace', category: 'digital-productivity',
+    description: 'Get a comprehensive overview of the Google Workspace ecosystem. Understand how Docs, Sheets, Slides, Drive and other tools work together for seamless collaboration.',
+    logoType: 'brand', brandColor: '#4285F4', accentColor: '#E8F0FE',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'Google Workspace suite overview',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Navigate the full Google Workspace ecosystem','Collaborate in real-time on documents and spreadsheets','Manage files effectively with Google Drive','Use Google Calendar for scheduling and planning'],
+    curriculum: [{title:'Workspace Overview',desc:'Understanding the Google Workspace ecosystem'},{title:'Google Docs Fundamentals',desc:'Document creation, editing and collaboration'},{title:'Google Drive & Storage',desc:'File management, sharing and organization'},{title:'Collaboration Features',desc:'Real-time editing, comments and version history'},{title:'Integration & Workflow',desc:'Connecting Workspace tools for productivity'}],
+    prerequisites: 'Basic computer skills',
+    audience: ['Students','Remote teams','Small business owners'],
+    courseUrl: '#'
+  },
+  {
+    id: 'google-forms', slug: 'google-forms', title: 'Google Forms', category: 'digital-productivity',
+    description: 'Create professional surveys, quizzes and forms with Google Forms. Learn form design, question types, response analysis and integration with other Google tools.',
+    logoType: 'brand', brandColor: '#7248B9', accentColor: '#F3EDFF',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'Google Forms builder interface',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Design effective surveys and feedback forms','Create self-grading quizzes for education','Analyze responses with built-in charts','Connect form data to Google Sheets'],
+    curriculum: [{title:'Form Creation Basics',desc:'Question types, sections and form design'},{title:'Advanced Question Logic',desc:'Branching, validation and conditional sections'},{title:'Quiz & Assessment Design',desc:'Grading, feedback and answer keys'},{title:'Response Analysis',desc:'Charts, summaries and data export'},{title:'Integration with Sheets',desc:'Automated data collection and reporting'}],
+    prerequisites: 'Familiarity with Google account',
+    audience: ['Teachers and educators','Event organizers','Researchers collecting survey data'],
+    courseUrl: '#'
+  },
+  {
+    id: 'google-sheets', slug: 'google-sheets', title: 'Google Sheets', category: 'digital-productivity',
+    description: 'Build practical spreadsheet skills with Google Sheets. From basic data entry to formulas, charts and collaborative workflows that power business decisions.',
+    logoType: 'brand', brandColor: '#0F9D58', accentColor: '#E6F4EA',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'Google Sheets spreadsheet example',
+    difficulty: 'Beginner–Intermediate', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Build and format professional spreadsheets','Use essential formulas: SUM, VLOOKUP, IF and more','Create charts and visualizations from data','Collaborate with shared sheets and protected ranges'],
+    curriculum: [{title:'Spreadsheet Fundamentals',desc:'Cells, formatting, rows and columns'},{title:'Essential Formulas',desc:'SUM, AVERAGE, IF, VLOOKUP and more'},{title:'Data Visualization',desc:'Charts, conditional formatting and sparklines'},{title:'Collaboration & Sharing',desc:'Permissions, comments and version history'},{title:'Practical Projects',desc:'Budget tracker, attendance sheet and report'}],
+    prerequisites: 'Basic computer skills',
+    audience: ['Students learning data management','Administrative professionals','Anyone who works with data regularly'],
+    courseUrl: '#'
+  },
+  {
+    id: 'zoom-google-meet', slug: 'zoom-google-meet', title: 'Zoom & Google Meet', category: 'digital-productivity',
+    description: 'Master video conferencing with both Zoom and Google Meet. Learn to host, manage and participate in professional virtual meetings and webinars.',
+    logoType: 'dual-brand', brandColor: '#2D8CFF', accentColor: '#E8F4FF',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'Video conferencing interface',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Host and schedule meetings on both platforms','Manage participants, breakout rooms and recordings','Share screens and present effectively','Troubleshoot common audio and video issues'],
+    curriculum: [{title:'Getting Started',desc:'Account setup on Zoom and Google Meet'},{title:'Hosting Meetings',desc:'Scheduling, invitations and meeting controls'},{title:'Advanced Features',desc:'Breakout rooms, polls and recording'},{title:'Presentation Skills',desc:'Screen sharing, virtual backgrounds and engagement'},{title:'Troubleshooting',desc:'Common issues and solutions'}],
+    prerequisites: 'Webcam and microphone recommended',
+    audience: ['Remote workers','Teachers conducting online classes','Anyone new to video conferencing'],
+    courseUrl: '#'
+  },
+  {
+    id: 'canva', slug: 'canva', title: 'Canva', category: 'digital-productivity',
+    description: 'Create professional visual content with Canva. Learn graphic design fundamentals, template customization, brand consistency and content creation for social media and presentations.',
+    logoType: 'brand', brandColor: '#00C4CC', accentColor: '#E5FAFB',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'Canva design workspace',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Design social media graphics and posts','Create presentations and marketing materials','Apply basic design principles: layout, color and typography','Use templates and Brand Kit for consistency'],
+    curriculum: [{title:'Canva Interface',desc:'Editor, templates and design elements'},{title:'Design Principles',desc:'Layout, color theory and typography basics'},{title:'Social Media Graphics',desc:'Posts, stories and cover images'},{title:'Presentations & Documents',desc:'Slides, reports and infographics'},{title:'Brand Consistency',desc:'Brand Kit, style guides and templates'}],
+    prerequisites: 'None',
+    audience: ['Students creating presentations','Social media managers','Small business owners needing design'],
+    courseUrl: '#'
+  },
+
+  // === PROFESSIONAL & WORKPLACE SKILLS ===
+  {
+    id: 'linkedin', slug: 'linkedin', title: 'LinkedIn', category: 'professional-workplace-skills',
+    description: 'Build a powerful professional presence on LinkedIn. Learn profile optimization, networking strategies, content creation and job search techniques.',
+    logoType: 'brand', brandColor: '#0A66C2', accentColor: '#E8F1FB',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'LinkedIn profile optimization',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Create an optimized professional profile','Build and engage a professional network','Develop a content strategy for visibility','Use LinkedIn effectively for job searching'],
+    curriculum: [{title:'Profile Optimization',desc:'Headline, summary, experience and skills'},{title:'Networking Strategy',desc:'Connection requests, messages and engagement'},{title:'Content Creation',desc:'Posts, articles and thought leadership'},{title:'Job Search',desc:'Job alerts, applications and recruiter visibility'},{title:'Analytics & Growth',desc:'Tracking profile performance and reach'}],
+    prerequisites: 'None',
+    audience: ['Job seekers','Working professionals building their brand','Students entering the job market'],
+    courseUrl: '#'
+  },
+  {
+    id: 'whatsapp-business', slug: 'whatsapp-business', title: 'WhatsApp Business', category: 'professional-workplace-skills',
+    description: 'Set up and manage a professional WhatsApp Business presence. Learn catalog management, automated messaging, customer communication and business features.',
+    logoType: 'brand', brandColor: '#25D366', accentColor: '#E5F9ED',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'WhatsApp Business features',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Set up a professional WhatsApp Business profile','Create and manage a product catalogue','Configure automated greeting and away messages','Organize conversations with labels and quick replies'],
+    curriculum: [{title:'Business Profile Setup',desc:'Account creation and business information'},{title:'Catalogue Management',desc:'Adding products, descriptions and pricing'},{title:'Automated Messages',desc:'Greetings, away messages and quick replies'},{title:'Customer Communication',desc:'Labels, broadcast lists and status updates'},{title:'Analytics & Best Practices',desc:'Message statistics and professional communication'}],
+    prerequisites: 'Smartphone with WhatsApp',
+    audience: ['Small business owners','Freelancers','Customer service professionals'],
+    courseUrl: '#'
+  },
+  {
+    id: 'google-business-profile', slug: 'google-business-profile', title: 'Google Business Profile', category: 'professional-workplace-skills',
+    description: 'Establish and optimize your business presence on Google Search and Maps. Learn profile management, customer reviews, posts and local visibility strategies.',
+    logoType: 'brand', brandColor: '#4285F4', accentColor: '#E8F0FE',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'Google Business Profile management',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Create and verify a Google Business Profile','Optimize listing for local search visibility','Manage and respond to customer reviews','Use posts and updates to engage customers'],
+    curriculum: [{title:'Profile Creation',desc:'Setting up and verifying your business'},{title:'Optimization',desc:'Categories, descriptions and attributes'},{title:'Photos & Media',desc:'Adding images and virtual tours'},{title:'Reviews & Reputation',desc:'Managing reviews and customer feedback'},{title:'Insights & Analytics',desc:'Understanding search performance and visibility'}],
+    prerequisites: 'A business or organization to list',
+    audience: ['Local business owners','Marketing professionals','Entrepreneurs establishing their presence'],
+    courseUrl: '#'
+  },
+  {
+    id: 'crm-fundamentals', slug: 'crm-fundamentals', title: 'CRM Fundamentals', category: 'professional-workplace-skills',
+    description: 'Understand Customer Relationship Management concepts and systems. Learn how CRM tools help businesses manage contacts, track interactions and improve customer relationships.',
+    logoType: 'icon', brandColor: '#E74C3C', accentColor: '#FDE8E8',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'CRM system concepts',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Understand CRM concepts and business value','Navigate common CRM interface patterns','Manage contacts, leads and opportunities','Generate basic reports and dashboards'],
+    curriculum: [{title:'What is CRM?',desc:'Core concepts and business benefits'},{title:'Contact Management',desc:'Adding, organizing and segmenting contacts'},{title:'Pipeline & Deals',desc:'Sales pipeline stages and tracking'},{title:'Communication Tracking',desc:'Logging calls, emails and meetings'},{title:'Reports & Dashboards',desc:'Basic analytics and performance tracking'}],
+    prerequisites: 'Basic computer skills',
+    audience: ['Sales and marketing beginners','Small business owners','Students learning business tools'],
+    courseUrl: '#'
+  },
+  {
+    id: 'erp-fundamentals', slug: 'erp-fundamentals', title: 'ERP Fundamentals', category: 'professional-workplace-skills',
+    description: 'Get introduced to Enterprise Resource Planning concepts. Understand how ERP systems integrate business processes across finance, HR, inventory and operations.',
+    logoType: 'icon', brandColor: '#3498DB', accentColor: '#E8F4FD',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'ERP system overview',
+    difficulty: 'Beginner–Intermediate', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Understand ERP architecture and modules','Identify how ERP integrates business processes','Navigate common ERP workflows','Recognize the role of ERP in modern enterprises'],
+    curriculum: [{title:'ERP Overview',desc:'What is ERP and why businesses use it'},{title:'Core Modules',desc:'Finance, HR, inventory and procurement'},{title:'Business Process Integration',desc:'How modules connect across departments'},{title:'Implementation Basics',desc:'Planning, data migration and change management'},{title:'Modern ERP Trends',desc:'Cloud ERP, AI integration and industry solutions'}],
+    prerequisites: 'Basic understanding of business operations',
+    audience: ['Business students','Professionals new to enterprise systems','Aspiring business analysts'],
+    courseUrl: '#'
+  },
+  {
+    id: 'lms-fundamentals', slug: 'lms-fundamentals', title: 'LMS Fundamentals', category: 'professional-workplace-skills',
+    description: 'Understand Learning Management Systems and how they power modern education and training. Learn to navigate, create content and manage learning experiences.',
+    logoType: 'icon', brandColor: '#9B59B6', accentColor: '#F4ECF7',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'LMS platform concepts',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Understand LMS concepts and components','Navigate common LMS platforms as a learner','Create basic course structures and content','Track learner progress and completion'],
+    curriculum: [{title:'LMS Overview',desc:'What is an LMS and how it works'},{title:'Learner Experience',desc:'Navigating courses, assignments and grades'},{title:'Content Creation',desc:'Uploading materials, creating modules and quizzes'},{title:'Administration Basics',desc:'Enrollment, roles and permissions'},{title:'Analytics & Reporting',desc:'Tracking progress and completion rates'}],
+    prerequisites: 'Basic computer skills',
+    audience: ['Teachers and trainers','HR and L&D professionals','Anyone managing learning programs'],
+    courseUrl: '#'
+  },
+
+  // === AI & ACADEMIC PRODUCTIVITY ===
+  {
+    id: 'chatgpt-fundamentals', slug: 'chatgpt-fundamentals', title: 'ChatGPT Fundamentals', category: 'ai-academic-productivity',
+    description: 'Learn to use ChatGPT effectively for writing, research, brainstorming and productivity. Understand capabilities, limitations and best practices for AI-assisted work.',
+    logoType: 'brand', brandColor: '#10A37F', accentColor: '#E6F7F2',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'ChatGPT interface',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Write effective prompts for different tasks','Use ChatGPT for writing, research and analysis','Understand AI capabilities and limitations','Apply ethical guidelines for AI-assisted work'],
+    curriculum: [{title:'Introduction to ChatGPT',desc:'What it is, how it works and getting started'},{title:'Effective Prompting',desc:'Writing clear, specific and productive prompts'},{title:'Writing & Content',desc:'Drafting, editing and brainstorming with AI'},{title:'Research & Analysis',desc:'Summarizing, comparing and synthesizing information'},{title:'Ethics & Best Practices',desc:'Responsible use, verification and academic integrity'}],
+    prerequisites: 'None',
+    audience: ['Students exploring AI tools','Writers and content creators','Professionals looking to boost productivity'],
+    courseUrl: '#'
+  },
+  {
+    id: 'claude-fundamentals', slug: 'claude-fundamentals', title: 'Claude Fundamentals', category: 'ai-academic-productivity',
+    description: 'Get started with Claude, Anthropic\'s AI assistant. Learn thoughtful conversation techniques, document analysis, long-form writing and collaborative AI workflows.',
+    logoType: 'brand', brandColor: '#D97757', accentColor: '#FDF0EB',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'Claude AI assistant interface',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Navigate Claude\'s interface and conversation features','Develop effective prompting strategies for Claude','Use Claude for document analysis and long-form writing','Compare Claude\'s strengths across different task types'],
+    curriculum: [{title:'Meet Claude',desc:'Interface, capabilities and getting started'},{title:'Conversation Techniques',desc:'Multi-turn dialogues and context management'},{title:'Document Analysis',desc:'Uploading and analyzing documents with Claude'},{title:'Writing & Editing',desc:'Long-form content, summaries and editing'},{title:'Advanced Use Cases',desc:'Code assistance, reasoning tasks and comparisons'}],
+    prerequisites: 'None',
+    audience: ['Students learning about AI assistants','Researchers and writers','Professionals exploring AI tools'],
+    courseUrl: '#'
+  },
+  {
+    id: 'google-gemini', slug: 'google-gemini', title: 'Google Gemini', category: 'ai-academic-productivity',
+    description: 'Explore Google Gemini\'s multimodal AI capabilities. Learn to use Gemini for text, image and code tasks, integrated with the Google ecosystem.',
+    logoType: 'brand', brandColor: '#4285F4', accentColor: '#E8F0FE',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'Google Gemini AI interface',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Use Gemini for text generation and conversation','Leverage multimodal capabilities with images','Integrate Gemini with Google Workspace','Compare Gemini\'s features with other AI tools'],
+    curriculum: [{title:'Introduction to Gemini',desc:'Overview, models and access methods'},{title:'Text & Conversation',desc:'Prompting, writing and research tasks'},{title:'Multimodal Features',desc:'Working with images, code and documents'},{title:'Google Integration',desc:'Gemini in Docs, Sheets and other Workspace tools'},{title:'Practical Applications',desc:'Real-world scenarios and project work'}],
+    prerequisites: 'Google account',
+    audience: ['Google Workspace users','Students exploring AI','Professionals in the Google ecosystem'],
+    courseUrl: '#'
+  },
+  {
+    id: 'prompt-engineering', slug: 'prompt-engineering', title: 'Prompt Engineering', category: 'ai-academic-productivity',
+    description: 'Master the art and science of writing effective AI prompts. Learn frameworks, techniques and strategies that work across ChatGPT, Claude, Gemini and other AI tools.',
+    logoType: 'icon', brandColor: '#8B5CF6', accentColor: '#F0EBFF',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'Prompt engineering techniques',
+    difficulty: 'Intermediate', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Apply structured frameworks for prompt design','Use techniques like few-shot, chain-of-thought and role prompting','Optimize prompts for different AI models','Debug and iterate on underperforming prompts'],
+    curriculum: [{title:'Prompting Fundamentals',desc:'How AI models interpret instructions'},{title:'Core Techniques',desc:'Zero-shot, few-shot and chain-of-thought'},{title:'Advanced Frameworks',desc:'Role prompting, templates and system prompts'},{title:'Task-Specific Strategies',desc:'Writing, analysis, coding and creative tasks'},{title:'Evaluation & Iteration',desc:'Testing, refining and benchmarking prompts'}],
+    prerequisites: 'Basic experience with any AI chatbot',
+    audience: ['AI enthusiasts','Content creators','Developers and researchers'],
+    courseUrl: '#'
+  },
+  {
+    id: 'notebooklm', slug: 'notebooklm', title: 'NotebookLM', category: 'ai-academic-productivity',
+    description: 'Use Google\'s NotebookLM to transform how you research and study. Learn to upload sources, generate summaries, ask questions about your documents and create study materials.',
+    logoType: 'brand', brandColor: '#EA4335', accentColor: '#FDECEA',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'NotebookLM research interface',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Upload and organize research sources','Generate AI-powered summaries and briefings','Ask targeted questions across your documents','Create study guides and reference materials'],
+    curriculum: [{title:'Getting Started',desc:'Interface, source upload and notebook creation'},{title:'Source Management',desc:'Adding PDFs, docs, websites and videos'},{title:'AI-Powered Analysis',desc:'Summaries, key topics and question answering'},{title:'Study Materials',desc:'Generating guides, timelines and FAQs'},{title:'Research Workflow',desc:'Organizing projects and citing sources'}],
+    prerequisites: 'Google account',
+    audience: ['Students and researchers','Writers gathering source material','Professionals reviewing long documents'],
+    courseUrl: '#'
+  },
+  {
+    id: 'ai-job-search', slug: 'ai-job-search', title: 'AI-Assisted Job Search', category: 'ai-academic-productivity',
+    description: 'Leverage AI tools to supercharge your job search. Learn to use AI for resume optimization, cover letter writing, interview preparation and job market research.',
+    logoType: 'icon', brandColor: '#059669', accentColor: '#E6F7F0',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'AI-assisted job search strategies',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Use AI to optimize resumes for specific job postings','Generate tailored cover letters with AI assistance','Prepare for interviews with AI mock practice','Research companies and job market trends with AI'],
+    curriculum: [{title:'AI for Job Seekers',desc:'Overview of AI tools for career development'},{title:'Resume Optimization',desc:'Using AI to tailor and improve resumes'},{title:'Cover Letters',desc:'AI-assisted personalized cover letter writing'},{title:'Interview Preparation',desc:'Mock interviews and answer frameworks with AI'},{title:'Market Research',desc:'Using AI to research companies and opportunities'}],
+    prerequisites: 'None',
+    audience: ['Active job seekers','Career changers','Students preparing for the job market'],
+    courseUrl: '#'
+  },
+
+  // === CREATIVE & APPLIED SKILLS ===
+  {
+    id: 'presentation-making', slug: 'presentation-making', title: 'Presentation Making', category: 'creative-applied-skills',
+    description: 'Create compelling presentations that communicate ideas effectively. Learn slide design, storytelling structure, visual hierarchy and delivery techniques.',
+    logoType: 'icon', brandColor: '#E67E22', accentColor: '#FDF0E2',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'Professional presentation design',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Structure presentations with clear narrative flow','Apply visual design principles to slides','Use data visualization effectively in presentations','Deliver presentations with confidence'],
+    curriculum: [{title:'Presentation Fundamentals',desc:'Purpose, audience and structure'},{title:'Slide Design',desc:'Layout, typography and visual hierarchy'},{title:'Storytelling',desc:'Narrative frameworks for persuasive presentations'},{title:'Data & Visuals',desc:'Charts, images and multimedia in slides'},{title:'Delivery & Practice',desc:'Speaking techniques and presentation tools'}],
+    prerequisites: 'None',
+    audience: ['Students giving academic presentations','Business professionals','Anyone who presents ideas to groups'],
+    courseUrl: '#'
+  },
+  {
+    id: 'no-code-productivity', slug: 'no-code-productivity', title: 'No-Code Productivity', category: 'creative-applied-skills',
+    description: 'Build functional tools and workflows without writing code. Learn no-code platforms for creating forms, databases, simple apps and automated processes.',
+    logoType: 'icon', brandColor: '#6366F1', accentColor: '#EEF0FF',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'No-code tool building',
+    difficulty: 'Beginner–Intermediate', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Understand the no-code tool landscape','Build simple databases and dashboards','Create functional forms and workflows','Connect tools together without code'],
+    curriculum: [{title:'No-Code Overview',desc:'What you can build without coding'},{title:'Database Tools',desc:'Airtable-style databases and views'},{title:'Form & Survey Builders',desc:'Advanced forms with logic and integrations'},{title:'Simple App Building',desc:'Creating functional tools with no-code platforms'},{title:'Connecting Tools',desc:'Integrations and data flow between services'}],
+    prerequisites: 'Basic computer skills',
+    audience: ['Non-technical professionals','Entrepreneurs building MVPs','Students exploring tech without code'],
+    courseUrl: '#'
+  },
+  {
+    id: 'ai-visual-generation', slug: 'ai-visual-generation', title: 'AI Visual Generation', category: 'creative-applied-skills',
+    description: 'Create stunning visuals using AI image generation tools. Learn prompting for images, style control, editing techniques and practical applications for AI-generated art.',
+    logoType: 'icon', brandColor: '#EC4899', accentColor: '#FDE8F3',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'AI-generated visual art',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Write effective prompts for AI image generation','Control style, composition and artistic direction','Edit and refine AI-generated images','Apply AI visuals in professional and creative projects'],
+    curriculum: [{title:'AI Image Generation Basics',desc:'How it works and available tools'},{title:'Prompt Writing for Images',desc:'Descriptive, stylistic and technical prompts'},{title:'Style & Composition',desc:'Controlling artistic direction and output'},{title:'Editing & Refinement',desc:'Inpainting, outpainting and upscaling'},{title:'Practical Applications',desc:'Marketing, social media and creative projects'}],
+    prerequisites: 'None',
+    audience: ['Creative professionals','Marketing teams','Hobbyists exploring AI art'],
+    courseUrl: '#'
+  },
+  {
+    id: 'ai-voice-audio', slug: 'ai-voice-audio', title: 'AI Voice & Audio', category: 'creative-applied-skills',
+    description: 'Explore AI-powered audio tools for voice synthesis, transcription, podcast production and sound design. Learn to work with AI voice and audio technologies.',
+    logoType: 'icon', brandColor: '#14B8A6', accentColor: '#E6FAF8',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'AI voice and audio production',
+    difficulty: 'Beginner', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Use AI transcription for meetings and interviews','Generate professional voiceovers with AI','Edit and enhance audio with AI tools','Understand text-to-speech and voice cloning basics'],
+    curriculum: [{title:'AI Audio Overview',desc:'Landscape of AI audio tools and capabilities'},{title:'Transcription',desc:'Automated speech-to-text for various formats'},{title:'Voice Synthesis',desc:'Text-to-speech and AI voiceover creation'},{title:'Audio Editing',desc:'Enhancement, noise removal and mastering with AI'},{title:'Practical Projects',desc:'Podcast production and audio content creation'}],
+    prerequisites: 'None',
+    audience: ['Content creators','Podcasters','Professionals needing transcription'],
+    courseUrl: '#'
+  },
+  {
+    id: 'workflow-automation', slug: 'workflow-automation', title: 'Workflow Automation', category: 'creative-applied-skills',
+    description: 'Automate repetitive tasks and build efficient workflows using tools like Zapier, Make and built-in automation features. Save time and reduce manual work.',
+    logoType: 'icon', brandColor: '#F59E0B', accentColor: '#FEF9E7',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'Workflow automation diagram',
+    difficulty: 'Intermediate', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Identify tasks suitable for automation','Build multi-step automated workflows','Connect apps and services with triggers and actions','Monitor and troubleshoot automated processes'],
+    curriculum: [{title:'Automation Fundamentals',desc:'What to automate and when'},{title:'Triggers & Actions',desc:'Building event-driven workflows'},{title:'Multi-Step Workflows',desc:'Complex chains with conditions and filters'},{title:'App Integrations',desc:'Connecting email, calendars, forms and databases'},{title:'Monitoring & Optimization',desc:'Error handling and workflow improvement'}],
+    prerequisites: 'Familiarity with common web applications',
+    audience: ['Administrative professionals','Small business owners','Anyone doing repetitive digital tasks'],
+    courseUrl: '#'
+  },
+  {
+    id: 'ai-assisted-coding', slug: 'ai-assisted-coding', title: 'AI-Assisted Coding', category: 'creative-applied-skills',
+    description: 'Learn to use AI coding assistants to write, debug and understand code. Explore tools like GitHub Copilot, ChatGPT for code, and AI-powered development workflows.',
+    logoType: 'icon', brandColor: '#1E40AF', accentColor: '#E8EDFA',
+    mediaType: 'placeholder', mediaSrc: '', mediaAlt: 'AI coding assistant demonstration',
+    difficulty: 'Intermediate', duration: 'Self-paced', accessType: 'Open',
+    learningOutcomes: ['Use AI assistants to generate and explain code','Debug and fix code issues with AI help','Understand code review suggestions from AI','Build small projects with AI-assisted development'],
+    curriculum: [{title:'AI Coding Tools Overview',desc:'Available tools and how they work'},{title:'Code Generation',desc:'Writing code with AI assistance'},{title:'Debugging & Fixing',desc:'Using AI to find and fix bugs'},{title:'Code Explanation',desc:'Understanding unfamiliar code with AI'},{title:'Project Building',desc:'Building a small project with AI pair programming'}],
+    prerequisites: 'Basic understanding of any programming language helpful',
+    audience: ['Beginner developers','Students learning to code','Professionals automating tasks with scripts'],
+    courseUrl: '#'
+  }
+];
+
+/* ===== CATEGORY ICONS (SVG) ===== */
+function getCategoryIcon(catId, size = 64) {
+  const s = size;
+  const icons = {
+    'digital-productivity': `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="20" height="16" rx="3" stroke="#234B85" stroke-width="2"/>
+      <rect x="36" y="12" width="20" height="16" rx="3" stroke="#234B85" stroke-width="2"/>
+      <rect x="8" y="36" width="20" height="16" rx="3" stroke="#234B85" stroke-width="2"/>
+      <rect x="36" y="36" width="20" height="16" rx="3" stroke="#009B63" stroke-width="2"/>
+      <line x1="28" y1="20" x2="36" y2="20" stroke="#234B85" stroke-width="1.5" stroke-dasharray="2 2"/>
+      <line x1="18" y1="28" x2="18" y2="36" stroke="#234B85" stroke-width="1.5" stroke-dasharray="2 2"/>
+      <line x1="46" y1="28" x2="46" y2="36" stroke="#009B63" stroke-width="1.5" stroke-dasharray="2 2"/>
+      <line x1="28" y1="44" x2="36" y2="44" stroke="#009B63" stroke-width="1.5" stroke-dasharray="2 2"/>
+      <circle cx="32" cy="32" r="4" fill="#234B85" opacity=".15"/>
+    </svg>`,
+    'professional-workplace-skills': `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="22" r="6" stroke="#009B63" stroke-width="2"/>
+      <circle cx="16" cy="38" r="5" stroke="#234B85" stroke-width="1.5"/>
+      <circle cx="48" cy="38" r="5" stroke="#234B85" stroke-width="1.5"/>
+      <circle cx="24" cy="52" r="4" stroke="#009B63" stroke-width="1.5"/>
+      <circle cx="40" cy="52" r="4" stroke="#009B63" stroke-width="1.5"/>
+      <line x1="27" y1="26" x2="20" y2="34" stroke="#234B85" stroke-width="1.5"/>
+      <line x1="37" y1="26" x2="44" y2="34" stroke="#234B85" stroke-width="1.5"/>
+      <line x1="19" y1="42" x2="22" y2="48" stroke="#009B63" stroke-width="1.5"/>
+      <line x1="45" y1="42" x2="42" y2="48" stroke="#009B63" stroke-width="1.5"/>
+      <line x1="28" y1="52" x2="36" y2="52" stroke="#234B85" stroke-width="1" stroke-dasharray="2 2"/>
+    </svg>`,
+    'ai-academic-productivity': `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="5" stroke="#7C3AED" stroke-width="2"/>
+      <circle cx="20" cy="16" r="3" stroke="#234B85" stroke-width="1.5"/>
+      <circle cx="44" cy="16" r="3" stroke="#234B85" stroke-width="1.5"/>
+      <circle cx="12" cy="32" r="3" stroke="#7C3AED" stroke-width="1.5"/>
+      <circle cx="52" cy="32" r="3" stroke="#7C3AED" stroke-width="1.5"/>
+      <circle cx="20" cy="48" r="3" stroke="#009B63" stroke-width="1.5"/>
+      <circle cx="44" cy="48" r="3" stroke="#009B63" stroke-width="1.5"/>
+      <line x1="25" y1="29" x2="22" y2="19" stroke="#234B85" stroke-width="1"/>
+      <line x1="39" y1="29" x2="42" y2="19" stroke="#234B85" stroke-width="1"/>
+      <line x1="27" y1="32" x2="15" y2="32" stroke="#7C3AED" stroke-width="1"/>
+      <line x1="37" y1="32" x2="49" y2="32" stroke="#7C3AED" stroke-width="1"/>
+      <line x1="29" y1="36" x2="22" y2="45" stroke="#009B63" stroke-width="1"/>
+      <line x1="35" y1="36" x2="42" y2="45" stroke="#009B63" stroke-width="1"/>
+      <circle cx="32" cy="32" r="14" stroke="#7C3AED" stroke-width="1" stroke-dasharray="3 3" opacity=".3"/>
+    </svg>`,
+    'creative-applied-skills': `<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 44 L28 12 L44 44Z" stroke="#D97706" stroke-width="2" fill="none"/>
+      <circle cx="28" cy="28" r="2" fill="#D97706"/>
+      <line x1="44" y1="44" x2="52" y2="20" stroke="#009B63" stroke-width="2"/>
+      <line x1="44" y1="44" x2="56" y2="32" stroke="#234B85" stroke-width="2"/>
+      <line x1="44" y1="44" x2="56" y2="46" stroke="#7C3AED" stroke-width="2"/>
+      <circle cx="52" cy="20" r="3" fill="#009B63" opacity=".2" stroke="#009B63" stroke-width="1.5"/>
+      <circle cx="56" cy="32" r="3" fill="#234B85" opacity=".2" stroke="#234B85" stroke-width="1.5"/>
+      <circle cx="56" cy="46" r="3" fill="#7C3AED" opacity=".2" stroke="#7C3AED" stroke-width="1.5"/>
+      <path d="M20 44 L36 44" stroke="#D97706" stroke-width="1.5" stroke-dasharray="2 2"/>
+    </svg>`
+  };
+  return icons[catId] || '';
+}
+
+/* ===== COURSE LOGO PLACEHOLDER ===== */
+function getCourseLogo(course) {
+  const c = course.brandColor;
+  const initial = course.title.charAt(0);
+  return `<div style="width:40px;height:40px;border-radius:10px;background:${course.accentColor};display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-weight:800;font-size:1.125rem;color:${c};flex-shrink:0">${initial}</div>`;
+}
+
+/* ===== TOOL ICON LIBRARY (hand-drawn, 2-tone, brand-accurate where a real app exists) ===== */
+const TOOL_ICONS = {
+  'gmail': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#fff"/><rect x="7" y="11" width="26" height="18" rx="2.4" fill="none" stroke="#EA4335" stroke-width="2"/><path d="M8 12.5l12 9 12-9" fill="none" stroke="#EA4335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  'google-workspace': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M20 7 L25.5 17 L20 20 L14.5 17 Z" fill="#4285F4"/><path d="M33 20 L23 25.5 L20 20 L23 14.5 Z" fill="#34A853"/><path d="M20 33 L14.5 23 L20 20 L25.5 23 Z" fill="#FBBC05"/><path d="M7 20 L17 14.5 L20 20 L17 25.5 Z" fill="#EA4335"/></svg>`,
+  'google-forms': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#fff"/><rect x="10" y="8" width="20" height="24" rx="2" fill="none" stroke="#7248B9" stroke-width="1.6"/><rect x="13.5" y="13" width="13" height="2.6" rx="1.3" fill="#7248B9"/><rect x="13.5" y="19" width="13" height="2" rx="1" fill="#cdbbe9"/><rect x="13.5" y="23.5" width="8" height="2" rx="1" fill="#cdbbe9"/><circle cx="23.5" cy="27" r="4.6" fill="#7248B9"/><path d="M21.3 27l1.5 1.6 2.6-3" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  'google-sheets': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#0F9D58"/><path d="M12 8h12l5 5v19a1.6 1.6 0 01-1.6 1.6H12A1.6 1.6 0 0110.4 32V9.6A1.6 1.6 0 0112 8z" fill="#fff"/><path d="M24 8v5h5" fill="#0b7a43"/><line x1="13.6" y1="20" x2="26.4" y2="20" stroke="#0F9D58" stroke-width="1.4"/><line x1="13.6" y1="25" x2="26.4" y2="25" stroke="#0F9D58" stroke-width="1.4"/><line x1="18.6" y1="16" x2="18.6" y2="29.5" stroke="#0F9D58" stroke-width="1.4"/><line x1="22.8" y1="16" x2="22.8" y2="29.5" stroke="#0F9D58" stroke-width="1.4"/></svg>`,
+  'zoom-google-meet': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="7" width="23" height="23" rx="7" fill="#2D8CFF"/><rect x="8" y="15" width="11" height="9" rx="2" fill="#fff"/><path d="M21 17.3l4-2.4v10.2l-4-2.4z" fill="#fff"/><rect x="16" y="7" width="22" height="22" rx="7" fill="#00AC47"/><rect x="21" y="14.5" width="10" height="9" rx="2" fill="#fff"/><path d="M32.5 16.6l4-2.3v9.4l-4-2.3z" fill="#fff"/><circle cx="34" cy="10" r="2" fill="#FBBC05"/><circle cx="7" cy="10" r="2" fill="#EA4335"/></svg>`,
+  'canva': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="canvaG" x1="2" y1="2" x2="38" y2="38"><stop offset="0" stop-color="#00C4CC"/><stop offset=".55" stop-color="#7D2AE8"/><stop offset="1" stop-color="#FF72B6"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="url(#canvaG)"/><path d="M27 14.5a9 9 0 100 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+  'linkedin': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="8" fill="#0A66C2"/><circle cx="12.3" cy="12.3" r="2.6" fill="#fff"/><rect x="9.8" y="17" width="5" height="14" fill="#fff"/><path d="M19.6 17h4.8v2.3c1-1.7 2.9-2.7 5.2-2.7 4.8 0 6.3 3.1 6.3 7.7v9.7h-5v-8.5c0-2.1-.04-4.9-3-4.9-3 0-3.4 2.3-3.4 4.7v8.7h-4.9z" fill="#fff"/></svg>`,
+  'whatsapp-business': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#25D366"/><path d="M20 9.5c6.4 0 11.5 5 11.5 11.1 0 6.2-5.1 11.1-11.5 11.1-2 0-3.8-.4-5.5-1.3L8.7 32l1.6-5A10.8 10.8 0 018.5 20.6C8.5 14.5 13.6 9.5 20 9.5z" fill="#fff"/><path d="M16 15.3c.3-.6.7-.6 1-.6h.4c.3 0 .5 0 .8.6.3.7 1 2.2 1.1 2.4.1.1.1.4 0 .6-.1.2-.1.3-.3.5l-.4.5c-.2.2-.3.3-.1.6.1.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.7-.9c.2-.2.5-.2.7-.1l2.2 1c.3.1.5.2.5.5 0 .7-.2 1.5-1 2-.6.4-1.3.6-2 .4-1.9-.4-4.4-1.7-6.2-3.8-1.7-1.9-2.7-3.9-3-5.2-.2-1 .1-1.9.5-2.5z" fill="#1aad53"/><rect x="25" y="25.2" width="9" height="7.6" rx="1.8" fill="#fff" stroke="#128C4A" stroke-width="1.1"/><path d="M27.8 24.5h3.4" stroke="#128C4A" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>`,
+  'google-business-profile': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="18" fill="#4285F4"/><path d="M20 10.5c-4.4 0-8 3.4-8 7.7 0 5.9 8 12.8 8 12.8s8-6.9 8-12.8c0-4.3-3.6-7.7-8-7.7z" fill="#fff"/><circle cx="20" cy="18.3" r="3" fill="#4285F4"/></svg>`,
+  'crm-fundamentals': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#E74C3C"/><circle cx="16" cy="15" r="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 29c0-4.4 3.3-7 7-7s7 2.6 7 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="13" r="2.4" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M24 20c0-2.8 1.8-4.4 4-4.4s4 1.6 4 4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  'erp-fundamentals': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#3498DB"/><path d="M20 9l9 4.2v2.6l-9 4.2-9-4.2v-2.6z" fill="#fff"/><path d="M11 19.4l9 4.2 9-4.2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 25l9 4.2 9-4.2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></svg>`,
+  'lms-fundamentals': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#9B59B6"/><path d="M20 10L6 16l14 6 14-6z" fill="#fff"/><path d="M12 19.5v6.8c0 1.6 3.6 3 8 3s8-1.4 8-3v-6.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><line x1="34" y1="16" x2="34" y2="25" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  'chatgpt-fundamentals': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#10A37F"/><g fill="#fff"><ellipse cx="20" cy="12" rx="2.5" ry="4.2"/><ellipse cx="20" cy="12" rx="2.5" ry="4.2" transform="rotate(60 20 20)"/><ellipse cx="20" cy="12" rx="2.5" ry="4.2" transform="rotate(120 20 20)"/><ellipse cx="20" cy="12" rx="2.5" ry="4.2" transform="rotate(180 20 20)"/><ellipse cx="20" cy="12" rx="2.5" ry="4.2" transform="rotate(240 20 20)"/><ellipse cx="20" cy="12" rx="2.5" ry="4.2" transform="rotate(300 20 20)"/></g></svg>`,
+  'claude-fundamentals': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#D97757"/><path d="M20 6l2.4 10.8L33 20l-10.6 3.2L20 34l-2.4-10.8L7 20l10.6-3.2z" fill="#fff"/></svg>`,
+  'google-gemini': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gemG" x1="4" y1="4" x2="36" y2="36"><stop offset="0" stop-color="#4285F4"/><stop offset="1" stop-color="#9168C0"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="#fff"/><path d="M20 6c0 8-6 14-14 14 8 0 14 6 14 14 0-8 6-14 14-14-8 0-14-6-14-14z" fill="url(#gemG)"/></svg>`,
+  'prompt-engineering': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#8B5CF6"/><path d="M12 14l6.5 6-6.5 6" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="26" x2="29" y2="26" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/></svg>`,
+  'notebooklm': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nbG" x1="4" y1="4" x2="36" y2="34"><stop offset="0" stop-color="#4285F4"/><stop offset="1" stop-color="#7C4DFF"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="#fff"/><path d="M20 14.5c-2.4-2-5.8-2.8-9-2v15.4c3.2-.8 6.6 0 9 2 2.4-2 5.8-2.8 9-2V12.5c-3.2-.8-6.6 0-9 2z" fill="url(#nbG)"/><line x1="20" y1="14.5" x2="20" y2="29.9" stroke="#fff" stroke-width="1" opacity=".55"/></svg>`,
+  'ai-job-search': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#059669"/><rect x="10" y="16" width="15" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M14.5 16v-2.3a2 2 0 012-2h3a2 2 0 012 2V16" stroke="#fff" stroke-width="2" fill="none"/><circle cx="27" cy="26" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><line x1="30" y1="29.2" x2="33" y2="32" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+  'presentation-making': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#E67E22"/><rect x="8" y="10" width="24" height="15" rx="2" fill="none" stroke="#fff" stroke-width="2"/><line x1="20" y1="25" x2="20" y2="30" stroke="#fff" stroke-width="2"/><line x1="13" y1="30" x2="27" y2="30" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="12.5" y="19" width="2.6" height="4" fill="#fff"/><rect x="18.5" y="16" width="2.6" height="7" fill="#fff"/><rect x="24.5" y="13" width="2.6" height="10" fill="#fff"/></svg>`,
+  'no-code-productivity': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#6366F1"/><path d="M14 14h6v-1.2a2.5 2.5 0 015 0V14h6v6h-1.2a2.5 2.5 0 000 5H31v6h-6v-1.2a2.5 2.5 0 00-5 0V31h-6v-6h1.2a2.5 2.5 0 000-5H14z" fill="#fff" opacity=".95"/></svg>`,
+  'ai-visual-generation': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#EC4899"/><rect x="8" y="10" width="24" height="17" rx="2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="14.5" cy="16" r="2" fill="#fff"/><path d="M10 25l6-6 4 4 5-6 5 8" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
+  'ai-voice-audio': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#14B8A6"/><rect x="17" y="9" width="6" height="13" rx="3" fill="#fff"/><path d="M12.5 20a7.5 7.5 0 0015 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="20" y1="27.5" x2="20" y2="31" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+  'workflow-automation': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#F59E0B"/><circle cx="16" cy="16" r="5" stroke="#fff" stroke-width="2" fill="none"/><path d="M16 8.5v2.3M16 21.2v2.3M8.5 16h2.3M21.2 16h2.3M10.9 10.9l1.6 1.6M19.5 19.5l1.6 1.6M10.9 21.1l1.6-1.6M19.5 12.5l1.6-1.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M23 24a6.2 6.2 0 0110.5 3.2M33.2 27.6l-1-4-4 1" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  'ai-assisted-coding': `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#1E40AF"/><path d="M15 14l-6.5 6 6.5 6M25 14l6.5 6-6.5 6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="22.5" y1="12" x2="17.5" y2="28" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`
+};
+function getToolIcon(courseId, uid) {
+  let svg = TOOL_ICONS[courseId] || `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#566578"/><text x="20" y="26" font-family="Plus Jakarta Sans,sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">${(courseId || '?').charAt(0).toUpperCase()}</text></svg>`;
+  // Gradient-based icons (Canva, Gemini, NotebookLM) use <defs> ids that must stay
+  // unique whenever the same icon is rendered more than once in the document
+  // (e.g. tool bar + spotlight card at the same time).
+  if (uid) svg = svg.replace(/canvaG|gemG|nbG/g, m => `${m}-${uid}`);
+  return svg;
+}
+function hexToRgba(hex, alpha) {
+  const h = hex.replace('#', '');
+  const full = h.length === 3 ? h.split('').map(x => x + x).join('') : h;
+  const n = parseInt(full, 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+}
+
+/* ===== COURSE SPOTLIGHT (Apple-style icon bar + live preview card) ===== */
+let spotlightActiveId = null;
+function renderToolBar() {
+  const bar = document.getElementById('toolBar');
+  if (!bar) return;
+  bar.innerHTML = COURSES.map((c, i) => `
+    <button class="tool-item${i === 0 ? ' active' : ''}" style="--brand:${c.brandColor}" data-id="${c.id}" role="tab" aria-selected="${i === 0}" onclick="selectSpotlightTool('${c.id}')">
+      <span class="tool-icon">${getToolIcon(c.id, 'bar')}</span>
+      <span class="tool-label">${c.title}</span>
+    </button>
+  `).join('');
+  spotlightActiveId = COURSES[0].id;
+  renderSpotlight(spotlightActiveId);
+}
+function selectSpotlightTool(id) {
+  if (id === spotlightActiveId) return;
+  spotlightActiveId = id;
+  document.querySelectorAll('#toolBar .tool-item').forEach(btn => {
+    const on = btn.dataset.id === id;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  renderSpotlight(id);
+  const el = document.querySelector(`#toolBar .tool-item[data-id="${id}"]`);
+  if (el) el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+function renderSpotlight(courseId) {
+  const c = COURSES.find(x => x.id === courseId);
+  const card = document.getElementById('spotlightCard');
+  if (!c || !card) return;
+  const cat = getCategoryBySlug(c.category);
+  card.style.background = `linear-gradient(135deg, ${hexToRgba(c.brandColor, 0.14)}, ${hexToRgba(c.accentColor, 0.85)} 55%, #ffffff 100%)`;
+  card.style.borderColor = hexToRgba(c.brandColor, 0.22);
+  card.classList.remove('spotlight-fade');
+  void card.offsetWidth;
+  card.classList.add('spotlight-fade');
+  card.innerHTML = `
+    <div class="spotlight-logo">${getToolIcon(c.id, 'spot')}</div>
+    <div class="spotlight-info">
+      <div class="spotlight-eyebrow" style="color:${c.brandColor}">${cat ? cat.name : ''}</div>
+      <h3>${c.title}</h3>
+      <p>${c.description}</p>
+      <div class="spotlight-outcomes">
+        ${c.learningOutcomes.slice(0, 4).map(o => `<span class="spotlight-chip" style="background:${hexToRgba(c.brandColor, 0.1)};color:${c.brandColor}">${o}</span>`).join('')}
+      </div>
+      <div class="spotlight-meta">
+        <span><strong>${c.difficulty}</strong></span>
+        <span>${c.duration}</span>
+        <span>${c.accessType} access</span>
+      </div>
+    </div>
+    <div class="spotlight-action">
+      <button class="btn btn-primary" onclick="navigateTo('course-detail',{course:'${c.slug}'})">View Full Course</button>
+      <button class="btn btn-outline" onclick="openEnrollModal('${c.title}')">Enroll</button>
+    </div>
+  `;
+}
+
+/* ===== HELPER FUNCTIONS ===== */
+function getCategoryBySlug(slug) {
+  return CATEGORIES.find(c => c.slug === slug);
+}
+function getCoursesForCategory(catSlug) {
+  return COURSES.filter(c => c.category === catSlug);
+}
+function getCourseBySlug(slug) {
+  return COURSES.find(c => c.slug === slug);
+}
+function getCategoryBadgeStyle(catSlug) {
+  const cat = getCategoryBySlug(catSlug);
+  if (!cat) return '';
+  const colors = {
+    'digital-productivity': 'background:#E8F0FE;color:#234B85',
+    'professional-workplace-skills': 'background:#E6F7F0;color:#009B63',
+    'ai-academic-productivity': 'background:#F0EBFF;color:#7C3AED',
+    'creative-applied-skills': 'background:#FEF3E2;color:#D97706'
+  };
+  return colors[catSlug] || '';
+}
+
+/* ===== RENDER MEGA MENU ===== */
+function renderMegaMenu() {
+  const grid = document.getElementById('megaGrid');
+  grid.innerHTML = CATEGORIES.map(cat => {
+    const courses = getCoursesForCategory(cat.slug);
+    return `<div class="mega-category">
+      <div class="mega-cat-header">
+        <div class="mega-cat-icon">${getCategoryIcon(cat.slug, 32)}</div>
+        <a href="#category/${cat.slug}" class="mega-cat-title" onclick="navigateTo('category',{cat:'${cat.slug}'})">${cat.name}</a>
+      </div>
+      ${courses.map(c => `<a href="#course/${c.slug}" class="mega-course" onclick="navigateTo('course-detail',{course:'${c.slug}'})">${c.title}</a>`).join('')}
+    </div>`;
+  }).join('');
+}
+
+/* ===== RENDER CATEGORY GRID ===== */
+function renderCategoryGrid() {
+  const grid = document.getElementById('catGrid');
+  grid.innerHTML = CATEGORIES.map(cat => `
+    <div class="cat-card" id="catCard-${cat.slug}" tabindex="0" role="button" aria-expanded="false" aria-controls="catDetailsPanel" aria-label="View ${cat.name} courses">
+      <div class="cat-icon">${getCategoryIcon(cat.slug)}</div>
+      <h3>${cat.name}</h3>
+      <p>${cat.description.substring(0, 100)}…</p>
+      <span class="cat-count">6 Courses</span>
+      <button class="btn btn-outline cat-view-btn" onclick="event.stopPropagation();toggleCategoryDetails('${cat.slug}')">View Courses</button>
+    </div>
+  `).join('');
+
+  // Enter/space activates the button when the card itself has focus
+  document.querySelectorAll('.cat-card').forEach(card => {
+    card.addEventListener('click', e => {
+      if (e.target.closest('.cat-view-btn')) return;
+      const slug = card.id.replace('catCard-', '');
+      toggleCategoryDetails(slug);
+    });
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const slug = card.id.replace('catCard-', '');
+        toggleCategoryDetails(slug);
+      }
+    });
+  });
+}
+
+/* ===== CATEGORY DETAILS PANEL (inline, on homepage) ===== */
+let openCategorySlug = null;
+
+function toggleCategoryDetails(slug) {
+  const panel = document.getElementById('catDetailsPanel');
+  const cat = getCategoryBySlug(slug);
+  if (!cat) return;
+
+  // Clear active state on all cards/buttons
+  document.querySelectorAll('.cat-card').forEach(c => {
+    c.classList.remove('cat-card-active');
+    c.setAttribute('aria-expanded', 'false');
+  });
+
+  if (openCategorySlug === slug) {
+    // Collapse if the same category is clicked again
+    panel.classList.remove('open');
+    panel.innerHTML = '';
+    openCategorySlug = null;
+    return;
+  }
+
+  openCategorySlug = slug;
+  const card = document.getElementById(`catCard-${slug}`);
+  if (card) {
+    card.classList.add('cat-card-active');
+    card.setAttribute('aria-expanded', 'true');
+  }
+
+  const courses = getCoursesForCategory(slug);
+  panel.innerHTML = `
+    <div class="cat-details-header">
+      <div class="cat-details-icon">${getCategoryIcon(slug, 40)}</div>
+      <div>
+        <h3>${cat.name}</h3>
+        <p>${cat.description}</p>
+      </div>
+      <button class="cat-details-close" aria-label="Close ${cat.name} details" onclick="toggleCategoryDetails('${slug}')">×</button>
+    </div>
+    <div class="grid-view active">
+      ${courses.map(c => renderCourseCard(c, {grid: true})).join('')}
+    </div>
+    <div style="text-align:center;margin-top:24px">
+      <a href="#category/${slug}" class="btn btn-primary" onclick="navigateTo('category',{cat:'${slug}'})">Open Full Category Page →</a>
+    </div>
+  `;
+  panel.classList.add('open');
+  panel.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+
+/* ===== RENDER ZIGZAG ===== */
+function renderZigzag() {
+  const container = document.getElementById('zigzagContainer');
+  container.innerHTML = CATEGORIES.map((cat, i) => {
+    const courses = getCoursesForCategory(cat.slug);
+    const features = courses.slice(0, 3).map(c => c.title);
+    return `<div class="zigzag-item">
+      <div class="zigzag-visual">
+        <div class="zigzag-visual-inner">
+          ${courses.slice(0, 6).map(c => `<div class="zz-mini">
+            <div class="zz-mini-icon" style="background:${c.accentColor};color:${c.brandColor}">${c.title.charAt(0)}</div>
+            <div class="zz-mini-label">${c.title.length > 12 ? c.title.substring(0,11)+'…' : c.title}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="zigzag-content">
+        <div class="section-label">${cat.name}</div>
+        <h3>${cat.name}</h3>
+        <p>${cat.description}</p>
+        <div class="zigzag-features">
+          ${features.map(f => `<div class="zigzag-feat"><span class="feat-check">✓</span><span>${f}</span></div>`).join('')}
+          <div class="zigzag-feat"><span class="feat-check">+</span><span>${courses.length - 3} more courses</span></div>
+        </div>
+        <a href="#category/${cat.slug}" class="btn btn-outline" style="margin-top:24px" onclick="navigateTo('category',{cat:'${cat.slug}'})">Explore Category →</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ===== COURSE CARD COMPONENT ===== */
+function renderCourseCard(course, options = {}) {
+  const cat = getCategoryBySlug(course.category);
+  const isGrid = options.grid || false;
+  return `<div class="course-card" style="${isGrid ? '' : 'margin:0 auto'}border-top:4px solid ${course.brandColor};box-shadow:0 0 0 1px ${course.accentColor} inset">
+    <div class="course-media" style="background:linear-gradient(135deg,${course.accentColor},#f8fafc)">
+      <div class="card-gradient" style="background:${course.brandColor}"></div>
+      <div class="media-placeholder">
+        ${getCourseLogo(course)}
+        <span>${course.title}</span>
+      </div>
+    </div>
+    <div class="course-body" style="background:linear-gradient(180deg,${course.accentColor} 0%,#ffffff 90px)">
+      <span class="course-cat-badge" style="${getCategoryBadgeStyle(course.category)}">${cat ? cat.name : ''}</span>
+      <h4 style="border-bottom:2px solid ${course.brandColor};padding-bottom:6px;display:inline-block">${course.title}</h4>
+      <p class="course-desc">${course.description.substring(0, 120)}…</p>
+      <ul class="course-outcomes">
+        ${course.learningOutcomes.slice(0, 3).map(o => `<li>${o}</li>`).join('')}
+      </ul>
+      <div class="course-meta">
+        <span>📊 ${course.difficulty}</span>
+        <span>⏱ ${course.duration}</span>
+        <span>🔓 ${course.accessType}</span>
+      </div>
+      <button class="btn btn-primary" onclick="navigateTo('course-detail',{course:'${course.slug}'})">View Course</button>
+    </div>
+  </div>`;
+}
+
+/* ===== COURSE DECK ===== */
+let deckIndex = 0;
+let deckView = 'deck';
+let touchStartX = 0;
+let touchEndX = 0;
+
+function renderDeck(courses) {
+  const viewport = document.getElementById('deckViewport');
+  const gridContainer = document.getElementById('gridView');
+  const pagination = document.getElementById('deckPagination');
+  const progress = document.getElementById('deckProgress');
+
+  // Grid view
+  gridContainer.innerHTML = courses.map(c => renderCourseCard(c, {grid: true})).join('');
+
+  // Deck view
+  updateDeckView(courses);
+
+  // Pagination
+  pagination.innerHTML = courses.map((_, i) =>
+    `<button class="deck-dot${i === deckIndex ? ' active' : ''}" aria-label="Go to course ${i + 1}" onclick="goToDeckSlide(${i})"></button>`
+  ).join('');
+
+  progress.textContent = `${deckIndex + 1} of ${courses.length} courses`;
+}
+
+function updateDeckView(courses) {
+  const viewport = document.getElementById('deckViewport');
+  if (!courses || !courses.length) return;
+
+  const items = courses.map((course, i) => {
+    let transform, opacity, zIndex, pointerEvents;
+    const diff = i - deckIndex;
+
+    if (diff === 0) {
+      transform = 'translateX(-50%) scale(1) rotateY(0deg)';
+      opacity = 1; zIndex = 10; pointerEvents = 'auto';
+    } else if (diff === -1) {
+      transform = 'translateX(-130%) scale(0.85) rotateY(25deg)';
+      opacity = 0.5; zIndex = 5; pointerEvents = 'none';
+    } else if (diff === 1) {
+      transform = 'translateX(30%) scale(0.85) rotateY(-25deg)';
+      opacity = 0.5; zIndex = 5; pointerEvents = 'none';
+    } else if (diff === -2) {
+      transform = 'translateX(-200%) scale(0.75) rotateY(35deg)';
+      opacity = 0.2; zIndex = 2; pointerEvents = 'none';
+    } else if (diff === 2) {
+      transform = 'translateX(100%) scale(0.75) rotateY(-35deg)';
+      opacity = 0.2; zIndex = 2; pointerEvents = 'none';
+    } else {
+      transform = diff < 0 ? 'translateX(-250%) scale(0.7)' : 'translateX(150%) scale(0.7)';
+      opacity = 0; zIndex = 0; pointerEvents = 'none';
+    }
+
+    return `<div class="deck-card-wrapper" style="left:50%;top:50%;transform:${transform};opacity:${opacity};z-index:${zIndex};pointer-events:${pointerEvents};position:absolute;width:380px;margin-top:-220px">
+      ${renderCourseCard(course)}
+    </div>`;
+  }).join('');
+
+  viewport.innerHTML = items;
+}
+
+function goToDeckSlide(index) {
+  const courses = currentDeckCourses || COURSES;
+  deckIndex = Math.max(0, Math.min(index, courses.length - 1));
+  updateDeckView(courses);
+  updateDeckPagination(courses);
+}
+
+function updateDeckPagination(courses) {
+  const pagination = document.getElementById('deckPagination');
+  const progress = document.getElementById('deckProgress');
+  pagination.innerHTML = courses.map((_, i) =>
+    `<button class="deck-dot${i === deckIndex ? ' active' : ''}" aria-label="Go to course ${i + 1}" onclick="goToDeckSlide(${i})"></button>`
+  ).join('');
+  progress.textContent = `${deckIndex + 1} of ${courses.length} courses`;
+}
+
+let currentDeckCourses = COURSES;
+
+/* ===== CATEGORY PAGE ===== */
+function renderCategoryPage(catSlug) {
+  const cat = getCategoryBySlug(catSlug);
+  if (!cat) return;
+  const courses = getCoursesForCategory(catSlug);
+  const page = document.getElementById('page-category');
+
+  page.innerHTML = `<section class="cat-page active">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="#home">Home</a><span>›</span>
+        <a href="#courses" onclick="navigateTo('courses')">All Courses</a><span>›</span>
+        <span>${cat.name}</span>
+      </div>
+      <div class="cat-hero">
+        <div class="cat-icon">${getCategoryIcon(cat.slug, 72)}</div>
+        <div>
+          <h1>${cat.name}</h1>
+          <p>${cat.description}</p>
+        </div>
+      </div>
+      <div class="cat-search">
+        <input type="search" placeholder="Search in ${cat.name}..." aria-label="Search courses in this category" oninput="filterCategoryCourses(this.value,'${catSlug}')" id="catSearchInput">
+      </div>
+      <div class="deck-controls">
+        <div class="deck-view-toggle" role="tablist">
+          <button class="view-btn" data-view="deck" role="tab" onclick="switchCatView('deck','${catSlug}')">Deck View</button>
+          <button class="view-btn active" data-view="grid" role="tab" onclick="switchCatView('grid','${catSlug}')">Grid View</button>
+        </div>
+      </div>
+      <div class="grid-view active" id="catGridView">
+        ${courses.map(c => renderCourseCard(c, {grid: true})).join('')}
+      </div>
+      <div class="deck-viewport hidden" id="catDeckViewport" style="min-height:480px"></div>
+      <div style="text-align:center;margin-top:40px">
+        <a href="#courses" class="btn btn-outline" onclick="navigateTo('courses')">← All Categories</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+function filterCategoryCourses(query, catSlug) {
+  const courses = getCoursesForCategory(catSlug);
+  const filtered = query ? courses.filter(c =>
+    c.title.toLowerCase().includes(query.toLowerCase()) ||
+    c.description.toLowerCase().includes(query.toLowerCase())
+  ) : courses;
+  const gridView = document.getElementById('catGridView');
+  if (gridView) {
+    gridView.innerHTML = filtered.length
+      ? filtered.map(c => renderCourseCard(c, {grid: true})).join('')
+      : '<p style="text-align:center;color:var(--text-s);padding:40px">No courses match your search.</p>';
+  }
+}
+
+function switchCatView(view, catSlug) {
+  const grid = document.getElementById('catGridView');
+  const deck = document.getElementById('catDeckViewport');
+  const btns = document.querySelectorAll('#page-category .view-btn');
+  btns.forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  if (view === 'grid') {
+    grid.classList.add('active');
+    deck.classList.add('hidden');
+  } else {
+    grid.classList.remove('active');
+    deck.classList.remove('hidden');
+    const courses = getCoursesForCategory(catSlug);
+    currentDeckCourses = courses;
+    deckIndex = 0;
+    updateDeckView(courses);
+  }
+}
+
+/* ===== ALL COURSES PAGE ===== */
+function renderAllCoursesPage() {
+  const page = document.getElementById('page-courses');
+  page.innerHTML = `<section style="padding:calc(var(--sp)*10) 0">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="#home">Home</a><span>›</span><span>All Courses</span>
+      </div>
+      <div class="section-label">Full Catalogue</div>
+      <h1 class="section-title">Explore All 24 Courses</h1>
+      <div style="margin-bottom:32px;max-width:400px">
+        <input type="search" class="search-input" placeholder="Search all courses..." oninput="filterAllCourses(this.value)" id="allCoursesSearch" aria-label="Search all courses" style="background-color:var(--ice)">
+      </div>
+      <div id="allCoursesContainer">
+        ${CATEGORIES.map(cat => `
+          <div style="margin-bottom:48px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+              ${getCategoryIcon(cat.slug, 40)}
+              <div>
+                <h2 style="font-size:1.375rem;color:var(--navy)">${cat.name}</h2>
+                <a href="#category/${cat.slug}" style="font-size:.813rem;color:var(--blue)" onclick="navigateTo('category',{cat:'${cat.slug}'})">View category →</a>
+              </div>
+            </div>
+            <div class="grid-view active">
+              ${getCoursesForCategory(cat.slug).map(c => renderCourseCard(c, {grid: true})).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function filterAllCourses(query) {
+  const container = document.getElementById('allCoursesContainer');
+  if (!query) {
+    renderAllCoursesPage();
+    return;
+  }
+  const filtered = COURSES.filter(c =>
+    c.title.toLowerCase().includes(query.toLowerCase()) ||
+    c.description.toLowerCase().includes(query.toLowerCase()) ||
+    c.category.replace(/-/g,' ').toLowerCase().includes(query.toLowerCase())
+  );
+  container.innerHTML = filtered.length
+    ? `<div class="grid-view active">${filtered.map(c => renderCourseCard(c, {grid: true})).join('')}</div>`
+    : '<p style="text-align:center;color:var(--text-s);padding:40px">No courses found. Try a different search term.</p>';
+}
+
+/* ===== COURSE DETAIL PAGE ===== */
+function renderCourseDetail(courseSlug) {
+  const course = getCourseBySlug(courseSlug);
+  if (!course) return;
+  const cat = getCategoryBySlug(course.category);
+  const related = getCoursesForCategory(course.category).filter(c => c.slug !== course.slug).slice(0, 3);
+  const page = document.getElementById('page-course-detail');
+
+  page.innerHTML = `<section class="course-detail active">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="#home">Home</a><span>›</span>
+        <a href="#category/${course.category}" onclick="navigateTo('category',{cat:'${course.category}'})">${cat ? cat.name : ''}</a><span>›</span>
+        <span>${course.title}</span>
+      </div>
+      <div class="course-detail-hero">
+        <div class="course-detail-info">
+          <div class="cd-cat" style="${getCategoryBadgeStyle(course.category).replace('background','_bg').replace('color','color')}">${cat ? cat.name : ''}</div>
+          <h1>${course.title}</h1>
+          <p class="cd-desc">${course.description}</p>
+          <div class="cd-meta-row">
+            <div class="cd-meta-item"><strong>Difficulty:</strong> ${course.difficulty}</div>
+            <div class="cd-meta-item"><strong>Duration:</strong> ${course.duration}</div>
+            <div class="cd-meta-item"><strong>Access:</strong> ${course.accessType}</div>
+          </div>
+          <div class="cd-enroll-box">
+            <p>Ready to build your ${course.title} skills?</p>
+            <button class="btn btn-green" onclick="openEnrollModal('${course.title}')">Enroll Now</button>
+            <p class="cd-sim-label">This is a simulation — enrollment is not real.</p>
+          </div>
+        </div>
+        <div class="course-detail-media" style="background:linear-gradient(135deg,${course.accentColor},#f8fafc)">
+          <div style="text-align:center;padding:40px">
+            ${getCourseLogo(course)}
+            <div style="margin-top:16px;font-family:var(--font-h);font-weight:700;font-size:1.5rem;color:${course.brandColor}">${course.title}</div>
+            <div style="margin-top:8px;font-size:.813rem;color:var(--text-s)">Course media placeholder</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cd-section">
+        <h2>What You'll Learn</h2>
+        <div class="cd-outcomes">
+          ${course.learningOutcomes.map(o => `<div class="cd-outcome"><span class="outcome-check">✓</span><span>${o}</span></div>`).join('')}
+        </div>
+      </div>
+
+      <div class="cd-section">
+        <h2>Curriculum</h2>
+        <div class="cd-curriculum">
+          ${course.curriculum.map(m => `<div class="cd-module"><h4>${m.title}</h4><p>${m.desc}</p></div>`).join('')}
+        </div>
+        <p style="font-size:.75rem;color:var(--text-s);margin-top:12px;font-style:italic">Curriculum is illustrative and subject to updates.</p>
+      </div>
+
+      <div class="cd-section">
+        <h2>Who This Is For</h2>
+        <ul class="cd-audience">
+          ${course.audience.map(a => `<li>${a}</li>`).join('')}
+        </ul>
+      </div>
+
+      ${course.prerequisites ? `<div class="cd-section"><h2>Prerequisites</h2><p style="color:var(--text-s)">${course.prerequisites}</p></div>` : ''}
+
+      ${related.length ? `<div class="cd-section">
+        <h2>Related Courses</h2>
+        <div class="related-courses">
+          ${related.map(c => renderCourseCard(c, {grid: true})).join('')}
+        </div>
+      </div>` : ''}
+    </div>
+  </section>`;
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ===== ROUTING ===== */
+const pages = ['home', 'courses', 'category', 'course-detail', 'about', 'contact'];
+
+function navigateTo(page, params = {}) {
+  // Close any open menus
+  closeMegaMenu();
+  closeMobileMenu();
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+  switch(page) {
+    case 'home':
+      document.getElementById('page-home').classList.add('active');
+      document.querySelector('[data-page="home"]')?.classList.add('active');
+      window.location.hash = 'home';
+      break;
+    case 'courses':
+      renderAllCoursesPage();
+      document.getElementById('page-courses').classList.add('active');
+      break;
+    case 'category':
+      if (params.cat) {
+        renderCategoryPage(params.cat);
+        document.getElementById('page-category').classList.add('active');
+        window.location.hash = `category/${params.cat}`;
+      }
+      break;
+    case 'course-detail':
+      if (params.course) {
+        renderCourseDetail(params.course);
+        document.getElementById('page-course-detail').classList.add('active');
+        window.location.hash = `course/${params.course}`;
+      }
+      break;
+    case 'about':
+      document.getElementById('page-about').classList.add('active');
+      document.querySelector('[data-page="about"]')?.classList.add('active');
+      window.location.hash = 'about';
+      break;
+    case 'contact':
+      document.getElementById('page-contact').classList.add('active');
+      document.querySelector('[data-page="contact"]')?.classList.add('active');
+      window.location.hash = 'contact';
+      break;
+  }
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function handleHashChange() {
+  const hash = window.location.hash.slice(1) || 'home';
+  const parts = hash.split('/');
+
+  if (parts[0] === 'category' && parts[1]) {
+    navigateTo('category', {cat: parts[1]});
+  } else if (parts[0] === 'course' && parts[1]) {
+    navigateTo('course-detail', {course: parts[1]});
+  } else if (parts[0] === 'courses') {
+    navigateTo('courses');
+  } else if (parts[0] === 'about') {
+    navigateTo('about');
+  } else if (parts[0] === 'contact') {
+    navigateTo('contact');
+  } else {
+    navigateTo('home');
+  }
+}
+
+/* ===== MEGA MENU ===== */
+function toggleMegaMenu() {
+  const menu = document.getElementById('megaMenu');
+  const btn = document.getElementById('exploreBtn');
+  const isOpen = menu.classList.contains('open');
+  menu.classList.toggle('open');
+  btn.setAttribute('aria-expanded', !isOpen);
+}
+function closeMegaMenu() {
+  document.getElementById('megaMenu').classList.remove('open');
+  document.getElementById('exploreBtn').setAttribute('aria-expanded', 'false');
+}
+
+/* ===== MOBILE MENU ===== */
+function toggleMobileMenu() {
+  const nav = document.getElementById('navLinks');
+  const btn = document.getElementById('mobileToggle');
+  const isOpen = nav.classList.contains('open');
+  nav.classList.toggle('open');
+  btn.classList.toggle('open');
+  btn.setAttribute('aria-expanded', !isOpen);
+  document.body.style.overflow = isOpen ? '' : 'hidden';
+}
+function closeMobileMenu() {
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('mobileToggle').classList.remove('open');
+  document.getElementById('mobileToggle').setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+/* ===== SEARCH ===== */
+function toggleSearch() {
+  const panel = document.getElementById('searchPanel');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) {
+    document.getElementById('globalSearch').focus();
+  }
+}
+
+function handleSearch(query) {
+  const results = document.getElementById('searchResults');
+  if (!query || query.length < 2) { results.innerHTML = ''; return; }
+  const matches = COURSES.filter(c =>
+    c.title.toLowerCase().includes(query.toLowerCase()) ||
+    c.description.toLowerCase().includes(query.toLowerCase())
+  ).slice(0, 8);
+
+  results.innerHTML = matches.length
+    ? matches.map(c => {
+        const cat = getCategoryBySlug(c.category);
+        return `<div class="search-result-item" role="option" onclick="navigateTo('course-detail',{course:'${c.slug}'});toggleSearch()">
+          ${getCourseLogo(c)}
+          <div><div style="font-weight:600;font-size:.875rem">${c.title}</div><div class="result-cat">${cat ? cat.name : ''}</div></div>
+        </div>`;
+      }).join('')
+    : '<p style="text-align:center;padding:20px;color:var(--text-s);font-size:.813rem">No courses found</p>';
+}
+
+/* ===== MODALS ===== */
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function openEnrollModal(courseName) {
+  document.getElementById('enrollCourseName').textContent = courseName;
+  openModal('enrollModal');
+}
+function handleSignIn(e) {
+  e.preventDefault();
+  closeModal('signinModal');
+  showToast('Sign-in simulation successful. This is a prototype.');
+}
+function handleEnroll(e) {
+  e.preventDefault();
+  closeModal('enrollModal');
+  showToast('Enrollment confirmed (simulation). Welcome aboard!');
+}
+function handleContact(e) {
+  e.preventDefault();
+  showToast('Message sent (simulation). We\'ll get back to you soon.');
+  e.target.reset();
+}
+
+/* ===== TOAST ===== */
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.style.opacity = '1';
+  toast.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(-50%) translateY(80px)';
+  }, 3000);
+}
+
+/* ===== PRELOADER ===== */
+function runPreloader() {
+  const preloader = document.getElementById('preloader');
+  const logo = preloader.querySelector('.preloader-logo');
+  const skipBtn = document.getElementById('skip-preloader');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (sessionStorage.getItem('kanan-loaded')) {
+    preloader.classList.add('hide');
+    setTimeout(() => preloader.style.display = 'none', 100);
+    return;
+  }
+
+  const finish = () => {
+    preloader.classList.add('hide');
+    setTimeout(() => preloader.style.display = 'none', 500);
+    sessionStorage.setItem('kanan-loaded', '1');
+  };
+
+  skipBtn.onclick = finish;
+
+  if (reducedMotion) {
+    logo.classList.add('show');
+    setTimeout(finish, 800);
+    return;
+  }
+
+  setTimeout(() => {
+    preloader.querySelector('.preloader-falcon').style.opacity = '0';
+    preloader.querySelector('.preloader-falcon').style.transition = 'opacity .4s';
+    logo.classList.add('show');
+  }, 1000);
+
+  setTimeout(finish, 1800);
+  setTimeout(finish, 4000); // Safety timeout
+}
+
+/* ===== SCROLL EFFECTS ===== */
+function handleScroll() {
+  const header = document.getElementById('header');
+  const backTop = document.getElementById('back-top');
+  const scrollY = window.scrollY;
+
+  header.classList.toggle('scrolled', scrollY > 10);
+  backTop.classList.toggle('show', scrollY > 400);
+}
+
+/* ===== VIEW TOGGLE ===== */
+function setupDeckViewToggle() {
+  document.querySelectorAll('#courseDeck .view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const view = btn.dataset.view;
+      document.querySelectorAll('#courseDeck .view-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === view);
+        b.setAttribute('aria-selected', b.dataset.view === view);
+      });
+      const viewport = document.getElementById('deckViewport');
+      const grid = document.getElementById('gridView');
+      if (view === 'grid') {
+        viewport.classList.add('hidden');
+        grid.classList.add('active');
+      } else {
+        viewport.classList.remove('hidden');
+        grid.classList.remove('active');
+        currentDeckCourses = COURSES;
+        updateDeckView(COURSES);
+      }
+    });
+  });
+}
+
+/* ===== KEYBOARD & TOUCH ===== */
+function setupKeyboard() {
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeMegaMenu();
+      closeMobileMenu();
+      closeModal('signinModal');
+      closeModal('enrollModal');
+      const sp = document.getElementById('searchPanel');
+      if (sp.classList.contains('open')) toggleSearch();
+    }
+    if (e.key === 'ArrowLeft') {
+      goToDeckSlide(deckIndex - 1);
+    }
+    if (e.key === 'ArrowRight') {
+      goToDeckSlide(deckIndex + 1);
+    }
+  });
+}
+
+function setupTouch() {
+  const viewport = document.getElementById('deckViewport');
+  if (!viewport) return;
+  viewport.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
+  viewport.addEventListener('touchend', e => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) goToDeckSlide(deckIndex + 1);
+      else goToDeckSlide(deckIndex - 1);
+    }
+  }, {passive: true});
+}
+
+/* ===== INITIALIZE ===== */
+function init() {
+  runPreloader();
+  renderMegaMenu();
+  renderToolBar();
+  renderCategoryGrid();
+  renderZigzag();
+
+  currentDeckCourses = COURSES;
+  deckIndex = 0;
+  renderDeck(COURSES);
+
+  setupDeckViewToggle();
+  setupKeyboard();
+  setupTouch();
+
+  // Event listeners
+  document.getElementById('exploreBtn').addEventListener('click', toggleMegaMenu);
+  document.getElementById('mobileToggle').addEventListener('click', toggleMobileMenu);
+  document.getElementById('searchToggle').addEventListener('click', toggleSearch);
+  document.getElementById('globalSearch').addEventListener('input', e => handleSearch(e.target.value));
+  document.getElementById('signinBtn').addEventListener('click', () => openModal('signinModal'));
+  document.getElementById('deckPrev').addEventListener('click', () => goToDeckSlide(deckIndex - 1));
+  document.getElementById('deckNext').addEventListener('click', () => goToDeckSlide(deckIndex + 1));
+  document.getElementById('back-top').addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
+  // Click outside to close
+  document.addEventListener('click', e => {
+    const megaMenu = document.getElementById('megaMenu');
+    const exploreBtn = document.getElementById('exploreBtn');
+    if (megaMenu.classList.contains('open') && !megaMenu.contains(e.target) && !exploreBtn.contains(e.target)) {
+      closeMegaMenu();
+    }
+    const searchPanel = document.getElementById('searchPanel');
+    const searchToggle = document.getElementById('searchToggle');
+    if (searchPanel.classList.contains('open') && !searchPanel.contains(e.target) && !searchToggle.contains(e.target)) {
+      toggleSearch();
+    }
+  });
+
+  // Modal overlay close
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) closeModal(overlay.id);
+    });
+  });
+
+  // Scroll
+  window.addEventListener('scroll', handleScroll, {passive: true});
+
+  // Hash routing
+  window.addEventListener('hashchange', handleHashChange);
+  if (window.location.hash) handleHashChange();
+
+  // Nav link clicks
+  document.querySelectorAll('.nav-link[data-page]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      navigateTo(link.dataset.page);
+    });
+  });
+
+  // Category card keyboard activation is wired directly in renderCategoryGrid()
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

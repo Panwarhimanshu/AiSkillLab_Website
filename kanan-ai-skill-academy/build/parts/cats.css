@@ -1,0 +1,13 @@
+/* ===== CATEGORY BUTTONS ===== */
+.categories{padding:80px 0 56px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px}
+.cat-btn{display:flex;align-items:center;gap:12px;padding:14px 16px;text-align:left;border:1.5px solid #d6e1ed;border-radius:12px;background:var(--white);font-family:var(--font-h);font-weight:700;font-size:.938rem;line-height:1.25;color:var(--navy);transition:border-color .2s,background .2s}
+.cat-btn>span{flex:1}
+.cat-btn>svg{flex-shrink:0}
+.cat-btn small{display:block;margin-top:3px;font:400 .813rem var(--font-b);color:var(--text-s)}
+.cat-btn .chev{width:14px;height:14px;color:var(--text-s);transition:transform .3s}
+.cat-btn:hover{border-color:var(--blue);background:var(--ice)}
+.cat-btn[aria-expanded="true"]{border-color:var(--blue);background:var(--ice);box-shadow:inset 0 0 0 1px var(--blue)}
+.cat-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.cat-icon{width:64px;height:64px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+

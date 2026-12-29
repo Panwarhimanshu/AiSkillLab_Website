@@ -1,0 +1,37 @@
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="container header-inner">
+    <div class="head-left">
+      <a href="#home" class="logo" aria-label="Kanan AI Skill Academy, home">@@KLOGO@@</a>
+    </div>
+    <div class="nav-search" id="navSearch" role="search">
+      <input type="search" class="search-input" id="globalSearch" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list" aria-label="Search courses" placeholder="Search courses" autocomplete="off">
+      <button type="button" class="search-toggle" id="searchToggle" tabindex="-1" aria-label="Show all courses"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 3.500L5 7l3.500-3.500"/></svg></button>
+      <div class="search-panel" id="searchPanel" hidden>
+        <p class="search-count" id="searchCount" aria-live="polite"></p>
+        <div id="searchResults" role="listbox" aria-label="Courses"></div>
+      </div>
+    </div>
+    <div class="head-end">
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home" class="nav-link active" data-page="home">Home</a>
+      <button class="nav-link explore-trigger" aria-expanded="false" aria-controls="megaMenu" id="exploreBtn">
+        Explore Courses <svg class="explore-arrow" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 3.500L5 7l3.500-3.500"/></svg>
+      </button>
+      <div class="mega-menu" id="megaMenu">
+        <div class="container"><div class="mega-grid" id="megaGrid"></div></div>
+      </div>
+      <a href="#about" class="nav-link" data-page="about">About Academy</a>
+      <a href="#contact" class="nav-link" data-page="contact">Contact</a>
+    </nav>
+    <div class="head-right">
+      <button class="btn-talk" onclick="openTalkModal()">Talk to Expert</button>
+      <button class="btn-signin" id="signinBtn">Sign In</button>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    </div>
+  </div>
+</header>
+

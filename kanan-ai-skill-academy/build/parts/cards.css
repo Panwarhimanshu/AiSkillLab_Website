@@ -1,0 +1,60 @@
+/* ===== COURSE CARD ===== */
+.course-card{display:flex;flex-direction:column;width:100%;max-width:400px;background:var(--white);border:1px solid #e1e9f3;border-radius:22px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s}
+.grid-view .course-card{max-width:none}
+.course-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-l)}
+.cc-art{position:relative;height:222px;flex-shrink:0;overflow:hidden;background:#eef3f9;background:color-mix(in srgb,var(--c) 11%,#fff)}
+.cc-art>.mark{position:absolute;left:14px;top:12px;z-index:2}
+.cc-art>.tag{position:absolute;right:12px;top:16px;z-index:2;padding:4px 10px;border-radius:20px;background:var(--white)}
+.cc-scene{position:absolute;left:50%;bottom:0;width:280px;height:170px;margin-left:-140px}
+.cc-scene i{font-style:normal}
+.cc-scene .vp,.cc-scene .vt,.cc-scene .vd,.cc-scene .vl,.cc-scene .vh,.cc-scene .vpin,.cc-scene .vstar,.cc-scene .vmag,.cc-scene .vring{position:absolute;display:block}
+.cc-scene .vp{background:var(--white);border-radius:12px;box-shadow:0 8px 20px rgba(20,45,80,.12);overflow:hidden}
+.cc-scene .vt{padding:5px 9px;border-radius:8px;background:var(--white);box-shadow:0 4px 12px rgba(20,45,80,.14);font:600 10px/1.3 var(--font-b);color:#22364d;white-space:nowrap}
+.cc-scene .vd{display:grid;place-items:center;border-radius:50%;color:#fff;font:700 10px var(--font-b)}
+.cc-scene .vl{border-radius:4px}
+.cc-scene .vh{font:800 24px/1.1 var(--font-h);color:#22364d}
+.cc-scene .vs{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cc-scene .vpin{width:40px;height:40px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#D9453B;box-shadow:0 8px 16px rgba(20,45,80,.25)}
+.cc-scene .vpin::after{content:'';position:absolute;inset:13px;border-radius:50%;background:#fff}
+.cc-scene .vstar{width:30px;height:30px;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.cc-scene .vmag{width:46px;height:46px;border:6px solid var(--c);border-radius:50%;background:rgba(255,255,255,.55)}
+.cc-scene .vmag::after{content:'';position:absolute;width:8px;height:24px;border-radius:4px;background:var(--c);right:-9px;bottom:-17px;transform:rotate(-45deg)}
+.cc-scene .vring{inset:9px;border-radius:50%;background:conic-gradient(#009B63 66%,#e4ebf3 0);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%)}
+/* the drawing replays when a card is pointed at or picked */
+.course-card:hover .cc-scene :is(.vt,.vd,.vl,.vpin,.vstar,.vmag),.course-card.picked .cc-scene :is(.vt,.vd,.vl,.vpin,.vstar,.vmag){animation:vpop .5s var(--ease) var(--d,0s) backwards}
+@keyframes vpop{from{opacity:0;translate:0 9px;scale:.85}to{opacity:1;translate:0 0;scale:1}}
+
+.cc-body{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.cc-cat{font-size:.75rem;font-weight:600;color:var(--blue);margin-bottom:6px}
+.course-card h4{font-size:1.25rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+.cc-desc{font-size:.875rem;line-height:1.6;color:var(--text-s);margin-bottom:14px}
+.cc-path{margin-bottom:14px}
+.cc-path li{position:relative;padding:0 0 10px 22px;font-size:.813rem;line-height:1.45;color:var(--text)}
+.cc-path li::before{content:'';position:absolute;left:2px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--white);border:2.5px solid var(--c)}
+.cc-path li:not(:last-child)::after{content:'';position:absolute;left:6px;top:15px;bottom:-2px;border-left:2px dotted #c3d0e0}
+.cc-meta{margin-top:auto;padding-top:12px;border-top:1px solid #edf1f7;font-size:.813rem;font-weight:600;color:var(--text-s)}
+.cc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cc-actions .btn{flex:1 1 124px;justify-content:center;padding:10px 8px;font-size:.875rem}
+.cc-actions .btn-outline{border-color:#cfdaea}
+.cc-actions .btn-outline:hover{border-color:var(--blue)}
+
+/* Course Library: one wide card, only for the icon you click */
+.spotlight-one:empty{display:none}
+.spotlight-one .course-card{flex-direction:row;max-width:960px;margin:0 auto;border-color:var(--c);box-shadow:var(--shadow-l);animation:cardIn .4s var(--ease)}
+.spotlight-one .course-card:hover{transform:none}
+.spotlight-one .cc-art{width:46%;height:auto;min-height:370px}
+.spotlight-one .cc-scene{transform:scale(1.5);transform-origin:50% 100%}
+.spotlight-one .cc-body{min-width:0;padding:28px 32px}
+.spotlight-one .cc-actions .btn{flex:0 1 170px}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:1000px){
+  .spotlight-one .cc-scene{transform:scale(1.15)}
+}
+@media(max-width:760px){
+  .spotlight-one .course-card{flex-direction:column;max-width:420px}
+  .spotlight-one .cc-art{width:auto;height:222px;min-height:0}
+  .spotlight-one .cc-scene{transform:none}
+  .spotlight-one .cc-body{padding:20px 22px 22px}
+  .spotlight-one .cc-actions .btn{flex:1 1 124px}
+}
+
