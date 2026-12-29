@@ -1,0 +1,92 @@
+/* Design tokens: colour, type, radius, shadow, breakpoints and durations. */
+@theme static {
+  /* Clears Tailwind's defaults, so its own line heights do not leak in. */
+  --color-*: initial;
+  --text-*: initial;
+  --leading-*: initial;
+  --font-weight-*: initial;
+
+  --font-sans: 'Dongle', 'Dongle Fallback', system-ui, sans-serif;
+  --font-mono: Consolas, 'SFMono-Regular', Menlo, 'Courier New', monospace;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.5rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-background: #ffffff;
+  --color-foreground: #111827;
+  --color-body: #475569;
+  --color-body-strong: #334155;
+  --color-ivory: #faf9f5;
+  --color-secondary: #f8fafc;
+  --color-secondary-foreground: #111827;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #526077;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #111827;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-foreground: #ffffff;
+  --color-primary-edge: #1a42ad;
+  --color-accent: #eff5ff;
+  --color-accent-foreground: #1e40af;
+  --color-tint: #dbeafe;
+  --color-mark: #bcd3ff;
+  --color-ring: #2563eb;
+  --color-field-sky: #e4eeff;
+  --color-field-mint: #dff3e7;
+  --color-field-sand: #f3ead8;
+  --color-field-blue: #2c63e4;
+  --color-navy: #0c1a36;
+  --color-navy-soft: #a9b8d6;
+  --color-navy-line: #26365a;
+  --color-success: #16a34a;
+  --color-success-text: #166534;
+  --color-success-soft: #f0fdf4;
+  --color-amber-text: #92400e;
+  --color-amber-soft: #fffaeb;
+  --color-border: #e5e7eb;
+  --color-input: #7c8798;
+  --color-mark-neutral: #cbd5e1;
+  --font-heading: var(--font-sans);
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+  --leading-tight: 0.76;
+  --leading-snug: 0.86;
+  --leading-normal: 0.98;
+  --text-code: 0.875rem;
+  --text-code--line-height: 1.4;
+  --text-2xs: 1.125rem;
+  --text-xs: 1.3125rem;
+  --text-sm: 1.4375rem;
+  --text-ui: 1.5625rem;
+  --text-base: 1.6875rem;
+  --text-lg: 1.875rem;
+  --text-xl: 2.0625rem;
+  --text-lead: 2.3125rem;
+  --text-2xl: 2.5rem;
+  --text-3xl: 3rem;
+  --text-4xl: 3.625rem;
+  --text-5xl: 4.75rem;
+  --radius-field: 2.5rem;
+  --shadow-float: 0 1px 2px rgb(17 24 39 / 4%), 0 8px 24px -12px rgb(17 24 39 / 12%);
+  --shadow-menu: 0 2px 4px rgb(17 24 39 / 4%), 0 24px 48px -20px rgb(17 24 39 / 22%);
+  --container-page: 77.5rem;
+  --breakpoint-xs: 22.5rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-nav: 75rem;
+}
+
+:root {
+  --duration-press: 140ms;
+  --duration-menu: 200ms;
+  --duration-content: 300ms;
+  --duration-entrance: 500ms;
+}

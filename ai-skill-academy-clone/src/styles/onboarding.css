@@ -1,0 +1,173 @@
+/* Floating hero tools and the onboarding screens (ob-*). */
+.tool-drift {
+  transform: translate3d( calc(var(--px, 0) * var(--depth) * 1px), calc(var(--py, 0) * var(--depth) * 1px), 0 );
+  transition: transform 500ms var(--ease-out);
+}
+.tool-float {
+  animation: tool-float var(--pace) ease-in-out var(--phase) infinite alternate;
+}
+[data-resting] .tool-float {
+  animation-play-state: paused;
+}
+.tool-tip {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 140ms ease, transform 140ms var(--ease-out);
+}
+.tool-icon:focus-visible .tool-tip {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .tool-icon:hover .tool-tip {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tool-float {
+  from {
+    transform: translate3d(0, calc(var(--rise) * 0.5), 0);
+  }
+  to {
+    transform: translate3d(0, calc(var(--rise) * -0.5), 0);
+  }
+}
+.ob-content {
+  animation: ob-forward 320ms var(--ease-out);
+}
+[data-direction='back'] .ob-content {
+  animation-name: ob-back;
+}
+[data-direction='none'] .ob-content {
+  animation: none;
+}
+.ob-progress {
+  transform-origin: left;
+  transition: transform 420ms var(--ease-out);
+}
+.ob-pop {
+  animation: ob-pop 200ms var(--ease-out);
+}
+.ob-bar {
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.ob-bar[data-result='right'] {
+  border-color: #c9efd6;
+  background: var(--color-success-soft);
+}
+.ob-bar[data-result='wrong'] {
+  border-color: #f6e3b4;
+  background: var(--color-amber-soft);
+}
+.ob-feedback {
+  animation: ob-rise 260ms var(--ease-out);
+}
+.ob-feedback .pg-tick {
+  animation-delay: 120ms;
+}
+.ob-main {
+  min-width: 11rem;
+  margin-left: auto;
+}
+.ob-main:disabled {
+  background: var(--color-border);
+  color: var(--color-muted-foreground);
+}
+@media (width < 48rem) {
+  .ob-main {
+    flex: 1 0 auto;
+    min-width: 7.5rem;
+    margin-left: 0;
+  }
+}
+.ob-outcome {
+  scroll-margin: 6rem 0 14rem;
+}
+.ob-guide {
+  box-shadow: 0 0 0 4px rgb(37 99 235 / 28%);
+  animation: ob-guide 900ms ease-in-out 3;
+}
+.ob-guide-cell {
+  box-shadow: inset 0 0 0 2px rgb(37 99 235 / 45%);
+}
+.ob-badge {
+  animation: ob-badge 480ms var(--ease-out);
+}
+.ob-badge-tick {
+  stroke-dasharray: 1;
+  animation: pg-tick 360ms ease-out 320ms backwards;
+}
+.ob-confetti {
+  opacity: 0;
+  animation: ob-confetti 1500ms var(--ease-out) 200ms;
+}
+@keyframes ob-forward {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+@keyframes ob-back {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+}
+@keyframes ob-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes ob-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes ob-guide {
+  50% {
+    box-shadow: 0 0 0 7px rgb(37 99 235 / 14%);
+  }
+}
+@keyframes ob-badge {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+}
+@keyframes ob-confetti {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0);
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--turn));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-drift {
+    transform: none;
+    transition: none;
+  }
+  .tool-float, .ob-guide, .ob-badge, .ob-badge-tick, .ob-confetti, .ob-pop {
+    animation: none;
+  }
+  .ob-progress {
+    transition: none;
+  }
+  .ob-content, [data-direction='back'] .ob-content, .ob-feedback {
+    animation: fade-in 120ms ease;
+  }
+  [data-tool] :is([class*='pg-'], [class*='transition']) {
+    animation: none;
+    transition: none;
+  }
+}

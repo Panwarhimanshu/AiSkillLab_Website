@@ -1,0 +1,165 @@
+/* Tool palettes and the small working tools (pg-*). */
+[data-tool='chatgpt-fundamentals'] {
+  --tool: #0d8a72;
+  --tool-strong: #0b6e5c;
+  --tool-text: #075647;
+  --tool-soft: #eef8f5;
+  --tool-tint: #cfece4;
+  --tool-line: #d5e9e3;
+}
+[data-tool='google-sheets'] {
+  --tool: #188a45;
+  --tool-strong: #147a3c;
+  --tool-text: #0f5a2c;
+  --tool-soft: #f3f9f5;
+  --tool-tint: #ddf2e4;
+  --tool-line: #dce7e0;
+}
+[data-tool='canva'] {
+  --tool: #6b46e5;
+  --tool-strong: #5a37cf;
+  --tool-text: #4526ad;
+  --tool-soft: #eef8fa;
+  --tool-tint: #e6dffc;
+  --tool-line: #cfe3e8;
+}
+[data-tool='gmail'] {
+  --tool: #d93a2f;
+  --tool-strong: #b3261e;
+  --tool-text: #8c1d18;
+  --tool-soft: #fdf3f2;
+  --tool-tint: #fbdfdc;
+  --tool-line: #eadfde;
+}
+[data-tool='linkedin'] {
+  --tool: #0a66c2;
+  --tool-strong: #0a5cad;
+  --tool-text: #084482;
+  --tool-soft: #f0f6fc;
+  --tool-tint: #d7e8f9;
+  --tool-line: #d6e2ee;
+}
+[data-tool='google-forms'] {
+  --tool: #7c55cf;
+  --tool-strong: #6a3fc4;
+  --tool-text: #4e2a9c;
+  --tool-soft: #f5f1fc;
+  --tool-tint: #e6dcf8;
+  --tool-line: #e0d6f1;
+}
+.pg-enter {
+  animation: pg-enter 520ms var(--ease-out) backwards;
+}
+.pg-leave {
+  animation: pg-leave 300ms ease forwards;
+}
+.pg-word {
+  animation: pg-word 180ms ease backwards;
+}
+.pg-rise {
+  animation: pg-rise 280ms var(--ease-out) backwards;
+}
+.pg-flip {
+  animation: pg-flip 380ms var(--ease-out) backwards;
+}
+.pg-result {
+  display: inline-block;
+  animation: pg-result 320ms var(--ease-out) 60ms backwards;
+}
+.pg-formula {
+  animation: pg-type 420ms steps(11) backwards;
+}
+.pg-success {
+  animation: pg-rise 380ms var(--ease-out) 450ms backwards;
+}
+.pg-tick {
+  stroke-dasharray: 1;
+  animation: pg-tick 320ms ease-out 650ms backwards;
+}
+.pg-progress {
+  animation: pg-progress linear both;
+}
+.pg-added {
+  background: rgb(255 255 255 / 9%);
+  box-shadow: inset 0 -2px rgb(255 255 255 / 55%);
+  animation: pg-added 1100ms ease backwards;
+}
+.pg-changed {
+  border-radius: 0.25rem;
+  animation: pg-changed 1500ms ease;
+}
+@keyframes pg-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+@keyframes pg-leave {
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.99);
+  }
+}
+@keyframes pg-word {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes pg-flip {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+@keyframes pg-result {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes pg-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes pg-tick {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes pg-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pg-added {
+  from {
+    background: rgb(255 255 255 / 0%);
+  }
+  30% {
+    background: rgb(255 255 255 / 28%);
+  }
+}
+@keyframes pg-changed {
+  0%, 45% {
+    background: var(--tool-tint);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-panel] *, .pg-enter, .pg-success, .pg-tick {
+    animation: none;
+    transition: none;
+  }
+  .pg-leave {
+    animation: fade-out 120ms ease forwards;
+  }
+}

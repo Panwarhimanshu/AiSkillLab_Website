@@ -1,0 +1,358 @@
+/* Illustrations, hero pencil, scroll transition and category pictures. */
+@layer components {
+  .art-stage, .art-award {
+    opacity: 0;
+  }
+  .art-stage.is-on, .art-award.is-on {
+    opacity: 1;
+  }
+  .art-budget.is-behind {
+    opacity: 0.45;
+  }
+  .art-travel {
+    opacity: 0;
+  }
+  .art-scene[data-active] .art-part:not(.is-active) {
+    filter: saturate(0.3) brightness(1.06);
+  }
+  .tile-glint {
+    opacity: 0;
+  }
+  .cat-typing, .cat-guides {
+    opacity: 0;
+  }
+  .art-part {
+    transition: filter var(--duration-content) ease;
+  }
+  .art-stage, .art-budget {
+    transition: opacity var(--duration-content) ease;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art-layer {
+    transform: translate( calc(var(--px, 0) * var(--depth) * 1px), calc(var(--py, 0) * var(--depth) * 1px) );
+    transition: transform 400ms var(--ease-out);
+  }
+  .art-part {
+    transition: filter var(--duration-content) ease, transform var(--duration-content) var(--ease-out);
+  }
+  .art-part.is-active {
+    transform: translateY(-14px);
+  }
+  .art-award {
+    transform: translate(60px, 90px);
+    transition: opacity 300ms ease, transform 600ms var(--ease-out);
+  }
+  .art-award.is-on {
+    transform: none;
+  }
+  .hero-stroke {
+    stroke-dasharray: 1;
+    animation: draw 900ms var(--ease-in-out) 500ms backwards;
+  }
+  .hero-pencil {
+    offset-path: path('M8 24C92 6 214 4 342 18');
+    offset-rotate: 0deg;
+    offset-distance: 100%;
+    animation: follow 900ms var(--ease-in-out) 500ms backwards;
+  }
+  .course-object {
+    transition: transform 220ms var(--ease-out);
+  }
+  .tile-ground {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .tile-sheen, .tile-glint, .tile-ground {
+    transition: opacity 260ms ease, transform 260ms var(--ease-out);
+  }
+  .icon-row {
+    transition: transform 200ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .icon-lift:hover .course-object {
+      transform: perspective(60rem) translateY(-5px) rotateX(3deg) rotateY(-4deg) scale(1.02);
+    }
+    .icon-lift:hover .tile-ground {
+      opacity: 0.8;
+      transform: translateY(6px) scale(1.05);
+    }
+    .icon-lift:hover .tile-sheen {
+      opacity: 0.4;
+    }
+    .icon-lift:hover .tile-glint {
+      opacity: 1;
+    }
+    .group:hover > .icon-row {
+      transform: translateY(-1px) scale(1.06);
+    }
+  }
+  .icon-lift:active .course-object {
+    transform: scale(0.97);
+    transition-duration: 120ms;
+  }
+  .art-drop {
+    animation: art-drop 420ms var(--ease-out);
+  }
+  .next-line path {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: inherit;
+  }
+  [data-travelling] .hero-pencil {
+    visibility: hidden;
+  }
+  [data-travelling] :is( [data-scene='headline'], [data-scene='support'], [data-scene='tools'], [data-scene='campus'] ), [data-travelling] [data-traveller] {
+    will-change: transform;
+  }
+  .category:not([data-live]) .cat-enter {
+    opacity: 0;
+  }
+  .category[data-live] .cat-enter {
+    animation: rise-fade 550ms var(--ease-out) backwards;
+  }
+  .category[data-live] :nth-child(1 of .cat-enter) {
+    animation-delay: 60ms;
+  }
+  .category[data-live] h3 {
+    animation-delay: 120ms;
+  }
+  .category[data-live] h3 + .cat-enter {
+    animation-delay: 200ms;
+  }
+  .category[data-live] h3 ~ div {
+    animation-delay: 270ms;
+  }
+  .category[data-away] * {
+    animation-play-state: paused !important;
+  }
+  .category[data-live] .cat-pick {
+    animation: cat-pick 2300ms var(--ease-in-out) 700ms backwards;
+  }
+  .category[data-live] .cat-formula {
+    animation: rise-fade 400ms var(--ease-out) 2700ms backwards;
+  }
+  .category[data-live] .cat-result {
+    animation: fade-in 450ms ease 3200ms backwards;
+  }
+  .category[data-live] .cat-line {
+    animation: rise-fade 500ms var(--ease-out) 700ms backwards;
+  }
+  .category[data-live] .cat-line-b {
+    animation-delay: 850ms;
+  }
+  .category[data-live] .cat-ring {
+    stroke-dasharray: 1;
+    animation: draw 1200ms var(--ease-in-out) 1100ms backwards;
+  }
+  .category[data-live] .cat-done {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cat-pop 400ms var(--ease-out) 2200ms backwards;
+  }
+  .category[data-live] .cat-tick {
+    stroke-dasharray: 1;
+    animation: draw 350ms var(--ease-out) 2400ms backwards;
+  }
+  .category[data-live] .cat-prompt {
+    animation: rise-fade 500ms var(--ease-out) 200ms backwards;
+  }
+  .category[data-live] .cat-reply {
+    animation: rise-fade 500ms var(--ease-out) 900ms backwards;
+  }
+  .category[data-live] .cat-typing {
+    animation: cat-brief 1700ms ease 900ms;
+  }
+  .category[data-live] .cat-typing circle {
+    animation: cat-bounce 500ms var(--ease-in-out) 1000ms 3;
+  }
+  .category[data-live] .cat-typing circle:nth-child(2) {
+    animation-delay: 1100ms;
+  }
+  .category[data-live] .cat-typing circle:nth-child(3) {
+    animation-delay: 1200ms;
+  }
+  .category[data-live] .cat-answer {
+    animation: fade-in 400ms ease 2550ms backwards;
+  }
+  .category[data-live] .cat-spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cat-pop 450ms var(--ease-out) 2700ms backwards;
+  }
+  .category[data-live] .cat-shape {
+    animation: cat-place 1300ms var(--ease-in-out) 900ms backwards;
+  }
+  .category[data-live] .cat-guides {
+    animation: cat-brief 1100ms ease 1900ms;
+  }
+  [data-live] .art-grow {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: art-grow 700ms var(--ease-out) 200ms backwards;
+  }
+  [data-live] .art-letter {
+    animation: art-letter 800ms var(--ease-out) 250ms backwards;
+  }
+  [data-live] .art-inspect {
+    animation: art-inspect 900ms var(--ease-in-out) 150ms backwards;
+  }
+  [data-live] .art-write {
+    animation: art-write 900ms var(--ease-in-out) 200ms backwards;
+  }
+  [data-live] .art-select {
+    animation: art-select 700ms var(--ease-out) 250ms backwards;
+  }
+  [data-live] .art-message {
+    animation: art-message 450ms var(--ease-out) 300ms backwards;
+  }
+  [data-live] .art-message-late {
+    animation-delay: 750ms;
+  }
+  [data-live] .art-tick {
+    stroke-dasharray: 1;
+    animation: draw 350ms var(--ease-out) 1300ms backwards;
+  }
+  [data-live] .art-trace path {
+    stroke-dasharray: 1 2;
+    animation: draw 900ms var(--ease-in-out) 500ms backwards;
+  }
+  [data-live] .art-snap {
+    animation: art-snap 600ms var(--ease-out) 500ms backwards;
+  }
+  [data-live] .art-wave {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: art-wave 400ms var(--ease-out) backwards;
+  }
+  [data-live] .art-note {
+    animation: art-note 500ms var(--ease-out) 350ms backwards;
+  }
+  [data-live] .art-travel {
+    offset-rotate: 0deg;
+  }
+  [data-live] .art-travel-a {
+    offset-path: path('M150 150C230 60 300 70 350 110');
+    animation: art-travel 900ms var(--ease-in-out) 300ms;
+  }
+  [data-live] .art-travel-b {
+    offset-path: path('M430 330C440 420 370 440 300 430');
+    animation: art-travel 900ms var(--ease-in-out) 1200ms;
+  }
+}
+[data-traveller] {
+  transform-origin: calc(100% * 10 / 222) 50%;
+}
+@keyframes follow {
+  from {
+    offset-distance: 0%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-pencil {
+    transform: translate(342px, 18px);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes cat-pick {
+  0%, 12% {
+    transform: translateY(-153px);
+  }
+  42%, 55% {
+    transform: translateY(-76px);
+  }
+  85% {
+    transform: none;
+  }
+}
+@keyframes cat-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes cat-brief {
+  15%, 80% {
+    opacity: 1;
+  }
+}
+@keyframes cat-bounce {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes cat-place {
+  from {
+    transform: translate(-108px, 84px);
+  }
+}
+@keyframes art-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+}
+@keyframes art-grow {
+  from {
+    transform: scaleY(0.15);
+  }
+}
+@keyframes art-letter {
+  from {
+    transform: translateY(64px);
+  }
+}
+@keyframes art-inspect {
+  from {
+    transform: translate(-64px, -92px);
+  }
+}
+@keyframes art-write {
+  from {
+    transform: translate(-64px, -14px);
+  }
+}
+@keyframes art-select {
+  from {
+    opacity: 0;
+    transform: translate(40px, 46px);
+  }
+}
+@keyframes art-message {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes art-snap {
+  from {
+    transform: translate(26px, -54px) rotate(3deg);
+  }
+}
+@keyframes art-wave {
+  from {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes art-note {
+  from {
+    opacity: 0;
+    transform: translate(24px, 16px);
+  }
+}
+@keyframes art-travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,230 @@
+/* Type roles, buttons, glass bar, menus, sheets, accordions and modals. */
+@layer components {
+  .text-display {
+    font-family: var(--font-heading);
+    font-size: clamp(3.125rem, 15vw, 5.75rem);
+    font-weight: 700;
+    line-height: 0.64;
+    letter-spacing: -0.02em;
+    word-spacing: -0.05em;
+  }
+  @media (width >= 64rem) {
+    .text-display {
+      font-size: clamp(5.25rem, 8.5vw, 8.125rem);
+    }
+  }
+  .text-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .text-section {
+    font-family: var(--font-heading);
+    font-size: clamp(3.375rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 0.68;
+    letter-spacing: -0.015em;
+    word-spacing: -0.05em;
+    text-wrap: balance;
+    color: var(--color-foreground);
+  }
+  .centre-text {
+    padding-top: 0.1em;
+  }
+  .centre-text > svg {
+    translate: 0 -0.05em;
+  }
+  .pressable {
+    touch-action: manipulation;
+    transition: transform var(--duration-press) var(--ease-out), background-color var(--duration-press) ease, border-color var(--duration-press) ease, color var(--duration-press) ease;
+  }
+  .pressable:active {
+    transform: scale(0.97);
+  }
+  .cta {
+    position: relative;
+    transition: transform var(--duration-press) var(--ease-out), box-shadow var(--duration-press) var(--ease-out), background-color var(--duration-press) ease, border-color var(--duration-press) ease;
+  }
+  .cta-primary {
+    box-shadow: 0 4px 0 var(--color-primary-edge), 0 8px 16px -8px rgb(26 66 173 / 0%);
+  }
+  .cta-primary::after {
+    position: absolute;
+    inset: -4px 0 -6px;
+    border-radius: inherit;
+    content: '';
+  }
+  .cta > svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    stroke-width: 2.5;
+    transition: transform var(--duration-press) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .cta:hover > svg {
+      transform: translateX(3px);
+    }
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--color-primary-edge), 0 16px 22px -10px rgb(26 66 173 / 45%);
+    }
+  }
+  .cta:active {
+    transform: translateY(1px);
+  }
+  .cta-primary:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--color-primary-edge), 0 2px 4px -2px rgb(26 66 173 / 40%);
+    transition-duration: 60ms;
+  }
+  .glass-bar {
+    background-color: var(--color-background);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-float);
+    transition: background-color 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+  }
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .glass-bar[data-glass] {
+      background-color: rgb(255 255 255 / 62%);
+      border-color: rgb(255 255 255 / 70%);
+      box-shadow: inset 0 1px rgb(255 255 255 / 80%), 0 0 0 1px rgb(17 24 39 / 6%), 0 10px 30px -14px rgb(17 24 39 / 25%);
+      -webkit-backdrop-filter: blur(16px) saturate(1.7);
+      backdrop-filter: blur(16px) saturate(1.7);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-bar[data-glass] {
+      background-color: var(--color-background);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  .menu-panel {
+    transform-origin: var(--radix-popover-content-transform-origin);
+  }
+  .menu-panel[data-state='open'] {
+    animation: menu-in var(--duration-menu) var(--ease-out);
+  }
+  .menu-panel[data-state='closed'] {
+    animation: menu-out 140ms var(--ease-out) forwards;
+  }
+  .sheet-panel[data-state='open'] {
+    animation: sheet-in 240ms var(--ease-out);
+  }
+  .sheet-panel[data-state='closed'] {
+    animation: sheet-out 180ms var(--ease-out) forwards;
+  }
+  .accordion-panel {
+    overflow: hidden;
+  }
+  .accordion-panel[data-state='open'] {
+    animation: accordion-in 220ms var(--ease-out);
+  }
+  .accordion-panel[data-state='closed'] {
+    animation: accordion-out 180ms var(--ease-out) forwards;
+  }
+  .enter-copy {
+    animation: rise var(--duration-entrance) var(--ease-out);
+  }
+  .enter-demo {
+    animation: rise-fade var(--duration-entrance) var(--ease-out) 80ms backwards;
+  }
+  .modal-overlay[data-state='open'] {
+    animation: fade-in 200ms ease;
+  }
+  .modal-overlay[data-state='closed'] {
+    animation: fade-out 160ms ease forwards;
+  }
+  .modal-panel[data-state='open'] {
+    animation: modal-in 260ms var(--ease-out);
+  }
+  .modal-panel[data-state='closed'] {
+    animation: modal-out 160ms var(--ease-out) forwards;
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+@keyframes menu-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes sheet-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes accordion-in {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-out {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+  }
+}
+@keyframes rise-fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel[data-state='open'], .sheet-panel[data-state='open'], .accordion-panel[data-state='open'], .modal-panel[data-state='open'] {
+    animation: fade-in 120ms ease;
+  }
+  .menu-panel[data-state='closed'], .sheet-panel[data-state='closed'], .accordion-panel[data-state='closed'], .modal-panel[data-state='closed'], .enter-copy, .enter-demo {
+    animation: none;
+  }
+  .pressable:active, .cta:is(:hover, :active), .cta:hover > svg {
+    transform: none;
+  }
+}
