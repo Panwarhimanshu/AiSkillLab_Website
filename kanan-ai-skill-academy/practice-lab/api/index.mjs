@@ -1,0 +1,11 @@
+import {createClient} from '@supabase/supabase-js';
+import {loadConfig} from './config.mjs';
+import {postgres} from './db.mjs';
+import {googleAdapter} from './google.mjs';
+import {createServer} from './server.mjs';
+const cfg=loadConfig(),db=postgres(cfg),supabase=createClient(cfg.supabaseUrl,cfg.supabaseKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+const authenticate=async jwt=>{const {data,error}=await supabase.auth.getUser(jwt);if(error){if(error.status>=500||!error.status)throw Error('Auth unavailable');return null;}return data.user?.id;};
+const app=createServer({cfg,db,google:googleAdapter(cfg),authenticate});
+await db.query('SELECT 1 FROM academy_lab_poc.task_revisions LIMIT 1');
+app.server.listen(cfg.port,cfg.host,()=>{app.automate();setTimeout(()=>void app.sheets.warm(),5000);console.log('Academy lab API listening at '+cfg.api+' (live provider mode; remote '+(cfg.remote?'approved':'disabled')+')')});
+let closing=false;for(const signal of ['SIGINT','SIGTERM'])process.on(signal,async()=>{if(closing)return;closing=true;await app.close();await db.close();process.exit(0)});

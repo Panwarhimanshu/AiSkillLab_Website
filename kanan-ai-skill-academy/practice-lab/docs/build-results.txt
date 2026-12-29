@@ -1,0 +1,14 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ai-skill-academy-google-sheets-lab@1.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 123 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/index.html                   0.46 kB │ gzip:   0.31 kB
+../dist/assets/index-CzU7owDB.css   18.28 kB │ gzip:   5.01 kB
+../dist/assets/index-YyDwmMo-.js   429.53 kB │ gzip: 131.80 kB
+✓ built in 5.57s

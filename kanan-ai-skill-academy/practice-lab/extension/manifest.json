@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Academy activity tracker",
+  "version": "1.0.0",
+  "description": "Records menu, toolbar, click and typing activity in Google Sheets files created by the AI Skill Academy lab. Never records what is typed.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1:4000/*"],
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [
+    { "matches": ["https://docs.google.com/spreadsheets/*"], "js": ["sheets.js"], "run_at": "document_idle" },
+    { "matches": ["http://127.0.0.1:5173/*"], "js": ["lab.js"], "run_at": "document_idle" }
+  ]
+}

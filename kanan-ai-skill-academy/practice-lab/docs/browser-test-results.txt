@@ -1,0 +1,7 @@
+LOCAL SAMPLE MODE: http://127.0.0.1:5173 — embedded PostgreSQL + fixture evidence + local worker, NOT Google or n8n.
+
+  VITE v7.3.8  ready in 548 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+PASS Chromium: lab launch, hardcoded answer rejected, all five tasks graded, analytics 5/5, no JS page errors.
+PASS Chromium: mobile viewport no horizontal page overflow.

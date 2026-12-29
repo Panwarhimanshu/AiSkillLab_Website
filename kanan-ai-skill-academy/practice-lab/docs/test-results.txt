@@ -1,0 +1,44 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ai-skill-academy-google-sheets-lab@1.0.0 test
+> node --test api/sheets-validator.test.mjs tests/*.test.mjs
+
+✔ GS_SUM_01 passes valid evidence (3.380581ms)
+✔ GS_AVG_02 passes valid evidence (0.566236ms)
+✔ GS_MAX_03 passes valid evidence (0.525163ms)
+✔ GS_CHART_04 passes valid evidence (0.381327ms)
+✔ GS_FORMAT_05 passes valid evidence (0.627519ms)
+✔ hardcode fails even when number matches (0.252161ms)
+✔ wrong formula cannot pass with expected value (0.276898ms)
+✔ wrong computed result fails (0.427706ms)
+✔ changed input data requires review (0.37081ms)
+✔ resource mismatch requires review (0.463841ms)
+✔ missing sheet or grid requires review (0.226453ms)
+✔ wrong chart fails (0.42361ms)
+✔ header-inclusive bar chart passes when headerCount=1 (0.234194ms)
+✔ wrong formatting threshold fails (0.23871ms)
+✔ unsupported task routes review (0.512815ms)
+✔ field mask is balanced (0.490281ms)
+▶ Database migrations + authenticated HTTP API + queue + scoped remote gateway (isolated test provider)
+  ✔ private schema and runtime role restrictions (17.793258ms)
+  ✔ auth and service keys are separated (103.038882ms)
+  ✔ OAuth state is browser-bound and one-use (114.341336ms)
+  ✔ assigned sheet creation, isolation, session idempotency (75.680708ms)
+  ✔ submit, durable queue, hardcode rejected, idempotent result (275.848342ms)
+  ✔ all five actual rubric paths pass with fixture evidence (492.494199ms)
+  ✔ stale leases, transient retry, permanent failure and dead letter (151.039298ms)
+  ✔ bounded activity events and opt-out (29.570342ms)
+  ✔ remote slot, operator readiness, wrong origin, one-use tickets, relay and cleanup (232.757242ms)
+  ✔ revocation and expired session cleanup (46.692014ms)
+✔ Database migrations + authenticated HTTP API + queue + scoped remote gateway (isolated test provider) (6943.264905ms)
+✔ Real Google adapter URL, PKCE, scope, create/seed/read request shapes (mock transport) (3.760265ms)
+✔ AES-GCM tamper resistance (0.605916ms)
+✔ n8n workflow artifacts contain manual/scheduled triggers, valid graph references and no embedded credentials (45.666986ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7697.426876

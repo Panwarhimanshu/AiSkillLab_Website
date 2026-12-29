@@ -1,0 +1,51 @@
+{
+  "name": "ai-skill-academy-google-sheets-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --env-file=.env api/index.mjs",
+    "dev:web": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5173 --strictPort",
+    "test": "node --test api/sheets-validator.test.mjs tests/*.test.mjs",
+    "admin": "node --env-file=.env scripts/admin.mjs",
+    "worker:dev": "node --env-file=.env scripts/dev-worker.mjs",
+    "host": "node scripts/host.mjs start --open",
+    "host:stop": "node scripts/host.mjs stop",
+    "demo": "node scripts/demo.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/urbanist": "^6.0.1",
+    "@novnc/novnc": "^1.6.0",
+    "@supabase/supabase-js": "^2.57.4",
+    "@univerjs/preset-sheets-conditional-formatting": "1.7.0",
+    "@univerjs/preset-sheets-core": "1.7.0",
+    "@univerjs/preset-sheets-filter": "1.7.0",
+    "@univerjs/preset-sheets-find-replace": "1.7.0",
+    "@univerjs/preset-sheets-sort": "1.7.0",
+    "@univerjs/presets": "1.7.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.3",
+    "playwright-core": "1.66.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.4"
+  }
+}
